@@ -1,0 +1,118 @@
+packages/maps/tests/layers.test.ts
+  s_67de29a0f0205f::t_9a65089542d36b 1-30,38-72
+  s_67de29a0f0205f::t_1684e27eb48e06 31-37
+packages/maps/tsconfig.json
+  s_67de29a0f0205f::t_f6397b0e3fbd16 1-7
+site/examples/maps/dot-map/demo/meta.json
+  s_67de29a0f0205f::t_6ecb1bc2276ca6 6
+  s_67de29a0f0205f::t_f0293545cc799c 1-5,7-8,11-13
+  s_67de29a0f0205f::t_fa7a17f32b7d96 9-10
+packages/maps/package.json
+  s_67de29a0f0205f::t_f6397b0e3fbd16 1-17,19-30,32-40
+  s_67de29a0f0205f::t_9a65089542d36b 18,31
+packages/maps/src/dot-map.tsx
+  s_67de29a0f0205f::t_1684e27eb48e06 6-16
+  s_67de29a0f0205f::t_f6397b0e3fbd16 1-5,17-33
+site/examples/maps/dot-map/demo/amap.js
+  s_67de29a0f0205f::t_fa7a17f32b7d96 1-22
+packages/maps/src/layers.ts
+  s_67de29a0f0205f::t_f6397b0e3fbd16 2-4,8-41,44,46-50,63,66-84,87-89,91,93-101
+  s_67de29a0f0205f::t_9a65089542d36b 1,5-7,42-43,45,51-62,64-65,85-86,90,92
+packages/maps/tests/amap.test.ts
+  s_67de29a0f0205f::t_1299b4975a33dc 3-12,14,49-71
+  s_67de29a0f0205f::t_a22210faf22452 13,16-19,21,24-29,31-33,37-41,44
+  s_67de29a0f0205f::t_fa7a17f32b7d96 1-2,15,20,22-23,30,34-36,42-43,45-48,72
+packages/maps/src/utils/amap-config.ts
+  s_67de29a0f0205f::t_edc3c4f6266742 1-12
+site/examples/maps/dot-map/index.zh.md
+  s_67de29a0f0205f::t_f0293545cc799c 1-4
+site/package.json
+  s_67de29a0f0205f::t_f0293545cc799c 48
+site/.dumirc.ts
+  s_67de29a0f0205f::t_f0293545cc799c 116-123,190-197
+site/examples/maps/map-view/index.en.md
+  s_67de29a0f0205f::t_f0293545cc799c 1-4
+site/examples/maps/map-view/demo/meta.json
+  s_67de29a0f0205f::t_f0293545cc799c 1-5,7-9
+  s_67de29a0f0205f::t_6ecb1bc2276ca6 6
+site/docs/components/maps/map.en.md
+  s_67de29a0f0205f::t_f0293545cc799c 1-21,23-29,33-36
+  s_67de29a0f0205f::t_b82f497345d1c9 30-32
+  s_67de29a0f0205f::t_9a65089542d36b 22
+site/.dumi/global.ts
+  s_67de29a0f0205f::t_ee2c09c700a3bd 12
+site/examples/maps/map-view/index.zh.md
+  s_67de29a0f0205f::t_f0293545cc799c 1-4
+packages/maps/src/amap.ts
+  s_67de29a0f0205f::t_b82f497345d1c9 1-2,4-11,21,23-24,27-28,75-84
+  s_67de29a0f0205f::t_a22210faf22452 22,26,32,35-39,48-50,52,70-74
+  s_67de29a0f0205f::t_edc3c4f6266742 3,29
+  s_67de29a0f0205f::t_1299b4975a33dc 12-20,25,33-34,40-47,51,53-56,58-66,68-69
+  s_67de29a0f0205f::t_9257e7bd534c50 30-31,57,67
+packages/util/src/rc/chart-loading.tsx
+  s_67de29a0f0205f::t_f6397b0e3fbd16 93
+packages/maps/src/map-view.tsx
+  s_67de29a0f0205f::t_f6397b0e3fbd16 1-3,5-19,21-61,68,72-120,126-135
+  s_67de29a0f0205f::t_b82f497345d1c9 4,20,62-67,69-71
+  s_67de29a0f0205f::t_1684e27eb48e06 121-125
+site/examples/maps/dot-map/demo/table.js
+  s_67de29a0f0205f::t_6ecb1bc2276ca6 5,7-12,29-30,36
+  s_67de29a0f0205f::t_f0293545cc799c 1-4,6,13-25,35,37-45
+  s_67de29a0f0205f::t_a005e2c50ccce3 26-28,31-34
+packages/maps/src/types.ts
+  s_67de29a0f0205f::t_f6397b0e3fbd16 1-19,27-28,30-42
+  s_67de29a0f0205f::t_1684e27eb48e06 20-26
+  s_67de29a0f0205f::t_b82f497345d1c9 29
+site/examples/maps/map-view/demo/delivery-layers.js
+  s_67de29a0f0205f::t_1684e27eb48e06 65-66
+  s_67de29a0f0205f::t_f0293545cc799c 1-4,6,11-23,31-33,36-64,67-69,80-85
+  s_67de29a0f0205f::t_6ecb1bc2276ca6 5,7-10,24-30,34-35,73-74,79
+  s_67de29a0f0205f::t_a005e2c50ccce3 70-72,75-78
+packages/maps/jest.config.js
+  s_67de29a0f0205f::t_9a65089542d36b 1-4
+packages/maps/src/index.ts
+  s_67de29a0f0205f::t_f6397b0e3fbd16 1-3
+site/examples/maps/dot-map/index.en.md
+  s_67de29a0f0205f::t_f0293545cc799c 1-4
+site/docs/components/maps/map.zh.md
+  s_67de29a0f0205f::t_f0293545cc799c 1-29,33-36
+  s_67de29a0f0205f::t_b82f497345d1c9 30-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0998adaef1b50919e4db7e8c42ca51832b0c36f5",
+  "prompts": {},
+  "sessions": {
+    "s_67de29a0f0205f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25436-d408-7323-851e-199e017e77e8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_1299b4975a33dc": 16,
+    "t_13126ca8e1f7da": 10,
+    "t_1684e27eb48e06": 10,
+    "t_21639d17dff5ab": 10,
+    "t_3c305ec394a571": 11,
+    "t_3fb72571291f34": 21,
+    "t_5e2e5547b8fff5": 21,
+    "t_6284e2c827160f": 10,
+    "t_6ecb1bc2276ca6": 18,
+    "t_9257e7bd534c50": 20,
+    "t_9a65089542d36b": 10,
+    "t_a005e2c50ccce3": 10,
+    "t_a22210faf22452": 14,
+    "t_b82f497345d1c9": 11,
+    "t_edc3c4f6266742": 22,
+    "t_ee2c09c700a3bd": 10,
+    "t_eff8aa12bf7002": 12,
+    "t_f0293545cc799c": 10,
+    "t_f6397b0e3fbd16": 10,
+    "t_fa7a17f32b7d96": 11
+  }
+}
