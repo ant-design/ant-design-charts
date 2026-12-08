@@ -27,7 +27,7 @@ jobs:
       - name: setup pnpm config
         run: pnpm config set store-dir $PNPM_CACHE_FOLDER
       - name: install dependencies
-        run: pnpm install
+        run: pnpm install --ignore-scripts
       - name: test
         run: pnpm test
       - name: Run Playwright tests

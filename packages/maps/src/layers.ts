@@ -1,4 +1,4 @@
-import type { Feature, LayerConfig, LayerUpdate, Map as L7Map, PickableLayerOptions } from '@antv/l7';
+import type { Feature, Map as L7Map, LayerConfig, LayerUpdate, PickableLayerOptions } from '@antv/l7';
 import { isEqual } from 'lodash';
 import type { MapLayerConfig } from './types';
 

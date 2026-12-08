@@ -13,7 +13,8 @@ afterEach(() => {
 test('waits for the AMap ready callback and retries failed initialization', async () => {
   const { defaultBasemap } = await import('../src/amap');
   const container = document.createElement('div');
-  const scripts = () => document.head.querySelectorAll<HTMLScriptElement>('script[src^="https://webapi.amap.com/maps"]');
+  const scripts = () =>
+    document.head.querySelectorAll<HTMLScriptElement>('script[src^="https://webapi.amap.com/maps"]');
   const callbackName = () => new URL(scripts()[0].src).searchParams.get('callback');
 
   const failedDownload = defaultBasemap.create(container);

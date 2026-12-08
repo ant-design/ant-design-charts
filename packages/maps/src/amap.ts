@@ -17,7 +17,8 @@ type AMapWindow = Window & {
 };
 
 const DOWNLOAD_ERROR = 'Could not download the AMap JavaScript API from webapi.amap.com.';
-const INITIALIZATION_ERROR = 'The AMap JavaScript API failed to initialize. Check the browser key and authorized domains.';
+const INITIALIZATION_ERROR =
+  'The AMap JavaScript API failed to initialize. Check the browser key and authorized domains.';
 let request: Promise<AMapSdk> | undefined;
 let nextCallbackId = 0;
 

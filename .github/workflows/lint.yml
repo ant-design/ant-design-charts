@@ -19,6 +19,6 @@ jobs:
       - name: setup pnpm config
         run: pnpm config set store-dir $PNPM_CACHE_FOLDER
       - name: install dependencies
-        run: pnpm install
+        run: pnpm install --ignore-scripts
       - name: lint
         run: pnpm lint

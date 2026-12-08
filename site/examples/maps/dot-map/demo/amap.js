@@ -16,7 +16,15 @@ createRoot(document.getElementById('container')).render(
     latitudeField="lat"
     getRadius={9}
     getFillColor="#1677ff"
-    onReady={(map) => map.fitBounds([[120.137, 30.236], [120.151, 30.266]], { padding: 48 })}
+    onReady={(map) =>
+      map.fitBounds(
+        [
+          [120.137, 30.236],
+          [120.151, 30.266],
+        ],
+        { padding: 48 },
+      )
+    }
     containerStyle={{ height: 320 }}
   />,
 );
