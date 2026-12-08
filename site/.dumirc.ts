@@ -114,6 +114,14 @@ export default defineConfig({
         order: 2,
       },
       {
+        slug: 'components/maps',
+        title: {
+          zh: '地理可视化',
+          en: 'Maps',
+        },
+        order: 3,
+      },
+      {
         slug: 'options/plots/interaction',
         title: {
           zh: '交互（Interaction）',
@@ -177,6 +185,14 @@ export default defineConfig({
         title: {
           zh: '关系图',
           en: 'Relations',
+        },
+      },
+      {
+        slug: 'maps',
+        icon: 'line',
+        title: {
+          zh: '地理可视化',
+          en: 'Maps',
         },
       },
     ],

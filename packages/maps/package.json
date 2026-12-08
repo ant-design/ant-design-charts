@@ -1,0 +1,40 @@
+{
+  "name": "@ant-design/maps",
+  "version": "2.0.0-alpha.0",
+  "description": "React geospatial components powered by AntV L7",
+  "repository": "https://github.com/ant-design/ant-design-charts.git",
+  "license": "MIT",
+  "main": "lib/index.js",
+  "module": "es/index.js",
+  "types": "es/index.d.ts",
+  "files": ["lib", "es"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "pnpm run build:lib",
+    "build:lib": "run-p lib:*",
+    "lib:cjs": "rimraf lib && tsc -p tsconfig.json --module commonjs --outDir lib",
+    "lib:es": "rimraf es && tsc -p tsconfig.json --module ESNext --outDir es",
+    "lint": "eslint --ext .ts,.tsx ./src",
+    "test": "jest",
+    "prepublishOnly": "pnpm run build"
+  },
+  "dependencies": {
+    "@ant-design/charts-util": "workspace:*",
+    "@antv/l7": "3.0.0-alpha.1",
+    "lodash": "^4.17.21"
+  },
+  "peerDependencies": {
+    "react": ">=16.8.4",
+    "react-dom": ">=16.8.4"
+  },
+  "devDependencies": {
+    "@types/jest": "^26.0.24",
+    "@types/lodash": "^4.17.16",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "alpha"
+  }
+}

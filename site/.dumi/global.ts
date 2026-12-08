@@ -9,6 +9,7 @@ if (typeof window !== 'undefined' && window) {
   /** 不要使用 link, react-dom 冲突 */
   (window as any).plots = require('@ant-design/plots');
   (window as any).graphs = require('@ant-design/graphs');
+  (window as any).maps = require('@ant-design/maps');
   (window as any).d3Interpolate = require('d3-interpolate');
   (window as any).d3Regression = require('d3-regression');
   (window as any).g = require('@antv/g');

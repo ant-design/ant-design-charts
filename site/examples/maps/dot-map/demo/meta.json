@@ -1,0 +1,13 @@
+{
+  "title": { "zh": "散点地图", "en": "Dot Map" },
+  "demos": [
+    {
+      "filename": "table.js",
+      "title": { "zh": "经纬度表格", "en": "Points from a Table" }
+    },
+    {
+      "filename": "amap.js",
+      "title": { "zh": "默认高德底图", "en": "Default AMap Basemap" }
+    }
+  ]
+}
