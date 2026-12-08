@@ -1,0 +1,34 @@
+.github/workflows/lint.yml
+  s_67de29a0f0205f::t_8102f713b2a2c6 22
+.github/workflows/test.yml
+  s_67de29a0f0205f::t_8102f713b2a2c6 30
+packages/maps/src/layers.ts
+  s_67de29a0f0205f::t_55da9070539186 1
+packages/maps/src/amap.ts
+  s_67de29a0f0205f::t_55da9070539186 20-21
+packages/maps/tests/amap.test.ts
+  s_67de29a0f0205f::t_55da9070539186 16-17
+site/examples/maps/dot-map/demo/amap.js
+  s_67de29a0f0205f::t_24237bc3d33d35 19-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "acdafea90bf2441f19f27d9692252d1e396e6550",
+  "prompts": {},
+  "sessions": {
+    "s_67de29a0f0205f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25436-d408-7323-851e-199e017e77e8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_55da9070539186": 24,
+    "t_8102f713b2a2c6": 24,
+    "t_f585aa26a574d5": 24
+  }
+}
