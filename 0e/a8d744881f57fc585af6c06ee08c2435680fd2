@@ -1,0 +1,23 @@
+.github/workflows/test.yml
+  s_67de29a0f0205f::t_431d7e37563269 33-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0ea8d744881f57fc585af6c06ee08c2435680fd2",
+  "prompts": {},
+  "sessions": {
+    "s_67de29a0f0205f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25436-d408-7323-851e-199e017e77e8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_431d7e37563269": 24,
+    "t_68b54c103bf681": 24
+  }
+}
