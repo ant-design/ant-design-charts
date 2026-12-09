@@ -1,0 +1,22 @@
+site/content/index.ts
+  s_67de29a0f0205f::t_2d0638ce11a4e9 38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fa63b61bc846b0b01eaf1a658e810de239cbfbe1",
+  "prompts": {},
+  "sessions": {
+    "s_67de29a0f0205f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25436-d408-7323-851e-199e017e77e8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_2d0638ce11a4e9": 53
+  }
+}
