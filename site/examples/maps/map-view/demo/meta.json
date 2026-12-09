@@ -1,9 +1,19 @@
 {
-  "title": { "zh": "多图层地图", "en": "Layered Map" },
+  "title": {
+    "zh": "多图层地图",
+    "en": "Layered Map"
+  },
   "demos": [
     {
       "filename": "delivery-layers.js",
-      "title": { "zh": "配送范围、线路与站点", "en": "Delivery Area, Route and Stops" }
+      "title": {
+        "zh": "西湖游船示意图",
+        "en": "West Lake boat route"
+      },
+      "description": {
+        "zh": "叠加游览水域、示意航线和码头，可开关航线图层。",
+        "en": "Overlay a sightseeing area, an illustrative route, and piers. Toggle the route layer to compare views."
+      }
     }
   ]
 }
