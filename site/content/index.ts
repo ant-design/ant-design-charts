@@ -235,6 +235,7 @@ function locale(lang: Language): Locale {
 export const site: Site = {
   name: 'Ant Design Charts',
   siteUrl: 'https://ant-design-charts.antgroup.com',
+  googleAnalyticsId: 'G-59GRRXNS00',
   repository: { label: 'GitHub', href: repository },
   logo: { src: logoUrl, alt: '', width: 32, height: 32 },
   socialImage: { src: '/brand/hero.png', alt: 'Ant Design Charts', width: 640, height: 640 },

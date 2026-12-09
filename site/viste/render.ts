@@ -146,12 +146,21 @@ export function renderPage(context: SiteContext, page: Page) {
 </div>`;
   }
 
+  const { googleAnalyticsId } = site;
+  const analytics = googleAnalyticsId ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(googleAnalyticsId)}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', ${JSON.stringify(googleAnalyticsId).replaceAll('<', '\\u003c')});
+</script>` : '';
   const html = `<!doctype html>
 <html lang="${h(locale.lang)}" class="${page.kind === 'home' ? 'home-page' : 'inner-page'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ${renderSeo(context, page)}
+${analytics}
 <link rel="alternate" type="text/markdown" href="index.md">
 <link rel="stylesheet" href="${publicHref('/theme.css')}">
 <link rel="stylesheet" href="${publicHref('/site.css')}">

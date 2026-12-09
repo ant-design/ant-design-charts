@@ -96,6 +96,7 @@ export interface Locale {
 export interface Site {
   name: string;
   siteUrl?: string;
+  googleAnalyticsId?: string;
   repository?: Link;
   logo?: Image;
   socialImage?: Image;
