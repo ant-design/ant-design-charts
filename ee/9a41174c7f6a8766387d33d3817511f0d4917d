@@ -1,0 +1,24 @@
+site/static/charts.css
+  s_67de29a0f0205f::t_6d9b9ac9dec01e 2-4
+  s_67de29a0f0205f::t_d0b49d600e6425 5-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ee9a41174c7f6a8766387d33d3817511f0d4917d",
+  "prompts": {},
+  "sessions": {
+    "s_67de29a0f0205f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25436-d408-7323-851e-199e017e77e8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_6d9b9ac9dec01e": 35,
+    "t_d0b49d600e6425": 35
+  }
+}
