@@ -1,0 +1,24 @@
+README.md
+  s_2a7881f062b45f::t_d17378c01eece9 96
+README.zh-CN.md
+  s_2a7881f062b45f::t_7412802c34807a 96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a68cce234b0a5aee2a422c749ec62301a161b981",
+  "prompts": {},
+  "sessions": {
+    "s_2a7881f062b45f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2595c-0779-7ff3-ae25-79dadf6fbd6b",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_169695b068ca3e": 18
+  }
+}
