@@ -7,8 +7,10 @@ on:
 jobs:
   sync-labels:
     runs-on: ubuntu-latest
+    permissions:
+      issues: write
     steps:
-      - name: Create default labels
+      - name: Sync default labels
         uses: actions/github-script@v7
         with:
           script: |
@@ -76,48 +78,48 @@ jobs:
               {
                 name: 'stale',
                 description: 'This issue has not had recent activity or appears to be solved',
-                color: 'eeeeee'
+                color: 'eeeeee',
+                updateDescription: true
               },
               {
                 name: 'wontfix',
                 description: 'This issue will not be fixed or otherwise handled',
-                color: 'eeeeee'
+                color: 'eeeeee',
+                updateDescription: true
               },
               {
                 name: 'notabug',
                 description: 'This issue does not describe a bug',
-                color: 'eeeeee'
+                color: 'eeeeee',
+                updateDescription: true
               }
             ];
 
             for (const label of labels) {
+              const params = {...context.repo, name: label.name};
               try {
-                // 先检查标签是否存在
-                try {
-                  await github.rest.issues.getLabel({
-                    owner: context.repo.owner,
-                    repo: context.repo.repo,
-                    name: label.name
-                  });
-                  console.log(`跳过已存在的标签: ${label.name}`);
-                  continue; // 如果标签存在，跳过创建
-                } catch (error) {
-                  if (error.status !== 404) {
-                    throw error; // 如果不是 404 错误，抛出异常
+                const existing = await github.rest.issues.getLabel(params).catch(error => {
+                  if (error.status !== 404) throw error;
+                  return null;
+                });
+
+                if (existing) {
+                  if (label.updateDescription && existing.data.description !== label.description) {
+                    await github.rest.issues.updateLabel({...params, description: label.description});
+                    console.log(`成功更新标签描述: ${label.name}`);
+                  } else {
+                    console.log(`跳过已存在的标签: ${label.name}`);
                   }
-                  // 标签不存在，继续创建
+                  continue;
                 }
 
-                // 创建新标签
                 await github.rest.issues.createLabel({
-                  owner: context.repo.owner,
-                  repo: context.repo.repo,
-                  name: label.name,
+                  ...params,
                   color: label.color,
                   description: label.description
                 });
                 console.log(`成功创建标签: ${label.name}`);
               } catch (error) {
-                console.error(`处理标签 ${label.name} 时出错:`, error);
+                core.setFailed(`处理标签 ${label.name} 时出错: ${error.message}`);
               }
             }

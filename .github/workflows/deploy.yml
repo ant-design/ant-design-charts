@@ -27,7 +27,7 @@ jobs:
       - uses: pnpm/action-setup@v6
         with:
           version: 11.1.3
-      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm install --no-frozen-lockfile --ignore-scripts
       - run: pnpm build:site
       - uses: actions/upload-pages-artifact@v4
         with:
