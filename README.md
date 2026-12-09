@@ -93,7 +93,7 @@ Open `http://localhost:8000`. Run `pnpm build:site` to generate the static site 
 
 ## Contributing
 
-Read the [contribution guide](./CONTRIBUTING.zh-CN.md) before opening a pull request. To report a bug, [open an issue](https://github.com/ant-design/ant-design-charts/issues/new/choose) with a minimal reproduction.
+To report a bug, [open an issue](https://github.com/ant-design/ant-design-charts/issues/new/choose) with a minimal reproduction.
 
 For community channels, including DingTalk, see [Contact Us](https://ant-design-charts.antgroup.com/en/manual/contact/).
 

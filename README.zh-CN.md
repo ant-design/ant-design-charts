@@ -93,7 +93,7 @@ pnpm start
 
 ## 贡献与交流
 
-提交 PR 前请阅读[贡献指南](./CONTRIBUTING.zh-CN.md)。反馈问题时，欢迎[提交 Issue](https://github.com/ant-design/ant-design-charts/issues/new/choose)并附上最小复现。
+反馈问题时，欢迎[提交 Issue](https://github.com/ant-design/ant-design-charts/issues/new/choose)并附上最小复现。
 
 钉钉群及其他社区渠道见[联系我们](https://ant-design-charts.antgroup.com/manual/contact/)。
 
