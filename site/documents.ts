@@ -1,0 +1,91 @@
+import { dirname, posix } from 'node:path';
+import { demosByPath, docPath, readMarkdown, type Language } from './content/index.ts';
+import { graphDemoId, renderDemo } from './demos.ts';
+import { escapeHtml as h } from './viste/routes.ts';
+import type { Labels, Page, SiteContext } from './viste/types.ts';
+
+const attribute = (html: string, name: string) => new RegExp(`\\b${name}="([^"]*)"`).exec(html)?.[1];
+const resolveSource = (file: string, path: string) => path.startsWith('@/')
+  ? path.slice(2)
+  : posix.join(dirname(file), path);
+
+export function prepareDocument(context: SiteContext, page: Extract<Page, { kind: 'article' }>, labels: Labels) {
+  const { article, locale } = page;
+  const language = locale.lang as Language;
+  const index = new Map<string, string>();
+  const embedded = new Map<string, string>();
+
+  const read = (file: string): string => {
+    const { text } = readMarkdown(file);
+    // Unwrap the legacy band-scale diagram so the next runnable fence can open normally.
+    const markdown = text.replace(/^```js\r?\n(^```plain\r?\n[\s\S]*?^```\r?\n)^```\r?$/m, '$1');
+    return markdown.replace(/^(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\1[ \t]*$|<embed\b[^>]*>\s*<\/embed>|<Playground\b[^>]*>\s*<\/playground>|<code\s+src="[^"]+"[^>]*>[\s\S]*?<\/code>/gim, (tag) => {
+      if (/^<embed\b/i.test(tag)) return '\n\n' + read(resolveSource(file, attribute(tag, 'src')!)) + '\n\n';
+      let html: string;
+      if (/^<Playground\b/i.test(tag)) {
+        const path = attribute(tag, 'path');
+        const source = 'examples' + (path === '/statistics/violin/demo/violin.js' ? '/statistics/violin/demo/basic.js' : path);
+        const demo = demosByPath.get(source);
+        if (!demo) throw new Error(`Unknown example ${source} in ${file}`);
+        html = renderDemo({ source }, demo.title[language], labels, attribute(tag, 'rid'));
+      } else if (tag.startsWith('<code')) {
+        const source = resolveSource(file, attribute(tag, 'src')!);
+        const title = tag.slice(tag.indexOf('>') + 1, -'</code>'.length);
+        const componentList = source.endsWith('/components-list.tsx');
+        html = renderDemo({ source, component: true, language: componentList ? language : undefined },
+          title, labels, componentList ? undefined : graphDemoId(source));
+      } else {
+        const opening = /^(?:`{3,}|~{3,})(\w+)\s+\|\s+ob\b[^\n]*\n/.exec(tag);
+        if (!opening) return tag;
+        const code = tag.slice(opening[0].length, tag.lastIndexOf('\n') + 1);
+        html = renderDemo({ source: `example.${opening[1]}`, code }, '', labels);
+      }
+      const id = `<div data-viste-demo="${embedded.size}"></div>`;
+      embedded.set(id, html);
+      return `\n\n${id}\n\n`;
+    });
+  };
+
+  const localPrefix = locale.prefix ? `/${locale.prefix}` : '';
+  const link = (href: string) => {
+    const cached = index.get(href);
+    if (cached !== undefined) return cached;
+    let result = href;
+    if (href && !/^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(href)) {
+      const [pathname, suffix] = /^([^?#]*)(.*)$/.exec(href)!.slice(1);
+      if (pathname.endsWith('.md')) {
+        const source = pathname.startsWith('/') ? `docs${pathname}` : resolveSource(article.source, pathname);
+        result = localPrefix + '/' + docPath(source) + suffix;
+      } else {
+        const target = new URL(pathname, `https://site.invalid${page.href.slice(0, -1)}`).pathname;
+        const unlocalized = target.replace(/^\/en(?=\/)/, '');
+        const original = unlocalized.endsWith('/') ? unlocalized : unlocalized + '/';
+        const normalized = original.replace(/^\/options\/plots\/core\//, '/options/plots/');
+        const candidates = [normalized, docPath(normalized.slice(1, -1))].map((path) => path.startsWith('/') ? path : '/' + path);
+        const explicitlyEnglish = pathname.startsWith('/en/');
+        const chineseAnchor = /[\p{Script=Han}]/u.test(decodeURIComponent(suffix));
+        const ordered = candidates.flatMap((path) => {
+          if (explicitlyEnglish) return ['/en' + path];
+          return chineseAnchor && localPrefix ? [path, localPrefix + path] : [localPrefix + path, path];
+        });
+        const existing = ordered.find((candidate) => context.pages.some((item) => item.href === candidate));
+        if (existing) result = existing + suffix;
+        else if (!pathname.startsWith('/')) result = target + suffix;
+      }
+    }
+    index.set(href, result);
+    return result;
+  };
+
+  const html = (text: string) => {
+    // Unwrap the legacy band-scale diagram so the next runnable fence can open normally.
+    const markdown = text.replace(/^```js\r?\n(^```plain\r?\n[\s\S]*?^```\r?\n)^```\r?$/m, '$1');
+    return markdown.replace(/<Badge\b[^>]*>/gi, (tag) => `<span class="doc-badge ${h(attribute(tag, 'type') ?? '')}">`)
+      .replace(/<\/Badge>/gi, '</span>')
+      .replace(/(?:href|src)="([^"]+)"/g, (value, href: string) => value.replace(href, () => h(link(href))));
+  };
+
+  const source = read(article.source);
+  const expand = (html: string) => html.replace(/<div data-viste-demo="\d+"><\/div>/g, (marker) => embedded.get(marker) ?? marker);
+  return { source, link, html, expand };
+}

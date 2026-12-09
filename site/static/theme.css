@@ -1,0 +1,21 @@
+:root {
+  color-scheme: light;
+  --content-width: 1320px;
+  --gutter: clamp(18px, 4vw, 44px);
+  --header-height: 68px;
+  --radius: 8px;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --background: #fff;
+  --surface: #f8faff;
+  --raised: #f1f5fb;
+  --raised-hover: #eaf3ff;
+  --text: #17233b;
+  --muted: #52627a;
+  --border: #e2e9f3;
+  --accent: #0958d9;
+  --accent-hover: #003eb3;
+  --on-accent: #fff;
+  --hero-background: #f3f8ff;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
