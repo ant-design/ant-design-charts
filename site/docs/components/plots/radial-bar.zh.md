@@ -62,9 +62,9 @@ order: 21
 | innerRadius | 内径 | number[0~1]  | 0 |
 | startAngle | 起始角度 | number  | - |
 | endAngle | 起始角度 | number  | - |
-| stack | 柱状图是否堆叠 | boolean\|[Stack](#stack) | false |
-| group | 柱状图是否分组 | boolean\|[Group](#group) | false |
-| markBackground | 元素背景配置，和配置柱子无区别，可以看做是放置于底层的 Column 组件，需要配置 `scale.y.domain` 才能生效 | [MarkBackground](#markBackground) | - |
+| stack | 是否堆叠，参见[堆叠示例](#example-radial-bar-stacked) | boolean\|[Stack](/components/plots/column#stack) | false |
+| group | 是否分组，参见[分组示例](#example-radial-bar-grouped) | boolean\|[Group](/components/plots/column#group) | false |
+| markBackground | 元素背景配置，和配置柱子无区别，可以看做是放置于底层的 Column 组件，需要配置 `scale.y.domain` 才能生效 | [MarkBackground](#markbackground) | - |
 | title | 用于指定图表的标题内容，详见[标题](/options/plots/title) | object（可选） | - |
 | legend | 图表的辅助元素，使用颜色、大小、形状区分不同的数据类型，用于图表中数据的筛选，详见[图例](/options/plots/legend) | object（可选） | - |
 | label | 数据标签是给图表添加标注的手段之一，详见[标签](/options/plots/label) | object（可选） | - |

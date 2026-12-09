@@ -679,14 +679,14 @@ createRoot(document.getElementById('container')).render(<Demo />);
 
 #### 非笛卡尔坐标系下
 
-支持 `outside`, `inside` 两种。见 [饼图/环形图](/zh/examples/general/pie/#donut-base)。
+支持 `outside` 和 `inside` 两种位置。见[饼图：调整标签位置](/components/plots/pie#example-pie-outer-label)。
 
 | position   | 用途                                                    | 使用前                                                                                                              | 使用后                                                                                                      |
 | ---------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | `spider`   | 调整标签沿坐标轴边沿两端对齐，适用于 polar 坐标系       | ![without-spider](https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*zadTTJI2nOEAAAAAAAAAAAAADmJ7AQ/original)   | ![spider](https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*gC20SLxWVicAAAAAAAAAAAAADmJ7AQ/original)   |
 | `surround` | 调整标签环形环绕做坐标系，适用于 polar 坐标系下的玫瑰图 | ![without-surround](https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*Cx8zT7vT5bUAAAAAAAAAAAAADmJ7AQ/original) | ![surround](https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*lRJqTLldgRYAAAAAAAAAAAAADmJ7AQ/original) |
 
-此外，针对面积图提供特殊 `area`，见 [面积图特殊标签](/zh/examples/general/area/#label)。针对 radial 类型的图标，增加了 `spider`、`surround` 两种类型。
+面积图还支持 `position: 'area'`，用于把标签放在面积区域内。
 
 | position | 用途                                                   | 使用前                                                                                                       | 使用后                                                                                                  |
 | -------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |

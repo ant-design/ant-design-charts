@@ -204,4 +204,4 @@ KDE 数据转换是 Ant Design Charts 中一个强大的工具，可以帮助你
 
 在不同的坐标系中使用 KDE，可以为数据分布提供不同的视角。结合其他图表类型，如箱线图，可以创建更丰富的数据可视化。
 
-更多的案例，可以查看[图表示例 - 小提琴图](/examples#general-violin)页面。
+更多案例见[小提琴图：核密度图](/components/plots/violin#example-violin-density)。

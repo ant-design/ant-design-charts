@@ -315,4 +315,4 @@ const Demo = () => {
 createRoot(document.getElementById('container')).render(<Demo />);
 ```
 
-更多主题相关的示例，可以查看[图表示例 - 主题](/examples#style-theme)页面。
+也可以查看 [Classic](/options/plots/theme/classic) 和 [Classic Dark](/options/plots/theme/classic-dark) 的使用示例。

@@ -851,5 +851,5 @@ const Demo = () => {
 createRoot(document.getElementById('container')).render(<Demo />);
 ```
 
-更多的案例，可以查看 [图表示例 - 坐标轴](/examples/component/axis/#axis-x) 页面。
+有关刻度值格式的更多示例，参见[柱状图：自定义轴标签](/components/plots/column#example-column-label-text)。
 

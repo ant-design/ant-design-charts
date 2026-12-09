@@ -327,4 +327,4 @@ const Demo = () => {
 createRoot(document.getElementById('container')).render(<Demo />);
 ```
 
-For more examples, see the [Chart Examples - Axis](/examples/component/axis/#axis-x) page.
+For another example of formatting tick labels, see [Column: Custom Axis Labels](/components/plots/column#example-column-label-text).

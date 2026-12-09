@@ -44,7 +44,6 @@ const DemoDualAxes = () => {
         label: { position: 'inside' },
         scale: { y: { domainMax: 1200 } },
         interaction: {
-          elementHighlight: true,
           elementHighlight: { background: true },
         },
       },

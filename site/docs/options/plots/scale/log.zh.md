@@ -108,7 +108,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 }
 ```
 
-如果需要最小值 `domainMin:0` 的情况， 可参考 [图表示例 - 对数柱形图](/examples#column-log)页面。
+对数比例尺的定义域不能包含 `0`。如果需要从 `0` 开始的坐标轴，可使用[线性比例尺](/options/plots/scale/linear)并设置 `domainMin: 0`。
 
 ## 示例
 

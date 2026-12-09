@@ -22,7 +22,6 @@ const DemoDualAxes = () => {
         style: { maxWidth: 80 },
         label: { position: 'inside' },
         interaction: {
-          elementHighlight: true,
           elementHighlight: { background: true },
         },
       },

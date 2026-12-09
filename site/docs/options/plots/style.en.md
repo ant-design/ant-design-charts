@@ -61,6 +61,10 @@ const Demo = () => {
 createRoot(document.getElementById('container')).render(<Demo />);
 ```
 
+## Drawing Properties
+
+Mark styles and component styles such as `label.style` use the graphics engine's drawing properties. Common options include `fill` and `fillOpacity` for interiors; `stroke`, `strokeOpacity`, `lineWidth`, and `lineDash` for outlines; and `opacity` for the whole shape. For examples of passing these properties to a mark, see [Mark Style](#mark-style).
+
 ## View Style
 
 The styles of each area can be set in the form of `${name}${Style}`, among them, Style is all styles supported by the rectangle of G, such as `fill`，`stroke`,etc. Please note that the first letter should be capitalized to form camel case.

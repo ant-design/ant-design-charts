@@ -25,15 +25,12 @@ const DemoColumn = () => {
     annotations.push({
       type: 'text',
       data: [k, value],
-      style: {
-        textAlign: 'center',
-        fontSize: 14,
-        fill: 'rgba(0,0,0,0.85)',
-      },
       xField: 'year',
       yField: 'value',
       style: {
         text: `${value}`,
+        fontSize: 14,
+        fill: 'rgba(0,0,0,0.85)',
         textBaseline: 'bottom',
         position: 'top',
         textAlign: 'center',

@@ -204,4 +204,4 @@ import { regressionLinear } from 'd3-regression';
 };
 ```
 
-更多统计回归线案例见 [数据分析-回归线](/examples#analysis-regression)。
+完整的回归线案例见[散点图：添加回归线](/components/plots/scatter#example-scatter-line)。

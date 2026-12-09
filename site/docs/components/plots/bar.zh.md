@@ -79,7 +79,7 @@ conversionTag: {
 | group | 条形图是否分组 | boolean\|[Group](#group) | false |
 | percent | 堆叠状态下条形图是否百分比展示 | boolean | false |
 | conversionTag | 转化率配置 | [conversionTag](#conversiontag) | - |
-| markBackground | 元素背景配置，和配置柱子无区别，可以看做是放置于底层的 bar 组件，需要配置 `scale.y.domain` 才能生效 | [MarkBackground](#markBackground) | - |
+| markBackground | 元素背景配置，和配置柱子无区别，可以看做是放置于底层的 bar 组件，需要配置 `scale.y.domain` 才能生效 | [MarkBackground](#markbackground) | - |
 | title | 用于指定图表的标题内容，详见[标题](/options/plots/title) | object（可选） | - |
 | axis | 用于建立数据与视觉位置的映射关系，详见[坐标轴](/options/plots/axis) | object（可选） | - |
 | legend | 图表的辅助元素，使用颜色、大小、形状区分不同的数据类型，用于图表中数据的筛选，详见[图例](/options/plots/legend) | object（可选） | - |
