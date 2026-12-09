@@ -1,0 +1,108 @@
+site/content/index.ts
+  s_dd127d40dc2bb6::t_08746b4ce02448 59,62,65,83,88,91,93,102-109,142,196,207
+site/docs/options/plots/interaction/brushYFilter.zh.md
+  s_31f82433e222c2::t_7180fa4242603e 20
+site/docs/options/plots/interaction/elementHighlightByX.zh.md
+  s_31f82433e222c2::t_7180fa4242603e 33
+site/docs/options/plots/interaction/legendFilter.zh.md
+  s_31f82433e222c2::t_7180fa4242603e 17
+site/docs/options/plots/scale/linear.zh.md
+  s_31f82433e222c2::t_7180fa4242603e 31
+site/documents.ts
+  s_dd127d40dc2bb6::t_08746b4ce02448 7,17-18,38,55-65,67,86,161,177
+site/docs/options/plots/interaction/elementHighlight.zh.md
+  s_31f82433e222c2::t_7180fa4242603e 31
+site/docs/options/plots/interaction/elementSelect.zh.md
+  s_31f82433e222c2::t_7180fa4242603e 36
+site/docs/options/plots/interaction/brushYHighlight.zh.md
+  s_31f82433e222c2::t_7180fa4242603e 30
+site/viste/gallery.ts
+  s_dd127d40dc2bb6::t_08746b4ce02448 9,17,19
+site/docs/options/plots/theme/classicDark.zh.md
+  s_31f82433e222c2::t_7180fa4242603e 12
+site/docs/options/plots/interaction/elementHighlightByColor.zh.md
+  s_31f82433e222c2::t_7180fa4242603e 31
+site/docs/options/plots/interaction/legendHighlight.zh.md
+  s_31f82433e222c2::t_7180fa4242603e 30
+site/docs/examples/all.en.md
+  s_dd127d40dc2bb6::t_08746b4ce02448 1-3
+site/viste/types.ts
+  s_dd127d40dc2bb6::t_08746b4ce02448 79
+site/docs/options/plots/legend.zh.md
+  s_31f82433e222c2::t_7180fa4242603e 1366
+site/docs/options/plots/interaction/chartIndex.zh.md
+  s_31f82433e222c2::t_7180fa4242603e 12
+site/docs/options/plots/theme/academy.zh.md
+  s_31f82433e222c2::t_7180fa4242603e 12
+site/docs/examples/all.zh.md
+  s_dd127d40dc2bb6::t_08746b4ce02448 1-3
+site/docs/options/plots/interaction/elementSelectByX.zh.md
+  s_31f82433e222c2::t_7180fa4242603e 31
+site/docs/options/plots/interaction/brushXHighlight.zh.md
+  s_31f82433e222c2::t_7180fa4242603e 30
+site/docs/options/plots/interaction/brushFilter.zh.md
+  s_31f82433e222c2::t_7180fa4242603e 20
+site/docs/options/plots/theme/classic.zh.md
+  s_31f82433e222c2::t_7180fa4242603e 12
+site/docs/options/plots/interaction/brushXFilter.zh.md
+  s_31f82433e222c2::t_7180fa4242603e 20
+site/docs/options/plots/interaction/elementSelectByColor.zh.md
+  s_31f82433e222c2::t_7180fa4242603e 31
+site/docs/options/plots/interaction/fisheye.zh.md
+  s_31f82433e222c2::t_7180fa4242603e 12
+site/demos.ts
+  s_31f82433e222c2::t_5d9320ed138e10 29,44,53-54,67,75-77,80,84,87,91-92,125
+site/docs/options/plots/interaction/brushHighlight.zh.md
+  s_dd127d40dc2bb6::t_b621a97d1feff5 29,240,250-251,343,348-360,362,366-367
+site/index.ts
+  s_31f82433e222c2::t_9c6b26e7a8216e 5,9,28-29,31-34,36-51
+site/playwright.config.ts
+  s_31f82433e222c2::t_292269a5517d32 1-15
+site/static/charts.css
+  s_31f82433e222c2::t_fea89eb6c3fc08 8-9,51-52,103,105,108,113,140-142,144-180,192-194
+site/static/charts.js
+  s_31f82433e222c2::t_a1a5704f8f3818 32-36,38-39,41,74-88,96,100-112,124,163
+site/static/site.css
+  s_31f82433e222c2::t_f4f6f028693cce 282-283
+site/static/site.js
+  s_31f82433e222c2::t_138d15d8dea7e7 19-21,23-31,34-35
+site/viste/e2e/site.spec.ts
+  s_31f82433e222c2::t_39e655ecafbd0b 1-115
+site/viste/markdown.test.ts
+  s_31f82433e222c2::t_85c77976abad62 62-78
+site/viste/markdown.ts
+  s_31f82433e222c2::t_9dc3d482cd91e5 2,89-91
+site/viste/render.ts
+  s_31f82433e222c2::t_ed800ca6abf737 1-4,13,22,73,97-108,113,135,186,193-196,204
+site/workbench/editor.js
+  s_31f82433e222c2::t_674394aa204981 6-7,9-10,19,23,25,37-43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7a6a67570195e6d05e2115a7c059224d340379a8",
+  "prompts": {},
+  "sessions": {
+    "s_31f82433e222c2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25a49-73e3-7073-a120-13de0e578977",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    },
+    "s_dd127d40dc2bb6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25a4c-92d2-7b43-a2c6-1552a9fbbb96",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_08746b4ce02448": 1,
+    "t_37f1cddc48d117": 1,
+    "t_7180fa4242603e": 1
+  }
+}
