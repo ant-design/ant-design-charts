@@ -43,7 +43,7 @@ Multiple labels can be added to a mark:
 Each mark can have multiple labels. Here's a simple example:
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -93,7 +93,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 `label` text element content configuration
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

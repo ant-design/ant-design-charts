@@ -10,7 +10,7 @@ order: 1
 A mind-mapping tool to help users organize and express their thoughts systematically.
 
 ```js
-import { MindMap } from '@ant-design/graphs';
+import { MindMap } from '@ant-design/charts';
 ```
 
 ## When to Use

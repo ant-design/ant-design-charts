@@ -39,7 +39,9 @@ export function redirectPreview(input: DemoInput, href: string) {
 
 function registerPreview(input: DemoInput, { href, anchor, card, preferred }: DemoPage, redirectOnly = false) {
   const code = input.code ?? readFileSync(resolve(root, input.source), 'utf8');
-  const key = JSON.stringify([input.code === undefined ? input.source : code, input.language, input.component]);
+  // Keep the preview URLs generated before the inline snippets switched to the main package.
+  const identity = input.code?.replace(/(\bfrom\s+['"])@ant-design\/charts(['"])/g, '$1@ant-design/plots$2') ?? input.source;
+  const key = JSON.stringify([identity, input.language, input.component]);
   const id = createHash('sha256').update(key).digest('hex').slice(0, 16);
   const destination = href + (anchor ? '#' + anchor : '');
   const previous = previews.get(id);
@@ -58,14 +60,11 @@ export function renderDemo(input: DemoInput, title: string, labels: Labels, page
   const { anchor, alias, card, caption, description } = page;
   const { id, code } = registerPreview(input, page);
   const extension = extname(input.source).slice(1);
-  const sourceActions = card ? `<button type="button" data-demo-reset hidden>${h(labels.resetDemo)}</button>
-      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter" hidden>${h(labels.runDemo)}</button>` :
-    `<button type="button" data-copy-code data-copied="${h(labels.copied)}" hidden>${h(labels.copy)}</button>`;
   const editorAttributes = card ? ` data-demo-editor data-editor-label="${h(labels.codeEditor)}"${input.component ? ' data-demo-component' : ''}` : '';
   const source = `<div class="docs-code demo-source"${editorAttributes}>
-    <div class="docs-code-toolbar"><span>${h(extension)}</span>
-      <div class="demo-editor-actions">${sourceActions}</div>
-    </div>
+    ${card ? '' : `<div class="docs-code-toolbar"><span>${h(extension)}</span>
+      <button type="button" data-copy-code data-copied="${h(labels.copied)}" hidden>${h(labels.copy)}</button>
+    </div>`}
     <pre tabindex="0"><code class="language-${h(extension)}">${h(code)}</code></pre>
   </div>`;
   const stage = `<div class="demo-stage">
@@ -77,11 +76,10 @@ export function renderDemo(input: DemoInput, title: string, labels: Labels, page
   const details = `<details class="demo-code"><summary>${h(labels.demoSource)}</summary>${source}</details>`;
   const cardControls = `<div class="demo-card-controls">
     <div class="demo-card-toolbar" hidden>
-      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="${h(labels.hideDemoSource)}"><span>${h(labels.demoSource)}</span></button>
-      <div class="demo-quick-actions">
-        <button type="button" data-demo-copy data-copied="${h(labels.copied)}" hidden>${h(labels.copy)}</button>
-        <button type="button" data-demo-edit>${h(labels.editDemo)}</button>
-      </div>
+      <button type="button" data-demo-copy data-copied="${h(labels.copied)}" hidden>${h(labels.copy)}</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">${h(labels.runDemo)}</button>
+      <button type="button" data-demo-wide aria-pressed="false">${h(labels.demoWide)}</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="${h(labels.hideDemoSource)}">${h(labels.demoSource)}</button>
     </div>
     ${details}
   </div>`;
@@ -93,24 +91,37 @@ export function renderDemo(input: DemoInput, title: string, labels: Labels, page
   </section>`;
 }
 
+const chartsModule = '@ant-design/charts';
+const chartsNamespaceImport = `import * as charts from '${chartsModule}';`;
 const packages = { charts: 'charts', plots: 'plots', graphs: 'graphs', maps: 'maps', 'charts-util': 'util' };
-const libraryObject = (names: Iterable<string>) => `{ ${[...names].filter((name) => name !== 'insert-css').map((name) => `${JSON.stringify(name)}: require(${JSON.stringify(name)})`).join(', ')} }`;
+function libraryObject(names: Iterable<string>, chartExports: string[] = []) {
+  const libraries = [...names].filter((name) => name !== 'insert-css').map((name) => {
+    const module = JSON.stringify(name);
+    const value = name === chartsModule
+      ? (chartExports.length ? `{ ${chartExports.join(', ')} }` : 'charts')
+      : `require(${module})`;
+    return `${module}: ${value}`;
+  });
+  return `{ ${libraries.join(', ')} }`;
+}
 
 export async function buildPreviews(files: Map<string, string>, redirect: (href: string) => string) {
-  const editableImports = new Set(['react', 'react-dom', 'react-dom/client', 'react/jsx-runtime', '@ant-design/charts']);
+  const editableImports = new Set([
+    'react', 'react-dom', 'react-dom/client', 'react/jsx-runtime', chartsModule,
+  ]);
   const entries = new Map([...previews].filter(([, demo]) => !demo.redirectOnly).map(([id, demo]) => {
     const compatibleSource = demo.code
       .replace(/(import\s*\{\s*createRoot\s*\}\s*from\s*['"])react-dom(['"])/, '$1react-dom/client$2')
       // The legacy Poptip preview repeats an unused declaration before the populated data.
       .replace(/^  const data = \[\];\n(?=  const groups = [^\n]*\n  const centers = \[\n(?:[^\n]*\n){5}  const data = generateScatterData\(\);)/m, '');
     const code = compileDemo(compatibleSource);
-    const imports = demoImports(code);
+    const { imports, namedExports } = demoImports(code, chartsModule);
     if (demo.component) {
       imports.add('react');
       imports.add('react-dom/client');
     }
     if (demo.editable) for (const item of imports) editableImports.add(item);
-    return [id, { code, imports }];
+    return [id, { code, imports, namedExports }];
   }));
   const result = await build({
     absWorkingDir: root,
@@ -150,14 +161,19 @@ export async function buildPreviews(files: Map<string, string>, redirect: (href:
         }));
         builder.onLoad({ filter: /^modules$/, namespace: 'demo-entry' }, () => ({
           resolveDir: root,
-          contents: `export default ${libraryObject(editableImports)};`,
+          contents: `${chartsNamespaceImport}
+            export default ${libraryObject(editableImports)};`,
         }));
         builder.onLoad({ filter: /.*/, namespace: 'demo-entry' }, ({ path }) => {
           const demo = previews.get(path)!;
-          const { code, imports } = entries.get(path)!;
+          const { code, imports, namedExports } = entries.get(path)!;
+          const chartImport = namedExports.length
+            ? `import { ${namedExports.join(', ')} } from ${JSON.stringify(chartsModule)};`
+            : imports.has(chartsModule) ? chartsNamespaceImport : '';
           return {
             resolveDir: resolve(root, dirname(demo.source)),
-            contents: `const dependencies = ${libraryObject(imports)};
+            contents: `${chartImport}
+              const dependencies = ${libraryObject(imports, namedExports)};
               export default (session) => session.execute(dependencies, (require, exports, module, document) => {
                 ${code}
               }, ${Boolean(demo.component)});`,

@@ -1,4 +1,4 @@
-import { Scatter } from '@ant-design/plots';
+import { Scatter } from '@ant-design/charts';
 import { regressionQuad } from 'd3-regression';
 import React from 'react';
 import { createRoot } from 'react-dom/client';

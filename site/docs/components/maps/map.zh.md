@@ -5,10 +5,10 @@ title: 地图
 order: 1
 ---
 
-`@ant-design/maps` 基于 L7 3，需要浏览器支持 WebGL 2。`DotMap` 创建单个散点图层，`MapView` 渲染由 `layers` 声明的图层。两者可以使用同一套底图配置。
+`@ant-design/charts` 的地图组件基于 L7 3，需要浏览器支持 WebGL 2。`DotMap` 创建单个散点图层，`MapView` 渲染由 `layers` 声明的图层。两者可以使用同一套底图配置。
 
 ```tsx
-import { DotMap } from '@ant-design/maps';
+import { DotMap } from '@ant-design/charts';
 
 <DotMap
   data={[{ lng: 120.15, lat: 30.25, name: '西湖' }]}

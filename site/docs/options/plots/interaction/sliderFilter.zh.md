@@ -137,7 +137,7 @@ chart.on('sliderY:filter', (event) => {
 下面的示例展示了如何在折线图上添加基础的 X 轴缩略轴筛选功能：
 
 ```js | ob { autoMount: true }
-import { Line } from '@ant-design/plots';
+import { Line } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

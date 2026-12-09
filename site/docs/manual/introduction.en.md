@@ -19,22 +19,7 @@ redirect_from:
 
 #### Dependencies
 
-<table style="width:100%; margin: 0">
-  <tr>
-    <td>Main Package</td>
-    <td>Sub-packages/Dependencies</td>
-    <td>Description</td>
-  </tr>
-  <tr>
-    <td rowspan="2">@ant-design/charts</td>
-    <td>@ant-design/plots</td>
-    <td>Statistical Charts</td>
-  </tr>
-  <tr>
-    <td>@ant-design/graphs</td>
-    <td>Relationship Graphs</td>
-  </tr>
-</table>
+Import statistical charts, graphs, and maps from `@ant-design/charts`.
 
 #### Overview
 

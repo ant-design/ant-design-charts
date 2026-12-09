@@ -1,4 +1,4 @@
-import { NetworkGraph } from '@ant-design/graphs';
+import { NetworkGraph } from '@ant-design/charts';
 import React, { useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 

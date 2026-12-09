@@ -54,9 +54,7 @@
     "typescript": "5.9.3"
   },
   "dependencies": {
-    "@ant-design/graphs": "workspace:*",
-    "@ant-design/maps": "workspace:*",
-    "@ant-design/plots": "workspace:*",
+    "@ant-design/charts": "workspace:*",
     "antd": "^5.24.1",
     "insert-css": "^2.0.0",
     "lodash": "^4.17.21",

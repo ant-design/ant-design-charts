@@ -1,4 +1,4 @@
-import { WordCloud } from '@ant-design/plots';
+import { WordCloud } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

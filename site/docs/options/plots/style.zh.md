@@ -32,7 +32,7 @@ Ant Design Charts 中**样式（Style）** 主要用来控制标记和视图的�
 - `mark.encode` 更倾向于去设置和数据有关的通道，但是 `mark.style` 更倾向于去设置和数据无关的通道。虽然 `mark.style` 也同样支持回调去设置数据驱动的通道。
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -75,7 +75,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 比如下图中给各个区域染色：
 
 ```js | ob { autoMount: true }
-import { Scatter } from '@ant-design/plots';
+import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -173,7 +173,7 @@ Ant Design Charts 使用 [G](https://g.antv.antgroup.com/) 作为绘图引擎，
 类似的，我们也可以以相同的方式来配置坐标轴的网格线。
 
 ```js | ob { autoMount: true }
-import { Line } from '@ant-design/plots';
+import { Line } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -240,7 +240,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 类似的，我们也可以以相同的方式来配置标题的文字样式。
 
 ```js | ob { autoMount: true }
-import { Line } from '@ant-design/plots';
+import { Line } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

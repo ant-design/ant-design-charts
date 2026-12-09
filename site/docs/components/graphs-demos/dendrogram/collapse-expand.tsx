@@ -1,4 +1,4 @@
-import { Dendrogram, type DendrogramOptions } from '@ant-design/graphs';
+import { Dendrogram, type DendrogramOptions } from '@ant-design/charts';
 import React, { useEffect, useState } from 'react';
 
 export default () => {

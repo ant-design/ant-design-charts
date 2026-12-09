@@ -34,6 +34,7 @@
   },
   "dependencies": {
     "@ant-design/graphs": "workspace:^",
+    "@ant-design/maps": "workspace:^",
     "@ant-design/plots": "workspace:^",
     "lodash": "^4.17.21"
   },

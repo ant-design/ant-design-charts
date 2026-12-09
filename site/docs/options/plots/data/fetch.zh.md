@@ -28,7 +28,7 @@ Ant Design Charts 的 `fetch` 支持从远程接口获得数据，让数据源�
 举一个例子如下：
 
 ```js | ob { autoMount: true }
-import { Scatter } from '@ant-design/plots';
+import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

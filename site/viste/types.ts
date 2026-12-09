@@ -72,9 +72,8 @@ export interface Labels {
   demoSource: string;
   hideDemoSource: string;
   preview: string;
-  editDemo: string;
   runDemo: string;
-  resetDemo: string;
+  demoWide: string;
   codeEditor: string;
   search: string;
   close: string;

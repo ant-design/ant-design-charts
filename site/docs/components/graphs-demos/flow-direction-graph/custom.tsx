@@ -1,4 +1,4 @@
-import { FlowDirectionGraph, type FlowDirectionGraphOptions } from '@ant-design/graphs';
+import { FlowDirectionGraph, type FlowDirectionGraphOptions } from '@ant-design/charts';
 import insertCss from 'insert-css';
 import React from 'react';
 

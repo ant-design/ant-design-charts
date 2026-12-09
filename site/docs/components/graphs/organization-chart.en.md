@@ -10,7 +10,7 @@ order: 4
 Visually displays the hierarchical structure and departmental relationships within an organization.
 
 ```js
-import { OrganizationChart } from '@ant-design/graphs';
+import { OrganizationChart } from '@ant-design/charts';
 ```
 
 ## When to Use

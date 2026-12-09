@@ -22,7 +22,7 @@ sqrt 比例尺能够使数据在视觉上更加均匀分布，特别是对于具
 - 使用 sqrt 比例尺效果
 
 ```js | ob { autoMount: true }
-import { Scatter } from '@ant-design/plots';
+import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -55,7 +55,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 - 未使用 sqrt 比例尺效果
 
 ```js | ob { autoMount: true }
-import { Scatter } from '@ant-design/plots';
+import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -110,7 +110,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 使用 sqrt 比例尺映射散点图中的点大小，使数值差异更加明显。
 
 ```js | ob { autoMount: true }
-import { Scatter } from '@ant-design/plots';
+import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -152,7 +152,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 使用 sqrt 比例尺处理颜色渐变映射
 
 ```js | ob { autoMount: true }
-import { Scatter } from '@ant-design/plots';
+import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

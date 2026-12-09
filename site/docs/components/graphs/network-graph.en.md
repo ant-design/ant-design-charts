@@ -10,7 +10,7 @@ order: 7
 Displays a series of nodes (such as entities, objects, or concepts) and their connections or relationships.
 
 ```js
-import { NetworkGraph } from '@ant-design/graphs';
+import { NetworkGraph } from '@ant-design/charts';
 ```
 
 ## When to Use

@@ -26,7 +26,7 @@ There are currently 4 built-in states:
 ## Highlighted States
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -56,7 +56,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 ## Selected States
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

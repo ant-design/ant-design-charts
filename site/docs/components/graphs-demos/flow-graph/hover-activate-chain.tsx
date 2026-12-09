@@ -1,4 +1,4 @@
-import { type FlowDirectionGraphOptions, FlowGraph, RCNode } from '@ant-design/graphs';
+import { type FlowDirectionGraphOptions, FlowGraph, RCNode } from '@ant-design/charts';
 import React, { useEffect, useState } from 'react';
 
 const { TextNode } = RCNode;

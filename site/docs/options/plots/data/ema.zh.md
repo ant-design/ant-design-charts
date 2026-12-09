@@ -46,7 +46,7 @@ EMA（Exponential Moving Average，指数移动平均）是一种常用的数据
 以下示例展示如何在 Ant Design Charts 中对数据字段 `close` 应用 EMA 平滑变换。
 
 ```js | ob { autoMount: true }
-import { Line } from '@ant-design/plots';
+import { Line } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

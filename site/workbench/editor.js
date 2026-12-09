@@ -2,13 +2,9 @@ import { javascript } from '@codemirror/lang-javascript';
 import { basicSetup, EditorView } from 'codemirror';
 import { runPreview, showDemoError } from '/demo-preview.js';
 
-export function mountEditor(panel, mount, pre, original) {
-  const run = panel.querySelector('[data-demo-run]');
-  const reset = panel.querySelector('[data-demo-reset]');
-  let revision = 0;
-
+export function mountEditor(panel, mount, pre, original, run) {
   async function runCode() {
-    const request = ++revision;
+    if (run.disabled) return;
     const source = view.state.doc.toString();
     run.disabled = true;
     showDemoError(mount);
@@ -19,11 +15,11 @@ export function mountEditor(panel, mount, pre, original) {
       ]);
       // Only editor content submitted through Run is evaluated.
       const evaluate = new Function('require', 'exports', 'module', 'document', compileDemo(source));
-      if (request === revision) await runPreview(mount, (session) => session.execute(libraries, evaluate, panel.hasAttribute('data-demo-component')));
+      await runPreview(mount, (session) => session.execute(libraries, evaluate, panel.hasAttribute('data-demo-component')));
     } catch (error) {
-      if (request === revision) showDemoError(mount, error);
+      showDemoError(mount, error);
     } finally {
-      if (request === revision) run.disabled = false;
+      run.disabled = false;
     }
   }
 
@@ -38,7 +34,7 @@ export function mountEditor(panel, mount, pre, original) {
       EditorView.domEventHandlers({
         keydown(event) {
           if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
-            if (!run.disabled) runCode();
+            runCode();
             return true;
           }
           return false;
@@ -47,19 +43,5 @@ export function mountEditor(panel, mount, pre, original) {
     ],
   });
   pre.hidden = true;
-  run.hidden = false;
-  reset.hidden = false;
-  run.addEventListener('click', runCode);
-  reset.addEventListener('click', () => {
-    revision++;
-    run.disabled = false;
-    view.dispatch({
-      changes: { from: 0, to: view.state.doc.length, insert: original },
-      selection: { anchor: 0 },
-      scrollIntoView: true,
-    });
-    runPreview(mount, null);
-  });
-
-  return view;
+  return { readSource: () => view.state.doc.toString(), runCode };
 }

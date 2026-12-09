@@ -18,7 +18,7 @@ Ant Design Charts 中 **对数比例尺（log scale）** 是使用对数函数�
 ## 使用方式
 
 ```js | ob { autoMount: true }
-import { Scatter } from '@ant-design/plots';
+import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -115,7 +115,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 ### 格式化转化为 `linear`
 
 ```js | ob { autoMount: true }
-import { DualAxes } from '@ant-design/plots';
+import { DualAxes } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

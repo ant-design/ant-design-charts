@@ -1,4 +1,4 @@
-import { CirclePacking } from '@ant-design/plots';
+import { CirclePacking } from '@ant-design/charts';
 import { interpolateHcl } from 'd3-interpolate';
 import React from 'react';
 import { createRoot } from 'react-dom/client';

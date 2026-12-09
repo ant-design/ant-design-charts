@@ -10,7 +10,7 @@ order: 5
 Used to visually represent the steps and decision points of a process or system.
 
 ```js
-import { FlowGraph } from '@ant-design/graphs';
+import { FlowGraph } from '@ant-design/charts';
 ```
 
 ## When to Use

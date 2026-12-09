@@ -1,4 +1,4 @@
-import { NetworkGraph, type NetworkGraphOptions } from '@ant-design/graphs';
+import { NetworkGraph, type NetworkGraphOptions } from '@ant-design/charts';
 import React, { useEffect } from 'react';
 
 export default () => {

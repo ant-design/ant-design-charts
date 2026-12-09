@@ -22,16 +22,46 @@ export function compileDemo(source: string) {
   return outputText;
 }
 
-export function demoImports(code: string) {
-  const source = ts.createSourceFile('demo.js', code, ts.ScriptTarget.ESNext);
+export function demoImports(code: string, namedModule: string) {
+  const source = ts.createSourceFile('demo.js', code, ts.ScriptTarget.ESNext, true);
   const imports = new Set<string>();
-  const visit = (node: ts.Node) => {
+  const bindings = new Map<string, ts.Identifier>();
+  let useNamespace = false;
+
+  const collectImports = (node: ts.Node) => {
     if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 'require') {
       const argument = node.arguments[0];
-      if (argument && ts.isStringLiteral(argument)) imports.add(argument.text);
+      if (argument && ts.isStringLiteral(argument)) {
+        imports.add(argument.text);
+        if (argument.text === namedModule) {
+          const declaration = node.parent;
+          if (ts.isVariableDeclaration(declaration) && ts.isIdentifier(declaration.name)) {
+            bindings.set(declaration.name.text, declaration.name);
+          } else {
+            useNamespace = true;
+          }
+        }
+      }
     }
-    ts.forEachChild(node, visit);
+    ts.forEachChild(node, collectImports);
   };
-  visit(source);
-  return imports;
+  collectImports(source);
+
+  // Named imports compile to property reads on a require binding. Keep the full module for other access patterns.
+  const namedExports = new Set<string>();
+  const collectExports = (node: ts.Node) => {
+    if (useNamespace) return;
+    if (ts.isIdentifier(node) && bindings.has(node.text) && bindings.get(node.text) !== node) {
+      const access = node.parent;
+      if (ts.isPropertyAccessExpression(access) && access.expression === node) {
+        namedExports.add(access.name.text);
+      } else {
+        useNamespace = true;
+      }
+    }
+    ts.forEachChild(node, collectExports);
+  };
+  if (bindings.size) collectExports(source);
+
+  return { imports, namedExports: useNamespace ? [] : [...namedExports] };
 }

@@ -1,4 +1,4 @@
-import { Line } from '@ant-design/plots';
+import { Line } from '@ant-design/charts';
 import { Plugin } from '@antv/g-plugin-rough-canvas-renderer';
 import React from 'react';
 import { createRoot } from 'react-dom/client';

@@ -214,7 +214,7 @@ chart.emit('scrollbarY:filter', {
 下面的示例展示了如何在柱状图上添加基础的 X 轴滚动条筛选功能：
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -247,7 +247,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 这个示例展示了如何监听滚动条的 valuechange 事件，获取滚动条滑动前后的值：
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -279,7 +279,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 这个示例展示了如何设置滚动条的初始数据域范围，使图表初始显示指定的数据区间：
 
 ```js | ob { autoMount: true }
-import { Line } from '@ant-design/plots';
+import { Line } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

@@ -1,4 +1,4 @@
-import { Pie } from '@ant-design/plots';
+import { Pie } from '@ant-design/charts';
 import { Button } from 'antd';
 import { isEqual } from 'lodash';
 import React, { memo, useState } from 'react';

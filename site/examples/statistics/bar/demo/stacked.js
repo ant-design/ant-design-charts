@@ -1,4 +1,4 @@
-import { Bar } from '@ant-design/plots';
+import { Bar } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

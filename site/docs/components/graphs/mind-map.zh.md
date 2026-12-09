@@ -10,7 +10,7 @@ order: 1
 辅助用户系统整理与表达思想的思维辅助工具。
 
 ```js
-import { MindMap } from '@ant-design/graphs';
+import { MindMap } from '@ant-design/charts';
 ```
 
 ## 何时使用

@@ -1,4 +1,4 @@
-import { Pie } from '@ant-design/plots';
+import { Pie } from '@ant-design/charts';
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 

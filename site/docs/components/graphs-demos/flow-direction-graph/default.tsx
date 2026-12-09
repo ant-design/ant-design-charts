@@ -1,4 +1,4 @@
-import { FlowDirectionGraph, type FlowDirectionGraphOptions } from '@ant-design/graphs';
+import { FlowDirectionGraph, type FlowDirectionGraphOptions } from '@ant-design/charts';
 import React, { useEffect, useState } from 'react';
 
 export default () => {

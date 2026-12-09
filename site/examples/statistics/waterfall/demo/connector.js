@@ -1,4 +1,4 @@
-import { Waterfall } from '@ant-design/plots';
+import { Waterfall } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

@@ -100,7 +100,7 @@ chart.on('poptip:hide', (event) => {
 ### 示例二：散点图
 
 ```js | ob {  pin : false , autoMount: true }
-import { Scatter } from '@ant-design/plots';
+import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -210,7 +210,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 ### 示例三：玫瑰图
 
 ```js | ob {  pin : false , autoMount: true }
-import { Scatter } from '@ant-design/plots';
+import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

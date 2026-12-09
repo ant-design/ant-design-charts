@@ -3,7 +3,7 @@ title: Overview
 order: 0
 ---
 
-@ant-design/graphs is a React component library meticulously built on [G6](https://g6.antv.antgroup.com/en/manual/introduction). Its purpose is to provide developers with a collection of ready-to-use encapsulated "One Graph, One Action" components, while maintaining compatibility with G6 capabilities. This approach simplifies and streamlines the integration of relational graphs, making the process more efficient.
+The graph components in `@ant-design/charts` form a React component library meticulously built on [G6](https://g6.antv.antgroup.com/en/manual/introduction). Its purpose is to provide developers with a collection of ready-to-use encapsulated "One Graph, One Action" components, while maintaining compatibility with G6 capabilities. This approach simplifies and streamlines the integration of relational graphs, making the process more efficient.
 
 **Understanding "One Graph, One Action"**
 
@@ -95,7 +95,7 @@ Behaviors can be defined as either a static array or a dynamic function:
 - **(👍 Recommended)** Dynamic Function: Dynamically add or adjust interactions based on existing behaviors.
 
 ```jsx
-import { MindMap } from '@ant-design/graphs';
+import { MindMap } from '@ant-design/charts';
 
 export default () => {
   // Static array example
@@ -157,7 +157,7 @@ Transforms can be defined in two ways:
 - **(👍 Recommended)** Dynamic function: dynamically generate a new array of transformers based on the existing array.
 
 ```jsx
-import { MindMap } from '@ant-design/graphs';
+import { MindMap } from '@ant-design/charts';
 
 export default () => {
   // Static array approach
@@ -252,7 +252,7 @@ Plugins can be defined as either a static array or a dynamic function:
 - **(👍 Recommended)** Dynamic function: dynamically adjust the plugin list based on existing plugins.
 
 ```jsx
-import { MindMap } from '@ant-design/graphs';
+import { MindMap } from '@ant-design/charts';
 
 export default () => {
   // Static array approach

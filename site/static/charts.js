@@ -30,39 +30,46 @@ function enableCopy(button, readSource, handleError) {
 }
 
 for (const panel of document.querySelectorAll('[data-demo-editor]')) {
-  const mount = panel.closest('.live-demo').querySelector('[data-demo-mount]');
+  const card = panel.closest('.demo-card');
+  const mount = card.querySelector('[data-demo-mount]');
   const details = panel.closest('details');
   const toolbar = details.previousElementSibling;
   const toggle = toolbar.querySelector('[data-demo-toggle]');
-  const label = toggle.querySelector('span');
-  const expandLabel = label.textContent;
-  const edit = toolbar.querySelector('[data-demo-edit]');
+  const expandLabel = toggle.textContent;
+  const run = toolbar.querySelector('[data-demo-run]');
+  const wide = toolbar.querySelector('[data-demo-wide]');
   const pre = panel.querySelector(':scope > pre');
   let editor;
-  const readSource = () => editor ? editor.state.doc.toString() : pre.querySelector('code').textContent;
+  let loading;
+  const readSource = () => editor?.readSource() ?? pre.querySelector('code').textContent;
+  const loadEditor = () => loading ??= import('/assets/demo-editor.js').then(({ mountEditor }) => {
+    editor = mountEditor(panel, mount, pre, readSource(), run);
+    return editor;
+  }).catch((error) => {
+    loading = undefined;
+    showDemoError(mount, error);
+  });
+  const updateToggle = () => {
+    toggle.setAttribute('aria-expanded', String(details.open));
+    toggle.textContent = details.open ? toggle.dataset.collapseLabel : expandLabel;
+    if (details.open) loadEditor();
+  };
   details.querySelector('summary').hidden = true;
   toolbar.hidden = false;
   toggle.addEventListener('click', () => { details.open = !details.open; });
-  details.addEventListener('toggle', () => {
-    toggle.setAttribute('aria-expanded', String(details.open));
-    label.textContent = details.open ? toggle.dataset.collapseLabel : expandLabel;
+  details.addEventListener('toggle', updateToggle);
+  run.addEventListener('click', async () => {
+    if (!editor) details.open = true;
+    const ready = await loadEditor();
+    ready?.runCode();
   });
-  edit.addEventListener('click', async () => {
-    details.open = true;
-    edit.disabled = true;
-    try {
-      if (!editor) {
-        const { mountEditor } = await import('/assets/demo-editor.js');
-        editor = mountEditor(panel, mount, pre, readSource());
-      }
-      editor.focus();
-    } catch (error) {
-      showDemoError(mount, error);
-    } finally {
-      edit.disabled = false;
-    }
-  });
+  updateToggle();
   enableCopy(toolbar.querySelector('[data-demo-copy]'), readSource, (error) => showDemoError(mount, error));
+  wide.addEventListener('click', () => {
+    const expanded = card.classList.toggle('demo-wide');
+    wide.setAttribute('aria-pressed', String(expanded));
+    if (expanded) mount.scrollIntoView({ block: 'nearest' });
+  });
 }
 
 for (const gallery of document.querySelectorAll('[data-component-gallery]')) {

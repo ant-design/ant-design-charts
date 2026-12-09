@@ -18,7 +18,7 @@ order: 7
 响应式更新：动态过滤后自动触发视图更新
 
 ```js
-import { Line } from '@ant-design/plots';
+import { Line } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -301,7 +301,7 @@ chart.emit('brush:filter', {
 ## 案例
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

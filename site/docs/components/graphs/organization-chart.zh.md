@@ -10,7 +10,7 @@ order: 4
 直观展示组织内部的层级结构和部门关系。
 
 ```js
-import { OrganizationChart } from '@ant-design/graphs';
+import { OrganizationChart } from '@ant-design/charts';
 ```
 
 ## 何时使用

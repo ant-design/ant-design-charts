@@ -6,7 +6,7 @@ order: 9
 ### 1.如何在组件外获取图实例？
 
 ```jsx
-import { MindMap } from '@ant-design/graphs';
+import { MindMap } from '@ant-design/charts';
 
 export default () => {
   const graphRef = useRef();
@@ -22,7 +22,7 @@ Graph API 可参考 [G6 - API 列表](https://g6.antv.antgroup.com/api/graph/met
 所有 G6 支持的自定义扩展，Graphs 同样支持，并且写法与 G6 一致，教程可参考 [G6 - 自定义扩展](https://g6.antv.antgroup.com/manual/custom-extension/element)。
 
 ```jsx
-import { MindMap, G6 } from '@ant-design/graphs';
+import { MindMap, G6 } from '@ant-design/charts';
 import { CustomNode } from 'package-name/or/path-to-your-custom-node';
 
 const { register, ExtensionCategory }= G6;
@@ -37,7 +37,7 @@ export default () => {
 ### 3. 如何禁用所有交互
 
 ```jsx
-import { MindMap } from '@ant-design/graphs';
+import { MindMap } from '@ant-design/charts';
 
 export default () => {
   return <MindMap behaviors={[]} {...options} />;

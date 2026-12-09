@@ -122,7 +122,7 @@ Ant Design Charts 提供了两种自定义主题的方式：局部覆盖和完�
 对于需要完全控制主题的场景，可以创建自定义主题函数，然后注册并使用：
 
 ```js
-import { G2 } from '@ant-design/plots';
+import { G2 } from '@ant-design/charts';
 
 // 1. 定义主题函数
 function CustomTheme() {
@@ -167,7 +167,7 @@ G2.register('theme.custom', CustomTheme);
 下面的示例展示了如何使用内置的暗色主题：
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -202,7 +202,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 下面的示例展示了如何自定义默认颜色：
 
 ```js | ob { autoMount: true }
-import { Line } from '@ant-design/plots';
+import { Line } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -234,7 +234,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 下面的示例展示了如何自定义分类颜色方案：
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -279,7 +279,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 下面的示例展示了如何自定义视图区域的样式：
 
 ```js | ob { autoMount: true }
-import { Scatter } from '@ant-design/plots';
+import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

@@ -1,4 +1,4 @@
-import { Fishbone, type FishboneOptions } from '@ant-design/graphs';
+import { Fishbone, type FishboneOptions } from '@ant-design/charts';
 import React from 'react';
 
 const data = {

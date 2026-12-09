@@ -181,7 +181,7 @@ function locale(lang: Language): Locale {
       source: 'Markdown 源文', onThisPage: '本页目录', browse: '浏览页面', copy: '复制',
       copied: '已复制', copyPage: '复制全文', previous: '上一篇', next: '下一篇',
       all: '全部', categories: '示例分类', examples: '代码演示', demoSource: '查看代码', hideDemoSource: '收起代码',
-      preview: '图表预览', editDemo: '编辑', runDemo: '运行', resetDemo: '重置', codeEditor: '代码编辑器', search: '搜索', close: '关闭',
+      preview: '图表预览', runDemo: '运行', demoWide: '宽屏', codeEditor: '代码编辑器', search: '搜索', close: '关闭',
     } : undefined,
     navigation,
     home: {

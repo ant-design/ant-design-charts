@@ -1,4 +1,4 @@
-import { FlowDirectionGraph } from '@ant-design/graphs';
+import { FlowDirectionGraph } from '@ant-design/charts';
 import insertCss from 'insert-css';
 import React from 'react';
 import { createRoot } from 'react-dom/client';

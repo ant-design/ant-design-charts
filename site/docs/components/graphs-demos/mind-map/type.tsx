@@ -1,4 +1,4 @@
-import { MindMap, type MindMapOptions } from '@ant-design/graphs';
+import { MindMap, type MindMapOptions } from '@ant-design/charts';
 import { Divider } from 'antd';
 import React from 'react';
 

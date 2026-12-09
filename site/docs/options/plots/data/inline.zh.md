@@ -32,7 +32,7 @@ Ant Design Charts 的数据源来源有两种，一种是 `inline`，即直接�
 举一个例子如下：
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

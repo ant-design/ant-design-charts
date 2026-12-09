@@ -20,50 +20,10 @@ Possible causes:
 
 ### 2. Bundle size is too large, how to load on demand
 
-Solution 1: Import from es
+Use named imports from `@ant-design/charts`. Keep ES module syntax through your production build so your bundler can tree-shake unused exports.
 
-Import from the corresponding sub-package
-
-```ts
-// Statistical charts
-import Line from '@ant-design/plots/es/components/line';
-```
-
-Solution 2: Enable sideEffects
-
-Enable webpack sideEffects configuration, which should be enabled by default in webpack 4+.
-
-```ts
-{
-  optimization: {
-     sideEffects: true,
-  }
-}
-```
-
-Solution 3: Use [babel-plugin-import](https://github.com/ant-design/babel-plugin-import)
-
-```ts
-  // Install dependencies
-  npm install babel-plugin-import -D
-
-  // Configure .babelrc file
-  {
-    "plugins": [
-      ["import", {
-        "libraryName": "@ant-design/plots",
-        "libraryDirectory": "es"
-      }],
-      ["import", {
-        "libraryName": "@ant-design/graphs",
-        "libraryDirectory": "es"
-      }],
-      ["import", {
-        "libraryName": "@ant-design/maps",
-        "libraryDirectory": "es"
-      }]
-    ]
-  }
+```tsx
+import { Line } from '@ant-design/charts';
 ```
 
 ### 3. Why does the chart keep redrawing

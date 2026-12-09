@@ -1,5 +1,5 @@
-import type { OrganizationChartOptions } from '@ant-design/graphs';
-import { CollapseExpandIcon, OrganizationChart } from '@ant-design/graphs';
+import type { OrganizationChartOptions } from '@ant-design/charts';
+import { CollapseExpandIcon, OrganizationChart } from '@ant-design/charts';
 import { Divider } from 'antd';
 import React, { useEffect, useState } from 'react';
 

@@ -1,4 +1,4 @@
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import { forEach, groupBy } from 'lodash';
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';

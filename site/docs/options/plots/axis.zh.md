@@ -774,7 +774,7 @@ EffectTiming 支持配置的属性如下：
 ## 示例
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

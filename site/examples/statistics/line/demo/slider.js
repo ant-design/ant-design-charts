@@ -1,4 +1,4 @@
-import { Line } from '@ant-design/plots';
+import { Line } from '@ant-design/charts';
 import { format } from 'fecha';
 import React from 'react';
 import { createRoot } from 'react-dom/client';

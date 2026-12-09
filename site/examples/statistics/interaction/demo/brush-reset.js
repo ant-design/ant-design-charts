@@ -1,4 +1,4 @@
-import { G2, Scatter } from '@ant-design/plots';
+import { G2, Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

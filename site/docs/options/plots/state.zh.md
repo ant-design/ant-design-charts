@@ -36,7 +36,7 @@ Ant Design Charts 支持在 mark 层级通过 `state` 字段配置不同状态�
 #### 1. 配置式写法（推荐）
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -74,7 +74,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 状态样式属性支持函数，根据数据动态返回样式：
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -123,7 +123,7 @@ default:    1
 - `default` 为默认样式
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -182,7 +182,7 @@ Ant Design Charts 提供了丰富的交互，配合状态样式可实现多种�
 通过 `elementHighlight` 交互插件，配合 `active` 和 `inactive` 状态样式，实现鼠标悬停高亮效果：
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -220,7 +220,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 通过 `elementSelect` 交互插件，配合 `selected` 和 `unselected` 状态样式，实现点击选中效果：
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -258,7 +258,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 支持同时高亮与选中，常用于仪表盘、BI 报表等场景：
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

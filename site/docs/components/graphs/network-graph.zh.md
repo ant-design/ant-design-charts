@@ -10,7 +10,7 @@ order: 7
 展示一系列节点（如实体、对象或概念）以及它们之间的连接或关系。
 
 ```js
-import { NetworkGraph } from '@ant-design/graphs';
+import { NetworkGraph } from '@ant-design/charts';
 ```
 
 ## 何时使用

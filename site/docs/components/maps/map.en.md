@@ -5,10 +5,10 @@ title: Maps
 order: 1
 ---
 
-`@ant-design/maps` uses L7 3 and requires WebGL 2. `DotMap` creates a single point layer. `MapView` renders the layers you declare. Both use the same basemap configuration.
+The map components in `@ant-design/charts` use L7 3 and require WebGL 2. `DotMap` creates a single point layer. `MapView` renders the layers you declare. Both use the same basemap configuration.
 
 ```tsx
-import { DotMap } from '@ant-design/maps';
+import { DotMap } from '@ant-design/charts';
 
 <DotMap
   data={[{ lng: 120.15, lat: 30.25, name: 'West Lake' }]}

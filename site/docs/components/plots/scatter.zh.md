@@ -88,7 +88,7 @@ order: 5
 1. 如何自定义散点图形状？
 
 ```js
-import { G2, Scatter } from '@ant-design/plots';
+import { G2, Scatter } from '@ant-design/charts';
 
 // 自定义一个 Shape
 G2.register('shape.point.customShape', (style, context) => {

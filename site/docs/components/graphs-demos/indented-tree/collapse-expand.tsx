@@ -1,4 +1,4 @@
-import { CollapseExpandIcon, IndentedTree, type IndentedTreeOptions } from '@ant-design/graphs';
+import { CollapseExpandIcon, IndentedTree, type IndentedTreeOptions } from '@ant-design/charts';
 import React, { useEffect, useState } from 'react';
 
 const { PlusMinusIcon } = CollapseExpandIcon;

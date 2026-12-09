@@ -76,7 +76,7 @@ quantize 比例尺主要负责将连续的数据域映射到离散的值域。�
 下面是一个使用 quantize 比例尺创建热力图的示例，将薪资数据按照数值大小分为三个等宽区间，并映射为不同的颜色：
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -144,7 +144,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 下面的示例展示了 quantize 和 quantile 比例尺在处理偏斜数据时的区别：
 
 ```js | ob { autoMount: true }
-import { Scatter } from '@ant-design/plots';
+import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -300,7 +300,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 下面是一个更复杂的示例，展示如何使用 quantize 比例尺创建多个分段，并自定义数据域：
 
 ```js | ob { autoMount: true }
-import { Scatter } from '@ant-design/plots';
+import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

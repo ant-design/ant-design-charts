@@ -10,7 +10,7 @@ order: 3
 A dendrogram breaks down items or phenomena into a tree-like structure to systematically display their composition or internal logic.
 
 ```js
-import { Dendrogram } from '@ant-design/graphs';
+import { Dendrogram } from '@ant-design/charts';
 ```
 
 ## When to Use

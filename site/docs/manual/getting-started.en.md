@@ -64,7 +64,7 @@ const { Line } = window.Charts;
 After introducing Ant Design Charts into the page, we are ready to create our first chart. Let's start with a basic line chart as an example. Most demos use the parent container's width and height, so please ensure the parent container has width and height or manually set the chart's dimensions.
 
 ```js | ob { autoMount: true }
-import { Line } from '@ant-design/plots';
+import { Line } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

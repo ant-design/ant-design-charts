@@ -50,7 +50,7 @@ order: 2
 下面的示例展示了如何创建基本的密度图，展示不同物种的数据分布：
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -95,7 +95,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 在极坐标系中使用 KDE 可以创建环形的小提琴图，为数据分布可视化提供新的视角：
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -151,7 +151,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 通过调整 KDE 的参数，可以控制密度估计的平滑程度和精度：
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
