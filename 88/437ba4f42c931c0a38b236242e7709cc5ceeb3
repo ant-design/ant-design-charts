@@ -1,0 +1,19 @@
+site/static/CNAME
+  s_2a7881f062b45f::t_13b41539609906 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "88437ba4f42c931c0a38b236242e7709cc5ceeb3",
+  "prompts": {},
+  "sessions": {
+    "s_2a7881f062b45f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2595c-0779-7ff3-ae25-79dadf6fbd6b",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  }
+}
