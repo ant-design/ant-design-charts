@@ -1,5 +1,6 @@
 import { renderDemo } from '../demos.ts';
 import { prepareDocument } from '../documents.ts';
+import { renderGallery } from './gallery.ts';
 import { renderMarkdown } from './markdown.ts';
 import { alternates, escapeHtml as h, linkHref, localeRoot, siteHref } from './routes.ts';
 import { renderSeo } from './seo.ts';
@@ -9,7 +10,7 @@ const english: Labels = {
   home: 'Home', skip: 'Skip to content', navigation: 'Main navigation', menu: 'Menu', languages: 'Languages',
   source: 'Markdown source', onThisPage: 'On this page', browse: 'Browse pages', copy: 'Copy', copied: 'Copied',
   copyPage: 'Copy page', previous: 'Previous', next: 'Next', all: 'All', categories: 'Example categories',
-  backToExamples: 'All examples', download: 'Download source', openPreview: 'Open preview', search: 'Search', close: 'Close',
+  backToExamples: 'All examples', download: 'Download source', preview: 'Chart preview', editDemo: 'Edit', runDemo: 'Run', resetDemo: 'Reset', codeEditor: 'Code editor', search: 'Search', close: 'Close',
 };
 const globe = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>';
 const github = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.36-1.18-3.36-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>';
@@ -84,23 +85,22 @@ export function renderPage(context: SiteContext, page: Page): string {
     const examples = locale.articles.filter((item) => item.kind === 'example');
     const categories = new Map(examples.map((item) => [item.category, item.group]));
     const firstInCategory = new Set<string | undefined>();
-    body = `<main id="main" class="container gallery" data-gallery>
+    body = `<main id="main" class="container gallery">
   <h1>${h(page.title)}</h1>
-  <div class="gallery-filters" role="group" aria-label="${h(t.categories)}" hidden>
-    <button type="button" data-filter="" aria-pressed="true">${h(t.all)}</button>
-    ${[...categories].map(([category, group]) => `<button type="button" data-filter="${h(category ?? '')}" aria-pressed="false">${h(group ?? '')}</button>`).join('')}
-  </div>
-  <div class="gallery-grid">${examples.map((item) => {
+  ${renderGallery(t, [...categories].map(([id, name]) => ({ id: id ?? '', label: name ?? '' })), examples.flatMap((item) => {
     const startOfCategory = !firstInCategory.has(item.category);
     firstInCategory.add(item.category);
     const groupAnchor = item.path.split('/').slice(1, -1).join('-');
-    return item.demos?.map((demo, index) => `<article class="gallery-card${demo.screenshot ? ' has-image' : ''}" data-category="${h(item.category ?? '')}"${startOfCategory && index === 0 ? ` id="${h(item.category ?? '')}"` : ''}>
-    <a href="${h(root + item.path + '#' + demo.id)}"${index === 0 ? ` id="${h(groupAnchor)}"` : ''}>
-      ${demo.screenshot ? `<img src="${h(demo.screenshot)}" alt="" width="640" height="400" loading="lazy" decoding="async">` : ''}
-      <div class="gallery-copy"><h2>${h(demo.title)}</h2><p>${h(item.title)}</p></div>
-    </a>
-  </article>`).join('');
-  }).join('')}</div>
+    return (item.demos ?? []).map((demo, index) => ({
+      href: root + item.path + '#' + demo.id,
+      title: demo.title,
+      description: item.title,
+      image: demo.screenshot,
+      category: item.category ?? '',
+      anchor: startOfCategory && index === 0 ? item.category : undefined,
+      linkAnchor: index === 0 ? groupAnchor : undefined,
+    }));
+  }))}
 </main>`;
   } else {
     const { article } = page;
@@ -111,7 +111,7 @@ export function renderPage(context: SiteContext, page: Page): string {
     const stage = article.demos?.length ? `<div class="example-set" data-demo-set>
       <nav class="gallery-filters demo-tabs" aria-label="${h(t.categories)}">${article.demos.map((demo) =>
         `<a href="#${h(demo.id)}">${h(demo.title)}</a>`).join('')}</nav>
-      ${article.demos.map((demo) => renderDemo({ source: demo.source }, demo.title, t, demo.id, true)).join('')}
+      ${article.demos.map((demo) => renderDemo({ source: demo.source }, demo.title, t, { href: page.href, anchor: demo.id, workbench: true })).join('')}
     </div>` : '';
     const groups = new Map<string, Page[]>();
     const siblings: Page[] = [];
@@ -131,21 +131,26 @@ export function renderPage(context: SiteContext, page: Page): string {
     ${isExample && gallery ? `<a class="chapter-home" href="${h(gallery.href)}"><span aria-hidden="true">←</span> ${h(t.backToExamples)}</a>` : ''}
     ${!isExample && chapterHome ? `<a class="chapter-home" href="${href(chapterHome)}"><span class="chapter-icon" aria-hidden="true"></span> ${h(chapterHome.label)}</a>` : ''}
     <details open data-chapters><summary>${h(t.browse)}</summary>
-      <nav aria-label="${h(t.browse)}">${[...groups.entries()].map(([group, items]) => `<div class="chapter-group">
-        ${group ? `<p>${h(group)}</p>` : ''}
-        ${items.map((item) => `<a href="${h(item.href)}"${item === page ? ' aria-current="page"' : ''}>${h(item.title)}</a>`).join('')}
-      </div>`).join('')}</nav>
+      <nav aria-label="${h(t.browse)}">${[...groups.entries()].map(([group, items]) => {
+        const chapterLinks = items.map((item) => `<a href="${h(item.href)}"${item === page ? ' aria-current="page"' : ''}>${h(item.title)}</a>`);
+        return `<div class="chapter-group">
+          ${group ? `<p>${h(group)}</p>` : ''}
+          ${isExample ? `<ul>${chapterLinks.map((item) => `<li>${item}</li>`).join('')}</ul>` : chapterLinks.join('')}
+        </div>`;
+      }).join('')}</nav>
     </details>
   </aside>
   <main class="doc-main" id="main">
+    ${stage ? '<div class="example-screen">' : ''}
     <div class="doc-toolbar">
       ${article.group ? `<span class="doc-group">${h(article.group)}</span>` : ''}
       <div class="doc-actions"><a href="index.md">${h(t.source)}</a><button type="button" data-copy-markdown data-copied="${h(t.copied)}" hidden>${h(t.copyPage)}</button></div>
     </div>
     <h1>${h(page.title)}</h1>
-    ${page.description ? `<p class="doc-description">${h(page.description)}</p>` : ''}
+    ${page.description && !isExample ? `<p class="doc-description">${h(page.description)}</p>` : ''}
     ${!isExample && contents ? `<details class="inline-toc"><summary>${h(t.onThisPage)}</summary><nav aria-label="${h(t.onThisPage)}">${contents}</nav></details>` : ''}
-    ${stage}${markdown.html.trim() ? `<article class="prose">${markdown.html}</article>` : ''}
+    ${stage}${stage ? '</div>' : ''}
+    ${markdown.html.trim() ? `<article class="prose">${markdown.html}</article>` : ''}
     ${siblings.length > 1 ? `<nav class="doc-pagination" aria-label="${h(t.browse)}">${pagination.map(([item, label]) =>
       item ? `<a href="${h(item.href)}"><span>${h(label)}</span><strong>${h(item.title)}</strong></a>` : '<span></span>').join('')}</nav>` : ''}
   </main>

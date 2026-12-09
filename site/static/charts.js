@@ -1,57 +1,115 @@
+import { disposePreview, observePreview, showDemoError } from './demo-preview.js';
+
 const demoSet = document.querySelector('[data-demo-set]');
 if (demoSet) {
   const demos = [...demoSet.querySelectorAll('.live-demo')];
   const links = [...demoSet.querySelectorAll('.demo-tabs a')];
   const language = document.querySelector('[data-language]');
   const translation = language?.href;
+  let active;
   const updateDemo = () => {
     const selected = demos.find((demo) => '#' + demo.id === location.hash) ?? demos[0];
-    for (const demo of demos) demo.hidden = demo !== selected;
+    if (selected !== active) {
+      if (active) disposePreview(active.querySelector('[data-demo-mount]'));
+      active = selected;
+      for (const demo of demos) demo.hidden = demo !== selected;
+      const mount = selected.querySelector('[data-demo-mount]');
+      observePreview(mount);
+    }
     for (const link of links) {
       if (link.hash === '#' + selected.id) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     }
     if (language) language.href = translation + location.hash;
   };
+  for (const link of links) {
+    link.addEventListener('click', (event) => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (link.hash !== location.hash) history.pushState(null, '', link.hash);
+      updateDemo();
+    });
+  }
+  demoSet.dataset.active = '';
   updateDemo();
   window.addEventListener('hashchange', updateDemo);
 }
 
-for (const frame of document.querySelectorAll('[data-fit-preview]')) {
-  frame.addEventListener('load', () => {
-    const container = frame.contentDocument?.getElementById('container');
-    if (!container) return;
-    const size = new ResizeObserver(([entry]) => { frame.style.height = `${entry.contentRect.height + 12}px`; });
-    const observe = () => {
-      if (!container.firstElementChild) return;
-      size.observe(container.firstElementChild);
-      mount.disconnect();
-    };
-    const mount = new MutationObserver(observe);
-    mount.observe(container, { childList: true });
-    observe();
+for (const mount of document.querySelectorAll('[data-demo-mount]')) {
+  if (!mount.closest('[data-demo-set]')) observePreview(mount);
+}
+
+function enableCopy(button, readSource, handleError) {
+  if (!navigator.clipboard) return;
+  const label = button.textContent;
+  let reset;
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(await readSource());
+      button.textContent = button.dataset.copied;
+      clearTimeout(reset);
+      reset = setTimeout(() => { button.textContent = label; }, 2000);
+    } catch (error) {
+      handleError(error);
+    }
   });
 }
 
-if (navigator.clipboard) {
-  for (const button of document.querySelectorAll('[data-copy-url]')) {
-    const label = button.textContent;
-    const url = button.dataset.copyUrl;
-    let reset;
-    button.hidden = false;
-    button.addEventListener('click', async () => {
-      try {
-        const response = await fetch(url);
-        if (!response.ok) throw new Error('Source is unavailable.');
-        await navigator.clipboard.writeText(await response.text());
-        button.textContent = button.dataset.copied;
-        clearTimeout(reset);
-        reset = setTimeout(() => { button.textContent = label; }, 2000);
-      } catch {
-        location.assign(url);
-      }
-    });
-  }
+for (const panel of document.querySelectorAll('[data-demo-editor]')) {
+  const mount = panel.closest('.live-demo').querySelector('[data-demo-mount]');
+  const edit = panel.querySelector('[data-demo-edit]');
+  const pre = panel.querySelector(':scope > pre');
+  let readSource = () => pre.querySelector('code').textContent;
+  edit.hidden = false;
+  edit.addEventListener('click', async () => {
+    edit.disabled = true;
+    try {
+      const { mountEditor } = await import('/assets/demo-editor.js');
+      readSource = mountEditor(panel, mount, pre, readSource());
+      edit.hidden = true;
+    } catch (error) {
+      showDemoError(mount, error);
+    } finally {
+      edit.disabled = false;
+    }
+  });
+  enableCopy(panel.querySelector('[data-demo-copy]'), () => readSource(), (error) => showDemoError(mount, error));
+}
+
+for (const button of document.querySelectorAll('[data-copy-url]')) {
+  const url = button.dataset.copyUrl;
+  enableCopy(button, async () => {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error('Source is unavailable.');
+    return response.text();
+  }, () => location.assign(url));
+}
+
+for (const gallery of document.querySelectorAll('[data-component-gallery]')) {
+  const filters = gallery.querySelector('.gallery-filters');
+  const buttons = [...filters.querySelectorAll('[data-filter]')];
+  const cards = [...gallery.querySelectorAll('[data-category]')];
+  const empty = gallery.querySelector('.gallery-empty');
+  const selected = new Set();
+  filters.hidden = false;
+  filters.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-filter]');
+    if (!button) return;
+    const category = button.dataset.filter;
+    if (!category) selected.clear();
+    else if (selected.has(category)) selected.delete(category);
+    else selected.add(category);
+    for (const item of buttons) {
+      const value = item.dataset.filter;
+      item.setAttribute('aria-pressed', String(value ? selected.has(value) : !selected.size));
+    }
+    for (const card of cards) {
+      const categories = card.dataset.category.split(' ');
+      card.hidden = ![...selected].every((value) => categories.includes(value));
+    }
+    empty.hidden = cards.some((card) => !card.hidden);
+  });
 }
 
 const search = document.querySelector('[data-search]');

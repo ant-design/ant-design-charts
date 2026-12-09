@@ -14,7 +14,10 @@ const output = resolve(root, 'dist');
 const publicDir = resolve(root, 'static');
 const alias = (href: string) => `<!doctype html><html lang="zh"><head><meta charset="utf-8">
   <meta name="robots" content="noindex"><link rel="canonical" href="${h(site.siteUrl + href)}">
-  <script>location.replace(${JSON.stringify(href)} + location.search + location.hash)</script>
+  <script>const destination = new URL(${JSON.stringify(href)}, location.href);
+  destination.search = location.search;
+  if (!destination.hash) destination.hash = location.hash;
+  location.replace(destination);</script>
   <meta http-equiv="refresh" content="0;url=${h(href)}">
   <title>Ant Design Charts</title></head><body><a href="${h(href)}">Ant Design Charts</a></body></html>\n`;
 
@@ -47,7 +50,7 @@ files.set('404.html', `<!doctype html><html lang="zh"><head><meta charset="utf-8
   <body><main class="container gallery"><h1>404</h1><p>页面未找到 / Page not found</p>
   <a href="/">Ant Design Charts</a></main></body></html>\n`);
 
-await buildPreviews(files);
+await buildPreviews(files, alias);
 const brokenLinks = await checkLinks(context, files, publicDir);
 const linkReport = resolve(root, 'dead-links-report.log');
 if (brokenLinks.length) {

@@ -112,15 +112,15 @@ const documents = globSync('docs/**/*.md', { cwd: root }).map((source) => {
   || groupOrder.indexOf(a.subsection) - groupOrder.indexOf(b.subsection)
   || (a.meta.order ?? 0) - (b.meta.order ?? 0) || a.path.localeCompare(b.path));
 
-export function componentSidebar(language: Language) {
-  return Object.fromEntries(['plots', 'graphs'].map((group) => {
-    const path = `/components/${group}`;
-    const prefix = language === 'zh' ? '' : '/en';
-    const children = documents
-      .filter((doc) => doc.locale === language && doc.path.startsWith(path.slice(1) + '/'))
-      .map((doc) => ({ frontmatter: doc.meta, link: prefix + '/' + doc.path }));
-    return [prefix + path, [{ children }]];
-  }));
+export function componentCatalog(language: Language) {
+  return documents.filter(({ locale, section, meta }) =>
+    locale === language && section === 'components' && meta.category === 'Components',
+  ).map(({ group, path, meta }) => ({
+    path,
+    title: meta.title ?? path,
+    image: meta.cover ?? (group === 'maps' ? mapThumbnails['examples/maps/dot-map/demo/amap.js'] : undefined),
+    usage: meta.usage?.split(',').map((id) => id.trim()) ?? (group === 'maps' ? ['map'] : []),
+  })).sort((a, b) => a.title.localeCompare(b.title));
 }
 
 const logoUrl = '/brand/logo.png';
@@ -153,7 +153,7 @@ function locale(lang: Language): Locale {
       source: 'Markdown 源文', onThisPage: '本页目录', browse: '浏览页面', copy: '复制',
       copied: '已复制', copyPage: '复制全文', previous: '上一篇', next: '下一篇',
       all: '全部', categories: '示例分类', backToExamples: '全部示例',
-      download: '下载源码', openPreview: '独立预览', search: '搜索', close: '关闭',
+      download: '下载源码', preview: '图表预览', editDemo: '编辑', runDemo: '运行', resetDemo: '重置', codeEditor: '代码编辑器', search: '搜索', close: '关闭',
     } : undefined,
     navigation,
     home: {
@@ -178,11 +178,18 @@ function locale(lang: Language): Locale {
         })),
       },
     },
-    gallery: { title: zh ? '图表示例' : 'Examples', description: '' },
+    gallery: {
+      title: zh ? '图表示例' : 'Examples',
+      description: zh ? '浏览 Ant Design Charts 的 React 统计图表、关系图和地理可视化示例，查看和运行源码。' :
+        'Explore React examples for statistical charts, graphs, and maps in Ant Design Charts, with source code and live previews.',
+    },
     articles: articles.concat(examples.map(({ path, category, titles, demos }) => ({
       id: path, path: path + '/', source: `${path}/index.${lang}.md`, title: titles[lang],
       kind: 'example', section: 'examples', group: sections[category][lang], category,
-      description: '', demos: demos.map((demo) => ({ ...demo, title: demo.title[lang] })),
+      description: zh
+        ? `查看 ${titles[lang]}的 React 示例和源码，包括${demos.slice(0, 4).map((demo) => demo.title[lang]).join('、')}。`
+        : `React examples and source code for ${titles[lang]} in Ant Design Charts, featuring ${demos.slice(0, 4).map((demo) => demo.title[lang]).join(', ')}.`,
+      demos: demos.map((demo) => ({ ...demo, title: demo.title[lang] })),
     }))),
     footer: [
       { title: zh ? '文档' : 'Documentation', links: navigation },

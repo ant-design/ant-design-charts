@@ -1,7 +1,9 @@
 import { dirname, posix } from 'node:path';
-import { demosByPath, docPath, readMarkdown, type Language } from './content/index.ts';
-import { graphDemoId, renderDemo } from './demos.ts';
-import { escapeHtml as h } from './viste/routes.ts';
+import { componentCatalog, demosByPath, docPath, readMarkdown, type Language } from './content/index.ts';
+import { graphDemoId, redirectPreview, renderDemo } from './demos.ts';
+import { GRAPH_USAGES } from './docs/components/demos/constants.ts';
+import { renderGallery } from './viste/gallery.ts';
+import { escapeHtml as h, localeRoot } from './viste/routes.ts';
 import type { Labels, Page, SiteContext } from './viste/types.ts';
 
 const attribute = (html: string, name: string) => new RegExp(`\\b${name}="([^"]*)"`).exec(html)?.[1];
@@ -27,18 +29,27 @@ export function prepareDocument(context: SiteContext, page: Extract<Page, { kind
         const source = 'examples' + (path === '/statistics/violin/demo/violin.js' ? '/statistics/violin/demo/basic.js' : path);
         const demo = demosByPath.get(source);
         if (!demo) throw new Error(`Unknown example ${source} in ${file}`);
-        html = renderDemo({ source }, demo.title[language], labels, attribute(tag, 'rid'));
+        html = renderDemo({ source }, demo.title[language], labels, { href: page.href, anchor: attribute(tag, 'rid') });
       } else if (tag.startsWith('<code')) {
         const source = resolveSource(file, attribute(tag, 'src')!);
         const title = tag.slice(tag.indexOf('>') + 1, -'</code>'.length);
-        const componentList = source.endsWith('/components-list.tsx');
-        html = renderDemo({ source, component: true, language: componentList ? language : undefined },
-          title, labels, componentList ? undefined : graphDemoId(source));
+        if (source === 'docs/components/demos/components-list.tsx') {
+          const categories = GRAPH_USAGES.filter(({ id }) => id !== 'all')
+            .map(({ id, nameZh, nameEn }) => ({ id, label: language === 'zh' ? nameZh : nameEn }));
+          const cards = componentCatalog(language).map(({ path, title, image, usage }) => ({
+            title, image, category: usage.join(' '), href: context.base + localeRoot(locale) + path,
+            tags: categories.filter(({ id }) => usage.includes(id)).map(({ label }) => label),
+          }));
+          redirectPreview({ source, component: true, language }, page.href);
+          html = renderGallery(labels, categories, cards, language === 'zh' ? '没有符合所选分类的图表。' : 'No charts match the selected categories.');
+        } else {
+          html = renderDemo({ source, component: true }, title, labels, { href: page.href, anchor: graphDemoId(source) });
+        }
       } else {
         const opening = /^(?:`{3,}|~{3,})(\w+)\s+\|\s+ob\b[^\n]*\n/.exec(tag);
         if (!opening) return tag;
         const code = tag.slice(opening[0].length, tag.lastIndexOf('\n') + 1);
-        html = renderDemo({ source: `example.${opening[1]}`, code }, '', labels);
+        html = renderDemo({ source: `example.${opening[1]}`, code }, '', labels, { href: page.href });
       }
       const id = `<div data-viste-demo="${embedded.size}"></div>`;
       embedded.set(id, html);

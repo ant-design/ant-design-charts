@@ -9,5 +9,5 @@
     "types": ["node"],
     "resolveJsonModule": true
   },
-  "include": ["index.ts", "content/**/*.ts", "viste/**/*.ts", "demos.ts", "documents.ts", "vite.config.ts"]
+  "include": ["index.ts", "content/**/*.ts", "viste/**/*.ts", "demos.ts", "documents.ts", "vite.config.ts", "workbench/**/*.ts"]
 }

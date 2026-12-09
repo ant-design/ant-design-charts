@@ -60,7 +60,11 @@ export interface Labels {
   categories: string;
   backToExamples: string;
   download: string;
-  openPreview: string;
+  preview: string;
+  editDemo: string;
+  runDemo: string;
+  resetDemo: string;
+  codeEditor: string;
   search: string;
   close: string;
 }
