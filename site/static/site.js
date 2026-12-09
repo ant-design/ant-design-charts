@@ -1,3 +1,10 @@
+const header = document.querySelector('.home-page .site-header');
+if (header) {
+  const updateHeader = () => header.toggleAttribute('data-scrolled', window.scrollY > 24);
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+}
+
 for (const menu of document.querySelectorAll('.mobile-nav, .language-menu')) {
   menu.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && menu.open) {
@@ -13,101 +20,41 @@ if (chapters) {
   const updateChapters = () => { chapters.open = !narrow.matches; };
   updateChapters();
   narrow.addEventListener('change', updateChapters);
-  chapters.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' });
 }
 
-const demoSet = document.querySelector('[data-demo-set]');
-if (demoSet) {
-  const demos = [...demoSet.querySelectorAll('.live-demo')];
-  const links = [...demoSet.querySelectorAll('.demo-tabs a')];
-  const language = document.querySelector('[data-language]');
-  const translation = language?.href;
-  const updateDemo = () => {
-    const selected = demos.find((demo) => '#' + demo.id === location.hash) ?? demos[0];
-    for (const demo of demos) demo.hidden = demo !== selected;
-    for (const link of links) {
-      if (link.hash === '#' + selected.id) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
-    }
-    if (language) language.href = translation + location.hash;
-  };
-  updateDemo();
-  window.addEventListener('hashchange', updateDemo);
-}
-
-for (const frame of document.querySelectorAll('[data-fit-preview]')) {
-  frame.addEventListener('load', () => {
-    const container = frame.contentDocument?.getElementById('container');
-    if (!container) return;
-    const size = new ResizeObserver(([entry]) => { frame.style.height = `${entry.contentRect.height + 12}px`; });
-    const observe = () => {
-      if (!container.firstElementChild) return;
-      size.observe(container.firstElementChild);
-      mount.disconnect();
-    };
-    const mount = new MutationObserver(observe);
-    mount.observe(container, { childList: true });
-    observe();
-  });
+const gallery = document.querySelector('[data-gallery]');
+const filters = gallery?.querySelector('.gallery-filters');
+if (filters) {
+  const buttons = [...filters.querySelectorAll('[data-filter]')];
+  const cards = [...gallery.querySelectorAll('[data-category]')];
+  filters.hidden = false;
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+      for (const card of cards) card.hidden = Boolean(button.dataset.filter) && card.dataset.category !== button.dataset.filter;
+    });
+  }
 }
 
 if (navigator.clipboard) {
-  for (const button of document.querySelectorAll('[data-copy-markdown], [data-copy-code], [data-copy-url]')) {
+  for (const button of document.querySelectorAll('[data-copy-markdown], [data-copy-code]')) {
     const label = button.textContent;
     const source = button.closest('.docs-code')?.querySelector('code');
-    const url = button.dataset.copyUrl ?? 'index.md';
+    const markdown = new URL('index.md', location.href);
     let reset;
     button.hidden = false;
     button.addEventListener('click', async () => {
       try {
-        const response = source ? undefined : await fetch(url);
-        if (response && !response.ok) throw new Error('Source is unavailable.');
+        const response = source ? undefined : await fetch(markdown);
+        if (response && !response.ok) throw new Error('Markdown source is unavailable.');
         await navigator.clipboard.writeText(source?.textContent ?? await response.text());
         button.textContent = button.dataset.copied;
         clearTimeout(reset);
         reset = setTimeout(() => { button.textContent = label; }, 2000);
       } catch {
-        if (source) window.getSelection()?.selectAllChildren(source);
-        else location.assign(url);
+        if (!source) location.assign(markdown);
+        else window.getSelection()?.selectAllChildren(source);
       }
     });
   }
-}
-
-const search = document.querySelector('[data-search]');
-if (search) {
-  const toggle = document.querySelector('[data-search-toggle]');
-  const input = search.querySelector('[data-search-input]');
-  const results = search.querySelector('[data-search-results]');
-  let entries;
-  toggle.hidden = false;
-  toggle.addEventListener('click', () => {
-    search.showModal();
-    entries ??= fetch(search.dataset.index).then((response) => response.json()).catch(() => {
-      entries = undefined;
-      return [];
-    });
-  });
-  input.addEventListener('input', async () => {
-    const value = input.value;
-    const query = value.trim().toLowerCase();
-    const choices = await entries;
-    if (value !== input.value) return;
-    const matches = query ? choices?.filter(({ title, detail }) =>
-      `${title} ${detail ?? ''}`.toLowerCase().includes(query)).slice(0, 12) : [];
-    results.replaceChildren(...(matches ?? []).map(({ title, href, detail }) => {
-      const result = document.createElement('li');
-      const link = document.createElement('a');
-      link.href = href;
-      link.textContent = title;
-      if (detail) {
-        const group = document.createElement('small');
-        group.textContent = detail;
-        link.append(group);
-      }
-      link.addEventListener('click', () => search.close());
-      result.append(link);
-      return result;
-    }));
-  });
 }

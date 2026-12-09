@@ -37,19 +37,25 @@ export function graphDemoId(source: string) {
   return source.replace(/\/graphs-demos\//, '/graphs/').replace(/\/([^/]+)\.tsx$/, '-demo-$1').replaceAll('/', '-');
 }
 
-export function renderDemo(input: DemoInput, title: string, labels: Labels, anchor?: string) {
+export function renderDemo(input: DemoInput, title: string, labels: Labels, anchor?: string, workbench = false) {
   const demo = registerDemo(input);
   if (input.source.startsWith('docs/components/graphs-demos/')) legacyPreviews.set(graphDemoId(input.source), demo.id);
-  return `<section class="live-demo"${anchor ? ` id="${h(anchor)}"` : ''}>
-    ${title ? `<h2>${h(title)}</h2>` : ''}
-    <iframe class="example-preview" src="${h(demo.href)}" title="${h(title || labels.openPreview)}" loading="lazy"${input.language ? ' data-fit-preview' : ''}></iframe>
-    <div class="demo-actions"><a href="${h(demo.href)}" target="_blank" rel="noopener">${h(labels.openPreview)}</a>
-      <a href="${h(demo.download)}" download>${h(labels.download)}</a>
+  const media = `<iframe class="example-preview" src="${h(demo.href)}" title="${h(title || labels.openPreview)}" loading="lazy"${input.language ? ' data-fit-preview' : ''}></iframe>
+    <div class="demo-actions">
+      <a class="text-link" href="${h(demo.href)}" target="_blank" rel="noopener">${h(labels.openPreview)}</a>
+      <a class="text-link" href="${h(demo.download)}" download>${h(labels.download)}</a>
+    </div>`;
+  const source = `<div class="docs-code demo-source">
+    <div class="docs-code-toolbar"><span>${h(demo.extension)}</span>
       <button type="button" data-copy-url="${h(demo.download)}" data-copied="${h(labels.copied)}" hidden>${h(labels.copy)}</button>
     </div>
-    ${input.language ? '' : `<details class="demo-code"><summary>${h(labels.source)}</summary>
-      ${renderCode(demo.code, demo.extension, 'github-light')}
-    </details>`}
+    ${input.language ? '' : renderCode(demo.code, demo.extension, 'github-light')}
+  </div>`;
+  return `<section class="live-demo"${anchor ? ` id="${h(anchor)}"` : ''}>
+    ${title ? `<h2>${h(title)}</h2>` : ''}
+    ${workbench
+      ? `<div class="example-workbench"><div class="example-media">${media}</div><div class="prose">${source}</div></div>`
+      : `${media}${input.language ? '' : `<details class="demo-code"><summary>${h(labels.source)}</summary>${source}</details>`}`}
   </section>`;
 }
 

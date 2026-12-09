@@ -21,7 +21,7 @@ interface Frontmatter {
 
 export function readMarkdown(file: string) {
   const source = readFileSync(resolve(root, file), 'utf8');
-  const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---[ \t]*\r?\n/.exec(source);
+  const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(source);
   return {
     meta: (frontmatter ? load(frontmatter[1]) : {}) as Frontmatter,
     text: frontmatter ? source.slice(frontmatter[0].length) : source,
@@ -65,6 +65,12 @@ interface Example {
   order: number;
 }
 
+const mapThumbnails: Record<string, string> = {
+  'examples/maps/dot-map/demo/table.js': '/brand/map-table.webp',
+  'examples/maps/dot-map/demo/amap.js': '/brand/map-amap.webp',
+  'examples/maps/map-view/demo/delivery-layers.js': '/brand/map-layers.webp',
+};
+
 const examples = globSync('examples/*/*/demo/meta.json', { cwd: root }).map((file): Example => {
   const path = dirname(dirname(file));
   const metadata = JSON.parse(readFileSync(resolve(root, file), 'utf8')) as {
@@ -79,12 +85,10 @@ const examples = globSync('examples/*/*/demo/meta.json', { cwd: root }).map((fil
     category: path.split('/')[1],
     titles: { zh: zh.title ?? metadata.title.zh, en: en.title ?? metadata.title.en },
     order: zh.order ?? 0,
-    demos: metadata.demos.map(({ filename, title, screenshot }) => ({
-      id: basename(filename, extname(filename)),
-      source: `${path}/demo/${filename}`,
-      title,
-      screenshot,
-    })),
+    demos: metadata.demos.map(({ filename, title, screenshot }) => {
+      const source = `${path}/demo/${filename}`;
+      return { id: basename(filename, extname(filename)), source, title, screenshot: screenshot ?? mapThumbnails[source] };
+    }),
   };
 }).sort((a, b) => categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category)
   || a.order - b.order || a.path.localeCompare(b.path));
@@ -121,6 +125,7 @@ export function componentSidebar(language: Language) {
 
 const logoUrl = '/brand/logo.png';
 const heroUrl = '/brand/hero.png';
+const featureImages = ['/brand/statistics.webp', '/brand/relations.webp', '/brand/map-layers.webp'];
 const repository = 'https://github.com/ant-design/ant-design-charts';
 
 function locale(lang: Language): Locale {
@@ -156,7 +161,7 @@ function locale(lang: Language): Locale {
       headline: zh ? 'React 可视化组件库' : 'React Visualization Library',
       description: zh ? '用简洁的 React API 创建统计图表、关系图和地图。' :
         'Build statistical charts, graphs, and maps with a straightforward React API.',
-      artwork: { src: heroUrl, alt: '', width: 640, height: 640 },
+      artwork: { src: '/brand/hero-cover.webp', alt: '', width: 1440, height: 760 },
       actions: [
         { label: zh ? '开始使用' : 'Get started', href: 'manual/getting-started/' },
         { label: zh ? '图表示例' : 'Examples', href: 'examples/' },
@@ -169,6 +174,7 @@ function locale(lang: Language): Locale {
             ? ['折线图、柱状图与其他统计图表。', '流程图、思维导图与组织架构图。', '在底图上绘制经纬度数据和多图层。']
             : ['Line charts, bar charts, and other statistical plots.', 'Flow diagrams, mind maps, and organizational charts.', 'Plot coordinates and layer geographic data on a basemap.'])[index],
           href: `examples/#${category}`,
+          image: { src: featureImages[index], alt: '', width: 700, height: 420 },
         })),
       },
     },

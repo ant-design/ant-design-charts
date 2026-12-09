@@ -45,7 +45,7 @@ export function renderPage(context: SiteContext, page: Page): string {
     ${brand}
     <nav class="desktop-nav" aria-label="${h(t.navigation)}">${nav}</nav>
     <div class="header-actions">
-      <button class="search-toggle" type="button" data-search-toggle hidden>${h(t.search)}</button>
+      <button class="header-icon search-toggle" type="button" data-search-toggle hidden>${h(t.search)}</button>
       ${languageNav}
       ${repo?.href.startsWith('https://github.com/') ? `<a class="header-icon" href="${href(repo)}" aria-label="${h(repo.label)}" title="${h(repo.label)}">${github}</a>` : repo ? link(repo) : ''}
       ${site.versionLink ? link(site.versionLink, 'header-version') : ''}
@@ -68,9 +68,9 @@ export function renderPage(context: SiteContext, page: Page): string {
   if (page.kind === 'home') {
     body = `<main id="main">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-art">${home.artwork ? image(home.artwork, false) : ''}</div>
+    <div class="hero-art" data-hero-demo>${home.artwork ? image(home.artwork, false) : ''}</div>
     <div class="hero-content container">
-      <h1 id="hero-title"><span class="hero-title-line">${h(site.name)}</span>${h(home.headline)}</h1>
+      <h1 id="hero-title"><span class="hero-title-line"><strong>${h(site.name)}</strong></span> ${h(home.headline)}</h1>
       <p>${h(home.description)}</p>
       <div class="hero-actions">${home.actions.map((item, index) => item ? link(item, index ? 'button' : 'button primary') : '').join('')}</div>
     </div>
@@ -82,25 +82,25 @@ export function renderPage(context: SiteContext, page: Page): string {
 </main>`;
   } else if (page.kind === 'gallery') {
     const examples = locale.articles.filter((item) => item.kind === 'example');
-    const categories = new Set(examples.map((item) => item.category));
-    body = `<main id="main" class="container gallery">
+    const categories = new Map(examples.map((item) => [item.category, item.group]));
+    const firstInCategory = new Set<string | undefined>();
+    body = `<main id="main" class="container gallery" data-gallery>
   <h1>${h(page.title)}</h1>
-  <nav class="gallery-categories" aria-label="${h(t.categories)}">${[...categories].map((category) => {
-    const group = examples.find((item) => item.category === category)?.group ?? '';
-    return `<a href="#${category}">${h(group)}</a>`;
-  }).join('')}</nav>
-  ${[...categories].map((category) => {
-    const items = examples.filter((item) => item.category === category);
-    return `<section class="gallery-category" id="${category}"><h2>${h(items[0].group ?? '')}</h2>${items.map((item) => `
-      <section class="gallery-section" id="${h(item.path.split('/').slice(1, -1).join('-'))}">
-        <h3><a href="${h(root + item.path)}">${h(item.title)}</a></h3>
-        <div class="gallery-grid">${item.demos?.map((demo) => `
-          <article class="gallery-card"><a href="${h(root + item.path + '#' + demo.id)}">
-            ${demo.screenshot ? `<img src="${h(demo.screenshot)}" alt="" loading="lazy" decoding="async">` : ''}
-            <div class="gallery-copy">${h(demo.title)}</div>
-          </a></article>`).join('')}</div>
-      </section>`).join('')}</section>`;
-  }).join('')}
+  <div class="gallery-filters" role="group" aria-label="${h(t.categories)}" hidden>
+    <button type="button" data-filter="" aria-pressed="true">${h(t.all)}</button>
+    ${[...categories].map(([category, group]) => `<button type="button" data-filter="${h(category ?? '')}" aria-pressed="false">${h(group ?? '')}</button>`).join('')}
+  </div>
+  <div class="gallery-grid">${examples.map((item) => {
+    const startOfCategory = !firstInCategory.has(item.category);
+    firstInCategory.add(item.category);
+    const groupAnchor = item.path.split('/').slice(1, -1).join('-');
+    return item.demos?.map((demo, index) => `<article class="gallery-card${demo.screenshot ? ' has-image' : ''}" data-category="${h(item.category ?? '')}"${startOfCategory && index === 0 ? ` id="${h(item.category ?? '')}"` : ''}>
+    <a href="${h(root + item.path + '#' + demo.id)}"${index === 0 ? ` id="${h(groupAnchor)}"` : ''}>
+      ${demo.screenshot ? `<img src="${h(demo.screenshot)}" alt="" width="640" height="400" loading="lazy" decoding="async">` : ''}
+      <div class="gallery-copy"><h2>${h(demo.title)}</h2><p>${h(item.title)}</p></div>
+    </a>
+  </article>`).join('');
+  }).join('')}</div>
 </main>`;
   } else {
     const { article } = page;
@@ -109,9 +109,9 @@ export function renderPage(context: SiteContext, page: Page): string {
     const isExample = article.kind === 'example';
     const gallery = context.pages.find((item) => item.kind === 'gallery' && item.locale === locale);
     const stage = article.demos?.length ? `<div class="example-set" data-demo-set>
-      <nav class="demo-tabs" aria-label="${h(t.categories)}">${article.demos.map((demo) =>
+      <nav class="gallery-filters demo-tabs" aria-label="${h(t.categories)}">${article.demos.map((demo) =>
         `<a href="#${h(demo.id)}">${h(demo.title)}</a>`).join('')}</nav>
-      ${article.demos.map((demo) => renderDemo({ source: demo.source }, demo.title, t, demo.id)).join('')}
+      ${article.demos.map((demo) => renderDemo({ source: demo.source }, demo.title, t, demo.id, true)).join('')}
     </div>` : '';
     const groups = new Map<string, Page[]>();
     const siblings: Page[] = [];
@@ -162,7 +162,10 @@ ${renderSeo(context, page)}
 ${page.kind !== 'gallery' ? '<link rel="alternate" type="text/markdown" href="index.md">' : ''}
 <link rel="stylesheet" href="${publicHref('/theme.css')}">
 <link rel="stylesheet" href="${publicHref('/site.css')}">
+<link rel="stylesheet" href="${publicHref('/charts.css')}">
 <script type="module" src="${publicHref('/site.js')}"></script>
+<script type="module" src="${publicHref('/charts.js')}"></script>
+${page.kind === 'home' && home.artwork ? `<script type="module" src="${publicHref('/brand/zoom.js')}"></script>` : ''}
 ${site.logo ? `<link rel="icon" href="${publicHref(site.logo.src)}">` : ''}
 </head>
 <body>
