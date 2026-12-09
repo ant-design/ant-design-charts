@@ -160,7 +160,7 @@ function mergeComponentDemos(articles: Article[], language: Language) {
   return redirects;
 }
 
-const logoUrl = '/brand/logo.png';
+const logoUrl = '/brand/antv.svg';
 const heroArtwork = {
   src: 'https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*wi05Q7Za5ZIAAAAAAAAAAAAADmJ7AQ/original',
   alt: '', width: 1756, height: 1734,
@@ -237,7 +237,7 @@ export const site: Site = {
   siteUrl: 'https://ant-design-charts.antgroup.com',
   googleAnalyticsId: 'G-59GRRXNS00',
   repository: { label: 'GitHub', href: repository },
-  logo: { src: logoUrl, alt: '', width: 32, height: 32 },
+  logo: { src: logoUrl, alt: '', width: 38, height: 34 },
   socialImage: { src: '/brand/hero.png', alt: 'Ant Design Charts', width: 640, height: 640 },
   locales: [locale('zh'), locale('en')],
 };
