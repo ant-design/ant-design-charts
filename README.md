@@ -6,7 +6,7 @@
   <p>
     <a href="https://www.npmjs.com/package/@ant-design/charts"><img src="https://img.shields.io/npm/v/@ant-design/charts" alt="npm version" /></a>
     <a href="https://www.npmjs.com/package/@ant-design/charts"><img src="https://img.shields.io/npm/dm/@ant-design/charts" alt="Monthly npm downloads" /></a>
-    <a href="https://github.com/ant-design/ant-design-charts/actions/workflows/test.yml"><img src="https://github.com/ant-design/ant-design-charts/actions/workflows/test.yml/badge.svg?branch=master" alt="Test status" /></a>
+    <a href="https://github.com/ant-design/ant-design-charts/actions/workflows/build.yml"><img src="https://github.com/ant-design/ant-design-charts/actions/workflows/build.yml/badge.svg?branch=master" alt="Build status" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" /></a>
   </p>
   <p>

@@ -1,4 +1,4 @@
-import type { ID, NodeData, SingleLayoutOptions, Size } from '@antv/g6';
+import type { EdgeData, Graph, ID, NodeData, SingleLayoutOptions, Size } from '@antv/g6';
 import { get } from 'lodash';
 import { formatLabel } from '../../core/utils/label';
 import { measureTextSize } from '../../core/utils/measure-text';
@@ -58,7 +58,7 @@ export function getFishboneOptions({ type, labelField }: Pick<FishboneOptions, '
       type: 'polyline',
       style: {
         lineWidth: 3,
-        stroke: function (data) {
+        stroke: function (this: Graph, data: EdgeData) {
           const target = this.getNodeData(data.target);
           return get(target, 'style.color', '#99ADD1') as string;
         },

@@ -1,4 +1,7 @@
 {
   "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "preserveSymlinks": false
+  },
   "include": ["src"]
 }
