@@ -1,0 +1,23 @@
+site/viste/render.ts
+  s_57ae76ed4dcf74::t_78e89910c94a4e 149-156,163
+site/content/index.ts
+  s_57ae76ed4dcf74::t_78e89910c94a4e 238
+site/viste/types.ts
+  s_57ae76ed4dcf74::t_78e89910c94a4e 99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "236ac713d8a205f59b4ec3f50c6452028c824cb9",
+  "prompts": {},
+  "sessions": {
+    "s_57ae76ed4dcf74": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a258ed-8a80-7d33-bc6e-f935105fd3d3",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  }
+}
