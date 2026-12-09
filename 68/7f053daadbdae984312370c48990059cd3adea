@@ -1,0 +1,826 @@
+site/docs/manual/introduction.zh.md
+  s_67de29a0f0205f::t_d5d4c8bf4d2882 22
+site/docs/components/maps/map.en.md
+  s_67de29a0f0205f::t_d5d4c8bf4d2882 11
+  s_67de29a0f0205f::t_15694084902719 8
+site/docs/manual/introduction.en.md
+  s_67de29a0f0205f::t_d5d4c8bf4d2882 22
+site/docs/manual/faq.zh.md
+  s_67de29a0f0205f::t_d5d4c8bf4d2882 23,25-26
+site/docs/manual/faq.en.md
+  s_67de29a0f0205f::t_d5d4c8bf4d2882 23,25-26
+site/examples/maps/map-view/demo/delivery-layers.js
+  s_67de29a0f0205f::t_d5d4c8bf4d2882 1
+site/demos.ts
+  s_67de29a0f0205f::t_bd633b5a63a0c6 65-67,79-80
+  s_67de29a0f0205f::t_97a56cf41465a0 94-95,100-103,109,172
+  s_67de29a0f0205f::t_b1635b499f5087 97-99,164,169
+  s_67de29a0f0205f::t_b5645fae273b07 42-44,81-82,104-106,110-111,118,124,165,170-171,175-176
+site/static/charts.js
+  s_67de29a0f0205f::t_bd633b5a63a0c6 38-40,43-56,60-64,66,72
+  s_67de29a0f0205f::t_7ec8ca628d4541 33-34,68-71
+site/static/charts.css
+  s_67de29a0f0205f::t_bd633b5a63a0c6 109,111,125,137-138
+  s_67de29a0f0205f::t_ae7fedfc0ff1cf 100-102,141
+packages/charts/src/index.ts
+  s_67de29a0f0205f::t_d5d4c8bf4d2882 3
+packages/charts/package.json
+  s_67de29a0f0205f::t_d5d4c8bf4d2882 37
+site/docs/components/maps/map.zh.md
+  s_67de29a0f0205f::t_b1635b499f5087 8
+  s_67de29a0f0205f::t_d5d4c8bf4d2882 11
+site/examples/maps/dot-map/demo/table.js
+  s_67de29a0f0205f::t_d5d4c8bf4d2882 1
+site/docs/components/graphs/overview.zh.md
+  s_67de29a0f0205f::t_d5d4c8bf4d2882 6
+  s_67de29a0f0205f::t_2d9dcc5221abca 95,157,249
+site/docs/components/graphs/overview.en.md
+  s_67de29a0f0205f::t_d5d4c8bf4d2882 6
+  s_67de29a0f0205f::t_e3185d3a18ed7f 98,160,255
+site/examples/maps/dot-map/demo/amap.js
+  s_67de29a0f0205f::t_d5d4c8bf4d2882 1
+site/workbench/compile.ts
+  s_67de29a0f0205f::t_97a56cf41465a0 25-26,28-31,34-44,46,48-66
+site/workbench/editor.js
+  s_67de29a0f0205f::t_bd633b5a63a0c6 5,7,18,20,22,37,46
+site/content/index.ts
+  s_67de29a0f0205f::t_89ba4a752dbb44 184
+site/docs/components/graphs-demos/dendrogram/collapse-expand.tsx
+  s_67de29a0f0205f::t_110eb80d9a3785 1
+site/docs/components/graphs-demos/dendrogram/compact.tsx
+  s_67de29a0f0205f::t_de85895cb01a1f 1
+site/docs/components/graphs-demos/dendrogram/default.tsx
+  s_67de29a0f0205f::t_d20e7e67ea8113 1
+site/docs/components/graphs-demos/dendrogram/direction.tsx
+  s_67de29a0f0205f::t_fb15925cec83a2 1
+site/docs/components/graphs-demos/fishbone/decision.tsx
+  s_67de29a0f0205f::t_5330f2a3416f60 1
+site/docs/components/graphs-demos/fishbone/default.tsx
+  s_67de29a0f0205f::t_e8657500c2cf8a 1
+site/docs/components/graphs-demos/fishbone/layout.tsx
+  s_67de29a0f0205f::t_dca4435a29970c 1
+site/docs/components/graphs-demos/flow-direction-graph/custom.tsx
+  s_67de29a0f0205f::t_9a71ec162c3758 1
+site/docs/components/graphs-demos/flow-direction-graph/default.tsx
+  s_67de29a0f0205f::t_dfe29d2385e095 1
+site/docs/components/graphs-demos/flow-direction-graph/hover-activate-chain.tsx
+  s_67de29a0f0205f::t_4261a2fddd932f 1
+site/docs/components/graphs-demos/flow-direction-graph/hover-activate-neighbor.tsx
+  s_67de29a0f0205f::t_90f99c24417c76 1
+site/docs/components/graphs-demos/flow-graph/custom-node.tsx
+  s_67de29a0f0205f::t_52adb792972c5e 1
+site/docs/components/graphs-demos/flow-graph/default.tsx
+  s_67de29a0f0205f::t_9464a75c6a6445 1
+site/docs/components/graphs-demos/flow-graph/hover-activate-chain.tsx
+  s_67de29a0f0205f::t_727d77dda8d60b 1
+site/docs/components/graphs-demos/indented-tree/collapse-expand.tsx
+  s_67de29a0f0205f::t_2275e57fc58fbf 1
+site/docs/components/graphs-demos/indented-tree/color.tsx
+  s_67de29a0f0205f::t_02843f7e346353 1
+site/docs/components/graphs-demos/indented-tree/custom-node.tsx
+  s_67de29a0f0205f::t_c30de3844d2d65 1
+site/docs/components/graphs-demos/indented-tree/default.tsx
+  s_67de29a0f0205f::t_a7d442e935912f 1
+site/docs/components/graphs-demos/indented-tree/direction.tsx
+  s_67de29a0f0205f::t_1adafa5fe883ff 1
+site/docs/components/graphs-demos/indented-tree/type.tsx
+  s_67de29a0f0205f::t_a93ad5f239045e 1
+site/docs/components/graphs-demos/mind-map/collapse-expand.tsx
+  s_67de29a0f0205f::t_2beb9b6604a0a4 1
+site/docs/components/graphs-demos/mind-map/color.tsx
+  s_67de29a0f0205f::t_124ada87db97dc 1
+site/docs/components/graphs-demos/mind-map/custom-node.tsx
+  s_67de29a0f0205f::t_e611c7c8f9affd 1
+site/docs/components/graphs-demos/mind-map/default.tsx
+  s_67de29a0f0205f::t_505934bab64ef6 1
+site/docs/components/graphs-demos/mind-map/direction.tsx
+  s_67de29a0f0205f::t_ea0fa2bfdf3910 1
+site/docs/components/graphs-demos/mind-map/type.tsx
+  s_67de29a0f0205f::t_2c30cd9cf6fd52 1
+site/docs/components/graphs-demos/network-graph/default.tsx
+  s_67de29a0f0205f::t_780fae23a84824 1
+site/docs/components/graphs-demos/network-graph/label.tsx
+  s_67de29a0f0205f::t_ae7713a6f9376e 1
+site/docs/components/graphs-demos/network-graph/node-importance.tsx
+  s_67de29a0f0205f::t_805367e2df53ac 1
+site/docs/components/graphs-demos/organization-chart/collapse-expand.tsx
+  s_67de29a0f0205f::t_54364deef161b6 1-2
+site/docs/components/graphs-demos/organization-chart/custom-node.tsx
+  s_67de29a0f0205f::t_b3bdbd5cdd6070 1
+site/docs/components/graphs-demos/organization-chart/default.tsx
+  s_67de29a0f0205f::t_878b718fb7a69a 1
+site/docs/components/graphs-demos/organization-chart/direction.tsx
+  s_67de29a0f0205f::t_b3154f775c4a9d 1
+site/docs/components/graphs/dendrogram.en.md
+  s_67de29a0f0205f::t_b5952384f44b28 13
+site/docs/components/graphs/dendrogram.zh.md
+  s_67de29a0f0205f::t_e8199e396c8835 13
+site/docs/components/graphs/faq.en.md
+  s_67de29a0f0205f::t_4cbf687013ce3c 9,27,44
+site/docs/components/graphs/faq.zh.md
+  s_67de29a0f0205f::t_3a112106203415 9,25,40
+site/docs/components/graphs/fishbone.en.md
+  s_67de29a0f0205f::t_66ba3d9f39c9d0 13
+site/docs/components/graphs/fishbone.zh.md
+  s_67de29a0f0205f::t_59763c10974099 13
+site/docs/components/graphs/flow-direction-graph.en.md
+  s_67de29a0f0205f::t_e8a464501bcfc2 13
+site/docs/components/graphs/flow-direction-graph.zh.md
+  s_67de29a0f0205f::t_891727f4b367bc 13
+site/docs/components/graphs/flow-graph.en.md
+  s_67de29a0f0205f::t_11ee32fb6e69d8 13
+site/docs/components/graphs/flow-graph.zh.md
+  s_67de29a0f0205f::t_a6f3cd63fae43f 13
+site/docs/components/graphs/indented-tree.en.md
+  s_67de29a0f0205f::t_b2a03ef9bd3448 13
+site/docs/components/graphs/indented-tree.zh.md
+  s_67de29a0f0205f::t_10b9d5dc0ef9c2 13
+site/docs/components/graphs/mind-map.en.md
+  s_67de29a0f0205f::t_1b24a80a5b73fe 13
+site/docs/components/graphs/mind-map.zh.md
+  s_67de29a0f0205f::t_c4b0e8bffd2ca1 13
+site/docs/components/graphs/network-graph.en.md
+  s_67de29a0f0205f::t_f331ec83b29ab3 13
+site/docs/components/graphs/network-graph.zh.md
+  s_67de29a0f0205f::t_20679e7b810a67 13
+site/docs/components/graphs/organization-chart.en.md
+  s_67de29a0f0205f::t_3375cfdd1bb287 13
+site/docs/components/graphs/organization-chart.zh.md
+  s_67de29a0f0205f::t_89617130c99119 13
+site/docs/components/plots/scatter.zh.md
+  s_67de29a0f0205f::t_b6631bdafd972a 91
+site/docs/manual/getting-started.en.md
+  s_67de29a0f0205f::t_d3a9039477eb32 67
+site/docs/manual/getting-started.zh.md
+  s_67de29a0f0205f::t_b3d724be66bdaf 67
+site/docs/options/plots/animate/overview.en.md
+  s_67de29a0f0205f::t_5eeeb69f346548 56,86,115
+site/docs/options/plots/animate/overview.zh.md
+  s_67de29a0f0205f::t_2af57ff2b52cda 22,49,76,103,175,259,296,344
+site/docs/options/plots/axis.en.md
+  s_67de29a0f0205f::t_7db54c3a70a9e3 268
+site/docs/options/plots/axis.zh.md
+  s_67de29a0f0205f::t_772280bd38991f 777
+site/docs/options/plots/color.zh.md
+  s_67de29a0f0205f::t_fe24c70991d21d 33,60,98,133,479,535
+site/docs/options/plots/data/ema.zh.md
+  s_67de29a0f0205f::t_a21b3049b7b58f 49
+site/docs/options/plots/data/fetch.en.md
+  s_67de29a0f0205f::t_3e87ceda48296b 32
+site/docs/options/plots/data/fetch.zh.md
+  s_67de29a0f0205f::t_2bcaf551149365 31
+site/docs/options/plots/data/inline.zh.md
+  s_67de29a0f0205f::t_e95be9657d58a5 35
+site/docs/options/plots/data/kde.zh.md
+  s_67de29a0f0205f::t_91bed63f477ec0 53,98,154
+site/docs/options/plots/data/overview.zh.md
+  s_67de29a0f0205f::t_473c7909c18d22 56,90
+site/docs/options/plots/interaction/brushAxisHighlight.zh.md
+  s_67de29a0f0205f::t_43472fecc6090b 198,289
+site/docs/options/plots/interaction/brushFilter.zh.md
+  s_67de29a0f0205f::t_ce94690d359cc2 21,179
+site/docs/options/plots/interaction/brushHighlight.zh.md
+  s_67de29a0f0205f::t_ba79b942ce6669 32,112,146,243,345,435
+site/docs/options/plots/interaction/brushXFilter.zh.md
+  s_67de29a0f0205f::t_7108377acf3ad1 21,304
+site/docs/options/plots/interaction/brushXHighlight.zh.md
+  s_67de29a0f0205f::t_d32ae880bbca31 31,204
+site/docs/options/plots/interaction/brushYFilter.zh.md
+  s_67de29a0f0205f::t_11f4060fd99356 21,304
+site/docs/options/plots/interaction/brushYHighlight.zh.md
+  s_67de29a0f0205f::t_b12849f79e4642 31
+site/docs/options/plots/interaction/chartIndex.zh.md
+  s_67de29a0f0205f::t_a7ed492831893b 13,127
+site/docs/options/plots/interaction/elementHighlight.zh.md
+  s_67de29a0f0205f::t_09bdb9300a0fc3 32,192,221
+site/docs/options/plots/interaction/elementHighlightByColor.zh.md
+  s_67de29a0f0205f::t_05ee75c9de7a46 32,248,285,334
+site/docs/options/plots/interaction/elementHighlightByX.zh.md
+  s_67de29a0f0205f::t_db598c0a4f7dff 34,157,191
+site/docs/options/plots/interaction/elementSelect.zh.md
+  s_67de29a0f0205f::t_09309ba852d7a8 37,224,253,317,351
+site/docs/options/plots/interaction/elementSelectByColor.zh.md
+  s_67de29a0f0205f::t_c741febbbbf4c6 32,237,271,342,382
+site/docs/options/plots/interaction/elementSelectByX.zh.md
+  s_67de29a0f0205f::t_81a9174b2d539e 32,224,258,328,367
+site/docs/options/plots/interaction/fisheye.zh.md
+  s_67de29a0f0205f::t_3ebfd4aef61b4d 13
+site/docs/options/plots/interaction/legendFilter.zh.md
+  s_67de29a0f0205f::t_5c1b6d5ddf86c0 18,157
+site/docs/options/plots/interaction/legendHighlight.zh.md
+  s_67de29a0f0205f::t_22cf77b8f844c3 31,159
+site/docs/options/plots/interaction/overview.en.md
+  s_67de29a0f0205f::t_a92b4673148854 23,81,150
+site/docs/options/plots/interaction/overview.zh.md
+  s_67de29a0f0205f::t_1101e9f32950ed 22,80,152
+site/docs/options/plots/interaction/poptip.zh.md
+  s_67de29a0f0205f::t_3ad30ee404d4f5 103,213
+site/docs/options/plots/interaction/scrollbarFilter.zh.md
+  s_67de29a0f0205f::t_5d0fe322e5a80f 217,250,282
+site/docs/options/plots/interaction/sliderFilter.zh.md
+  s_67de29a0f0205f::t_ffa5a085cbdf6e 140
+site/docs/options/plots/label.en.md
+  s_67de29a0f0205f::t_f3ca53a0bb580a 46,96
+site/docs/options/plots/label.zh.md
+  s_67de29a0f0205f::t_5fd37e824098e6 42,92,151,235,265,307,340,382,427,503,535,584,616,648,782,837
+site/docs/options/plots/legend.zh.md
+  s_67de29a0f0205f::t_30d7aab20270cd 1367,1502
+site/docs/options/plots/scale/band.zh.md
+  s_67de29a0f0205f::t_bb84d9d3ce841f 66,102,146,183,220,264,303,350,396,441,489
+site/docs/options/plots/scale/linear.zh.md
+  s_67de29a0f0205f::t_cec6b3c21c6675 32,94
+site/docs/options/plots/scale/log.zh.md
+  s_67de29a0f0205f::t_83c1aca1c23ab5 21,118
+site/docs/options/plots/scale/ordinal.zh.md
+  s_67de29a0f0205f::t_f999d57fdbaea4 142,182,233
+site/docs/options/plots/scale/overview.en.md
+  s_67de29a0f0205f::t_a763a2ccb0a993 80,103,151,207,245,272,301
+site/docs/options/plots/scale/overview.zh.md
+  s_67de29a0f0205f::t_99ec2821826a08 27,52,96,129,159,199,237,399,437,487,545
+site/docs/options/plots/scale/point.zh.md
+  s_67de29a0f0205f::t_74077b3b51d719 19,88,116
+site/docs/options/plots/scale/pow.zh.md
+  s_67de29a0f0205f::t_ae2f80429618a3 49,87,120,156
+site/docs/options/plots/scale/quantile.zh.md
+  s_67de29a0f0205f::t_6f2ce0ece03e4b 13,79
+site/docs/options/plots/scale/quantize.zh.md
+  s_67de29a0f0205f::t_133a168b467cb1 79,147,303
+site/docs/options/plots/scale/sqrt.zh.md
+  s_67de29a0f0205f::t_f5e369ec90cb7f 25,58,113,155
+site/docs/options/plots/scale/threshold.zh.md
+  s_67de29a0f0205f::t_e09122d6cd09f5 25,67,120,162,561
+site/docs/options/plots/scale/time.zh.md
+  s_67de29a0f0205f::t_8c9f3a109f80ca 59
+site/docs/options/plots/scrollbar.en.md
+  s_67de29a0f0205f::t_0e8438adc1e7d4 13,92
+site/docs/options/plots/slider.zh.md
+  s_67de29a0f0205f::t_4ddcc1dbf46910 322
+site/docs/options/plots/state.en.md
+  s_67de29a0f0205f::t_c6dc86ab0e7952 29,59
+site/docs/options/plots/state.zh.md
+  s_67de29a0f0205f::t_aae6063ec56e9d 39,77,126,185,223,261
+site/docs/options/plots/style.en.md
+  s_67de29a0f0205f::t_2f41059ff574f2 33,76
+site/docs/options/plots/style.zh.md
+  s_67de29a0f0205f::t_4c928d1eb4451a 35,78,176,243
+site/docs/options/plots/theme/academy.zh.md
+  s_67de29a0f0205f::t_7456f69a24852d 13
+site/docs/options/plots/theme/classic.zh.md
+  s_67de29a0f0205f::t_d177677bfdcac0 13
+site/docs/options/plots/theme/classicDark.zh.md
+  s_67de29a0f0205f::t_5a00f2041b85b2 13
+site/docs/options/plots/theme/overview.zh.md
+  s_67de29a0f0205f::t_0c01bbd8f6abbb 125,170,205,237,282
+site/docs/options/plots/title.en.md
+  s_67de29a0f0205f::t_994dffabb40d7d 45,194
+site/docs/options/plots/title.zh.md
+  s_67de29a0f0205f::t_65fee95a47158e 45,195
+site/examples/case/interactions/demo/break.js
+  s_67de29a0f0205f::t_e4a72affec3107 1
+site/examples/case/interactions/demo/change-data.js
+  s_67de29a0f0205f::t_5874ae4ba9366d 1
+site/examples/case/interactions/demo/custom-color.js
+  s_67de29a0f0205f::t_93811e377aff98 1
+site/examples/case/interactions/demo/custom-shape.js
+  s_67de29a0f0205f::t_1c3c854d26b507 1
+site/examples/case/interactions/demo/custom-single-color.js
+  s_67de29a0f0205f::t_014ec74469dde8 1
+site/examples/case/interactions/demo/default-selected.js
+  s_67de29a0f0205f::t_3ba54871dbb94d 1
+site/examples/case/interactions/demo/filter.js
+  s_67de29a0f0205f::t_386a2706b8ec73 1
+site/examples/case/interactions/demo/link.js
+  s_67de29a0f0205f::t_417bc2084f9dc3 1
+site/examples/case/interactions/demo/memo.js
+  s_67de29a0f0205f::t_13106c91eacd45 1
+site/examples/case/interactions/demo/quadrants.js
+  s_67de29a0f0205f::t_6698efe5a2a86e 1
+site/examples/case/interactions/demo/segmented-area.js
+  s_67de29a0f0205f::t_bc2e668447c645 1
+site/examples/case/interactions/demo/segmented-line.js
+  s_67de29a0f0205f::t_aa042aa715e537 1
+site/examples/case/interactions/demo/tooltip.js
+  s_67de29a0f0205f::t_14912eb1cde3ad 1
+site/examples/relations/dendrogram/demo/horizontal-dendrogram.js
+  s_67de29a0f0205f::t_8f2debfd2b4d10 1
+site/examples/relations/dendrogram/demo/horizontal-tidy-tree.js
+  s_67de29a0f0205f::t_2c35346da9462c 1
+site/examples/relations/dendrogram/demo/radial-dendrogram.js
+  s_67de29a0f0205f::t_7789b3b2aef8a8 1
+site/examples/relations/dendrogram/demo/radial-tidy-tree.js
+  s_67de29a0f0205f::t_5646e5630ebd82 1
+site/examples/relations/dendrogram/demo/vertical-dendrogram.js
+  s_67de29a0f0205f::t_f8a4e903651070 1
+site/examples/relations/dendrogram/demo/vertical-tidy-tree.js
+  s_67de29a0f0205f::t_615c56d5cd65e4 1
+site/examples/relations/flow-direction-graph/demo/custom.js
+  s_67de29a0f0205f::t_94cc9e97f987f8 1
+site/examples/relations/flow-direction-graph/demo/default.js
+  s_67de29a0f0205f::t_ba39babcb8e5bd 1
+site/examples/relations/flow-graph/demo/default.js
+  s_67de29a0f0205f::t_59b422636f8864 1
+site/examples/relations/flow-graph/demo/hover-activate-chain.js
+  s_67de29a0f0205f::t_3cdc8f818fd3e8 1
+site/examples/relations/flow-graph/demo/product-launch-flow-graph.js
+  s_67de29a0f0205f::t_64af9a425a9811 1
+site/examples/relations/flow-graph/demo/task-scheduling-flow-graph.js
+  s_67de29a0f0205f::t_75af2da79c6900 1
+site/examples/relations/indented-tree/demo/auto-children.js
+  s_67de29a0f0205f::t_f4344a2978ed97 1
+site/examples/relations/indented-tree/demo/boxed-type.js
+  s_67de29a0f0205f::t_b46884816abc4f 1
+site/examples/relations/indented-tree/demo/collapse-expand.js
+  s_67de29a0f0205f::t_5e936d037c327a 1
+site/examples/relations/indented-tree/demo/left-children.js
+  s_67de29a0f0205f::t_ef7f6f3ba75699 1
+site/examples/relations/indented-tree/demo/linear-type.js
+  s_67de29a0f0205f::t_b43fa080c23521 1
+site/examples/relations/indented-tree/demo/right-children.js
+  s_67de29a0f0205f::t_b343179645346b 1
+site/examples/relations/mind-map/demo/auto-children.js
+  s_67de29a0f0205f::t_f5f18fe8f8a8ea 1
+site/examples/relations/mind-map/demo/boxed-type.js
+  s_67de29a0f0205f::t_57be257d80baee 1
+site/examples/relations/mind-map/demo/collapse-expand.js
+  s_67de29a0f0205f::t_35a4867ea8cd72 1
+site/examples/relations/mind-map/demo/custom-node.js
+  s_67de29a0f0205f::t_52e51b994c4ff3 1
+site/examples/relations/mind-map/demo/left-children.js
+  s_67de29a0f0205f::t_16ec5ce5c03ee3 1
+site/examples/relations/mind-map/demo/linear-type.js
+  s_67de29a0f0205f::t_4508b0267aa8bb 1
+site/examples/relations/mind-map/demo/right-children.js
+  s_67de29a0f0205f::t_00bc3690e3adff 1
+site/examples/relations/network-graph/demo/default.js
+  s_67de29a0f0205f::t_713f9a7e8a4c10 1
+site/examples/relations/organization-chart/demo/complex-node.js
+  s_67de29a0f0205f::t_16f0e9b3466181 1
+site/examples/relations/organization-chart/demo/custom-icon.js
+  s_67de29a0f0205f::t_457fcfbea55480 1
+site/examples/relations/organization-chart/demo/default.js
+  s_67de29a0f0205f::t_53aec82cd87db7 1
+site/examples/relations/organization-chart/demo/horizontal.js
+  s_67de29a0f0205f::t_1dc5dce985d7f5 1
+site/examples/statistics/annotation-shape/demo/interval-point.js
+  s_67de29a0f0205f::t_6d8006d9f7c120 1
+site/examples/statistics/annotation-shape/demo/line-badge.js
+  s_67de29a0f0205f::t_eb66281570b012 1
+site/examples/statistics/annotation-shape/demo/line.js
+  s_67de29a0f0205f::t_db399964018ee3 1
+site/examples/statistics/annotation-shape/demo/watermark.js
+  s_67de29a0f0205f::t_b53e5224fa35c5 1
+site/examples/statistics/area/demo/area-difference.js
+  s_67de29a0f0205f::t_a14b68ed3ca694 1
+site/examples/statistics/area/demo/area-gradient.js
+  s_67de29a0f0205f::t_3d1a8fce4db4c5 1
+site/examples/statistics/area/demo/basic.js
+  s_67de29a0f0205f::t_b320a1530a12ad 1
+site/examples/statistics/area/demo/cascade-area.js
+  s_67de29a0f0205f::t_bbec07fe3cb191 1
+site/examples/statistics/area/demo/marker.js
+  s_67de29a0f0205f::t_c896521d65da03 1
+site/examples/statistics/area/demo/missing-data-area.js
+  s_67de29a0f0205f::t_1b980df0123c10 1
+site/examples/statistics/area/demo/orderly-area.js
+  s_67de29a0f0205f::t_865116431d0f14 1
+site/examples/statistics/area/demo/percentage-area.js
+  s_67de29a0f0205f::t_bdc01345b97ba2 1
+site/examples/statistics/area/demo/range-spline-area.js
+  s_67de29a0f0205f::t_0bb1ece6e5fafe 1
+site/examples/statistics/area/demo/stacked-area.js
+  s_67de29a0f0205f::t_e22297b4dabbb9 1
+site/examples/statistics/area/demo/step-area.js
+  s_67de29a0f0205f::t_f9f6c3038ea7be 1
+site/examples/statistics/area/demo/streamgraph.js
+  s_67de29a0f0205f::t_28dd58cdd2fe5a 1
+site/examples/statistics/bar/demo/background.js
+  s_67de29a0f0205f::t_5e367407ee17a2 1
+site/examples/statistics/bar/demo/bar.js
+  s_67de29a0f0205f::t_d4a6971fdd32d0 1
+site/examples/statistics/bar/demo/conversion-tag.js
+  s_67de29a0f0205f::t_a17cb0e198cd9f 1
+site/examples/statistics/bar/demo/gantt.js
+  s_67de29a0f0205f::t_a311785f7cdc69 1
+site/examples/statistics/bar/demo/group.js
+  s_67de29a0f0205f::t_75037838304a4d 1
+site/examples/statistics/bar/demo/normalized-stacked.js
+  s_67de29a0f0205f::t_8b53f5e78f790e 1
+site/examples/statistics/bar/demo/reflect.js
+  s_67de29a0f0205f::t_edab7ddbbeacc5 1
+site/examples/statistics/bar/demo/shape.js
+  s_67de29a0f0205f::t_17615cd32829f5 1
+site/examples/statistics/bar/demo/stacked.js
+  s_67de29a0f0205f::t_c7fc6f07724793 1
+site/examples/statistics/base/demo/circle.js
+  s_67de29a0f0205f::t_ec638c4021b268 1
+site/examples/statistics/base/demo/facet-rect.js
+  s_67de29a0f0205f::t_b89bf04ec9cb6b 1
+site/examples/statistics/base/demo/matrix-col.js
+  s_67de29a0f0205f::t_2a6ed6bf202042 1
+site/examples/statistics/base/demo/matrix.js
+  s_67de29a0f0205f::t_a2e1914948b1a7 1
+site/examples/statistics/base/demo/space-flex.js
+  s_67de29a0f0205f::t_c0b6255beae9ab 1
+site/examples/statistics/base/demo/space-layer.js
+  s_67de29a0f0205f::t_bbbf1bbcebbcb2 1
+site/examples/statistics/bidirectional-bar/demo/basic.js
+  s_67de29a0f0205f::t_cd639c391d3122 1
+site/examples/statistics/bidirectional-bar/demo/layout.js
+  s_67de29a0f0205f::t_f4077f9d6dd54f 1
+site/examples/statistics/box/demo/basic.js
+  s_67de29a0f0205f::t_2eaeba7c9250e1 1
+site/examples/statistics/box/demo/box-tooltip.js
+  s_67de29a0f0205f::t_38222f9c400328 1
+site/examples/statistics/box/demo/box.js
+  s_67de29a0f0205f::t_d43fe16ba88303 1
+site/examples/statistics/box/demo/boxplot-no-outlier.js
+  s_67de29a0f0205f::t_2d657a6ebbf6ef 1
+site/examples/statistics/box/demo/boxplot-one-dimension.js
+  s_67de29a0f0205f::t_2a450ea0757361 1
+site/examples/statistics/box/demo/boxplot-outlier.js
+  s_67de29a0f0205f::t_27f4b7de1ff080 1
+site/examples/statistics/box/demo/boxplot-tooltip.js
+  s_67de29a0f0205f::t_4edae10bc3dd5d 1
+site/examples/statistics/box/demo/grouped-box.js
+  s_67de29a0f0205f::t_b3bba029c3c4da 1
+site/examples/statistics/box/demo/grouped-boxplot-outlier.js
+  s_67de29a0f0205f::t_d32b0a7836ab1e 1
+site/examples/statistics/box/demo/polar-box.js
+  s_67de29a0f0205f::t_2b136daf1781b1 1
+site/examples/statistics/bullet/demo/bullet-group.js
+  s_67de29a0f0205f::t_d84747edc77d99 1
+site/examples/statistics/bullet/demo/bullet-more-cfg.js
+  s_67de29a0f0205f::t_264ed9c4f9dbfb 1
+site/examples/statistics/bullet/demo/bullet-vertical.js
+  s_67de29a0f0205f::t_092f478a49e5a2 1
+site/examples/statistics/bullet/demo/bullet.js
+  s_67de29a0f0205f::t_693f3ff8ffc03b 1
+site/examples/statistics/bullet/demo/bullets-group.js
+  s_67de29a0f0205f::t_166bdabfedf353 1
+site/examples/statistics/bullet/demo/bullets.js
+  s_67de29a0f0205f::t_7a8a09020b4416 1
+site/examples/statistics/circle-packing/demo/circlePacking.js
+  s_67de29a0f0205f::t_358404f577280d 1
+site/examples/statistics/circle-packing/demo/circlePackingLabel.js
+  s_67de29a0f0205f::t_12500003e18dff 1
+site/examples/statistics/circle-packing/demo/circlePackingPadding.js
+  s_67de29a0f0205f::t_8e1000de7391a2 1
+site/examples/statistics/column/demo/25d.js
+  s_67de29a0f0205f::t_4d87852bba58c1 1
+site/examples/statistics/column/demo/annotation-label.js
+  s_67de29a0f0205f::t_91d03cbf546382 1
+site/examples/statistics/column/demo/background.js
+  s_67de29a0f0205f::t_33336f52ab437a 1
+site/examples/statistics/column/demo/change-data.js
+  s_67de29a0f0205f::t_41906fce77ae87 1
+site/examples/statistics/column/demo/color.js
+  s_67de29a0f0205f::t_64a185f7f0fa48 1
+site/examples/statistics/column/demo/column-maxwidth.js
+  s_67de29a0f0205f::t_f79eba8ad3bee4 1
+site/examples/statistics/column/demo/column.js
+  s_67de29a0f0205f::t_6a3b6781d30518 1
+site/examples/statistics/column/demo/connect-area.js
+  s_67de29a0f0205f::t_ae4ff1f00ad434 1
+site/examples/statistics/column/demo/conversion-tag.js
+  s_67de29a0f0205f::t_bc031350f5a5e8 1
+site/examples/statistics/column/demo/dodge-padding.js
+  s_67de29a0f0205f::t_b8ff67629d56d1 1
+site/examples/statistics/column/demo/group-and-stack.js
+  s_67de29a0f0205f::t_310f97415cc2f1 1
+site/examples/statistics/column/demo/group-padding.js
+  s_67de29a0f0205f::t_41e9a7eefa9a29 1
+site/examples/statistics/column/demo/label-text.js
+  s_67de29a0f0205f::t_b4ef2cae9bd1a5 1
+site/examples/statistics/column/demo/legend.js
+  s_67de29a0f0205f::t_1521f9442c2fcc 1
+site/examples/statistics/column/demo/percent.js
+  s_67de29a0f0205f::t_b70c044678387a 1
+site/examples/statistics/column/demo/range.js
+  s_67de29a0f0205f::t_fc4a4c9f90969c 1
+site/examples/statistics/column/demo/region-annotation.js
+  s_67de29a0f0205f::t_5de1074f4ea8aa 1
+site/examples/statistics/column/demo/scrollbar.js
+  s_67de29a0f0205f::t_9022f86f52415e 1
+site/examples/statistics/column/demo/slider.js
+  s_67de29a0f0205f::t_d2e5c312635b04 1
+site/examples/statistics/column/demo/stacked.js
+  s_67de29a0f0205f::t_f37d7314cd3e0e 1
+site/examples/statistics/column/demo/tooltip.js
+  s_67de29a0f0205f::t_22692553d2be92 1
+site/examples/statistics/dual-axes/demo/basic.js
+  s_67de29a0f0205f::t_ace23622c153f9 1
+site/examples/statistics/dual-axes/demo/column-line.js
+  s_67de29a0f0205f::t_851c57c5dde3b5 1
+site/examples/statistics/dual-axes/demo/column-multi-line.js
+  s_67de29a0f0205f::t_d2e6d98f72a0fa 1
+site/examples/statistics/dual-axes/demo/common-axis.js
+  s_67de29a0f0205f::t_9a2a92dae0ec19 1
+site/examples/statistics/dual-axes/demo/custom-column-line.js
+  s_67de29a0f0205f::t_f25eaf2266dcfe 1
+site/examples/statistics/dual-axes/demo/custom-dual-line.js
+  s_67de29a0f0205f::t_622db40aac1cd0 1
+site/examples/statistics/dual-axes/demo/custom-grouped-column-line.js
+  s_67de29a0f0205f::t_be228b947a5209 1
+site/examples/statistics/dual-axes/demo/custom-stacked-column-line.js
+  s_67de29a0f0205f::t_bf9d730523d5b4 1
+site/examples/statistics/dual-axes/demo/dual-line.js
+  s_67de29a0f0205f::t_67f77b3222d340 1
+site/examples/statistics/dual-axes/demo/dual-multi-line.js
+  s_67de29a0f0205f::t_9c1fb391a626ca 1
+site/examples/statistics/dual-axes/demo/dual-step-line.js
+  s_67de29a0f0205f::t_4dcbd94625557d 1
+site/examples/statistics/dual-axes/demo/grouped-column-line.js
+  s_67de29a0f0205f::t_2deb54381960c1 1
+site/examples/statistics/dual-axes/demo/grouped-column-multi-line.js
+  s_67de29a0f0205f::t_6c2962014c97bf 1
+site/examples/statistics/dual-axes/demo/grouped-stacked-column-line.js
+  s_67de29a0f0205f::t_649bc5bf6235ed 1
+site/examples/statistics/dual-axes/demo/multi-line.js
+  s_67de29a0f0205f::t_13ef3f07b9217a 1
+site/examples/statistics/dual-axes/demo/pareto.js
+  s_67de29a0f0205f::t_7d65d7ac3912fb 1
+site/examples/statistics/dual-axes/demo/range-column-line.js
+  s_67de29a0f0205f::t_f861a4c9ccdb8a 1
+site/examples/statistics/dual-axes/demo/segment.js
+  s_67de29a0f0205f::t_c566592487cd92 1
+site/examples/statistics/dual-axes/demo/slider-column-line.js
+  s_67de29a0f0205f::t_4f9d739ae7223a 1
+site/examples/statistics/dual-axes/demo/stacked-column-line.js
+  s_67de29a0f0205f::t_4bc98f89e93d2f 1
+site/examples/statistics/dual-axes/demo/stacked-column-multi-line.js
+  s_67de29a0f0205f::t_bef216d5504d4c 1
+site/examples/statistics/dual-axes/demo/stacked-percent-column-line.js
+  s_67de29a0f0205f::t_176198632c5f11 1
+site/examples/statistics/events/demo/click-legend.js
+  s_67de29a0f0205f::t_c93ee6e4193faf 1
+site/examples/statistics/events/demo/get-area-data.js
+  s_67de29a0f0205f::t_74c8bc886c7493 1
+site/examples/statistics/events/demo/get-data-by-xy.js
+  s_67de29a0f0205f::t_a610a1aed2c8ba 1
+site/examples/statistics/funnel/demo/funnel.js
+  s_67de29a0f0205f::t_395271bbfe8173 1
+site/examples/statistics/funnel/demo/mirror-funnel.js
+  s_67de29a0f0205f::t_c3937ec5e3778f 1
+site/examples/statistics/funnel/demo/pyramid.js
+  s_67de29a0f0205f::t_ff0d5e0ef53f48 1
+site/examples/statistics/funnel/demo/transpose.js
+  s_67de29a0f0205f::t_ca330c13134ab8 1
+site/examples/statistics/gauge/demo/custom-pointer.js
+  s_67de29a0f0205f::t_cfcec4e2c96f32 1
+site/examples/statistics/gauge/demo/custom-style.js
+  s_67de29a0f0205f::t_2d674001d88125 1
+site/examples/statistics/gauge/demo/gauge-color.js
+  s_67de29a0f0205f::t_4a2951eb78eea1 1
+site/examples/statistics/gauge/demo/gauge.js
+  s_67de29a0f0205f::t_40ee0b1c212d5b 1
+site/examples/statistics/heatmap/demo/basic.js
+  s_67de29a0f0205f::t_f8c34421a88a24 1
+site/examples/statistics/heatmap/demo/cell-aggregated.js
+  s_67de29a0f0205f::t_3e31bca97462a6 1
+site/examples/statistics/heatmap/demo/custom-shape.js
+  s_67de29a0f0205f::t_e00c43b52a3935 1
+site/examples/statistics/heatmap/demo/heatmap-density.js
+  s_67de29a0f0205f::t_80b06f9b3f0620 1
+site/examples/statistics/heatmap/demo/shape.js
+  s_67de29a0f0205f::t_839e53cd3f835c 1
+site/examples/statistics/histogram/demo/binWidth.js
+  s_67de29a0f0205f::t_be8375053755f1 1
+site/examples/statistics/histogram/demo/binx-color.js
+  s_67de29a0f0205f::t_0d5cf1b149387f 1
+site/examples/statistics/histogram/demo/binx.js
+  s_67de29a0f0205f::t_02282f3ee781e4 1
+site/examples/statistics/interaction/demo/brush-emit.js
+  s_67de29a0f0205f::t_5beb3f29bf7e17 1
+site/examples/statistics/interaction/demo/brush-filter.js
+  s_67de29a0f0205f::t_1fc7011b74f483 1
+site/examples/statistics/interaction/demo/brush-reset.js
+  s_67de29a0f0205f::t_463194e68d6076 1
+site/examples/statistics/interaction/demo/brush.js
+  s_67de29a0f0205f::t_46144154b5159b 1
+site/examples/statistics/interaction/demo/chart-index.js
+  s_67de29a0f0205f::t_7e57b56be280cb 1
+site/examples/statistics/interaction/demo/fisheye.js
+  s_67de29a0f0205f::t_32db97e768e008 1
+site/examples/statistics/interaction/demo/focus-context.js
+  s_67de29a0f0205f::t_35a84608dbb723 1
+site/examples/statistics/interaction/demo/highlight.js
+  s_67de29a0f0205f::t_6c03515ee57a76 1
+site/examples/statistics/interaction/demo/select.js
+  s_67de29a0f0205f::t_1e1e6fae5ab547 1
+site/examples/statistics/line/demo/area.js
+  s_67de29a0f0205f::t_344770bb0fae78 1
+site/examples/statistics/line/demo/basic.js
+  s_67de29a0f0205f::t_2230520562bf36 1
+site/examples/statistics/line/demo/color.js
+  s_67de29a0f0205f::t_aaf717c51e80e5 1
+site/examples/statistics/line/demo/connect-nulls.js
+  s_67de29a0f0205f::t_4208a725201c64 1
+site/examples/statistics/line/demo/line-text.js
+  s_67de29a0f0205f::t_f2e15c154b8056 1
+site/examples/statistics/line/demo/line-threshold.js
+  s_67de29a0f0205f::t_c1ef143e8030b0 1
+site/examples/statistics/line/demo/line-var-size.js
+  s_67de29a0f0205f::t_75a9129986057f 1
+site/examples/statistics/line/demo/normalize.js
+  s_67de29a0f0205f::t_4390ee27c2b6ca 1
+site/examples/statistics/line/demo/series.js
+  s_67de29a0f0205f::t_e476beb9f14134 1
+site/examples/statistics/line/demo/sketchy.js
+  s_67de29a0f0205f::t_9ab47d463307b7 1
+site/examples/statistics/line/demo/slider.js
+  s_67de29a0f0205f::t_309c6b8407108d 1
+site/examples/statistics/line/demo/smooth.js
+  s_67de29a0f0205f::t_3ab38274d1f43f 1
+site/examples/statistics/line/demo/style-callback.js
+  s_67de29a0f0205f::t_8ac6ae28919d68 1
+site/examples/statistics/liquid/demo/liquid-background.js
+  s_67de29a0f0205f::t_371f299b32c576 1
+site/examples/statistics/liquid/demo/liquid-custom-shape.js
+  s_67de29a0f0205f::t_ce24bf4ddf8178 1
+site/examples/statistics/liquid/demo/liquid-pin.js
+  s_67de29a0f0205f::t_2cfeb98b50bb33 1
+site/examples/statistics/liquid/demo/liquid.js
+  s_67de29a0f0205f::t_3bd4f89a049767 1
+site/examples/statistics/pie/demo/association-pie.js
+  s_67de29a0f0205f::t_5b718e966690ab 1
+site/examples/statistics/pie/demo/basic-donut.js
+  s_67de29a0f0205f::t_31f49d6059b493 1
+site/examples/statistics/pie/demo/basic.js
+  s_67de29a0f0205f::t_557f22afa110bf 1
+site/examples/statistics/pie/demo/custom-label.js
+  s_67de29a0f0205f::t_8617404fe31caa 1
+site/examples/statistics/pie/demo/custom-tooltip.js
+  s_67de29a0f0205f::t_20c340034517f3 1
+site/examples/statistics/pie/demo/doughnut.js
+  s_67de29a0f0205f::t_6f249821044ba2 1
+site/examples/statistics/pie/demo/outer-label.js
+  s_67de29a0f0205f::t_cee1ebf92e83f4 1
+site/examples/statistics/pie/demo/pie-texture.js
+  s_67de29a0f0205f::t_3c9a83860571cb 1
+site/examples/statistics/pie/demo/quarter-circle.js
+  s_67de29a0f0205f::t_40054d01b452b8 1
+site/examples/statistics/pie/demo/spider-label.js
+  s_67de29a0f0205f::t_1d84c67b15aec6 1
+site/examples/statistics/radar/demo/area-radial.js
+  s_67de29a0f0205f::t_589a563a57b087 1
+site/examples/statistics/radar/demo/background.js
+  s_67de29a0f0205f::t_edede8fc6c09a4 1
+site/examples/statistics/radar/demo/basic.js
+  s_67de29a0f0205f::t_dae7a7fe756cc6 1
+site/examples/statistics/radar/demo/grid.js
+  s_67de29a0f0205f::t_48fb632c316ae6 1
+site/examples/statistics/radar/demo/radar.js
+  s_67de29a0f0205f::t_f23eeab28b65f8 1
+site/examples/statistics/radial-bar/demo/apple-watch-activity.js
+  s_67de29a0f0205f::t_4d274c8ad47105 1
+site/examples/statistics/radial-bar/demo/background.js
+  s_67de29a0f0205f::t_2a891489c35804 1
+site/examples/statistics/radial-bar/demo/basic.js
+  s_67de29a0f0205f::t_7b978b2a887d6b 1
+site/examples/statistics/radial-bar/demo/color.js
+  s_67de29a0f0205f::t_cf768eae3d6fb0 1
+site/examples/statistics/radial-bar/demo/grouped.js
+  s_67de29a0f0205f::t_201b863a2c8306 1
+site/examples/statistics/radial-bar/demo/line.js
+  s_67de29a0f0205f::t_5549e3eb4a2e94 1
+site/examples/statistics/radial-bar/demo/round-corner.js
+  s_67de29a0f0205f::t_f164a4c2b922a6 1
+site/examples/statistics/radial-bar/demo/stacked.js
+  s_67de29a0f0205f::t_7c0c6346b44355 1
+site/examples/statistics/rose/demo/donut-rose.js
+  s_67de29a0f0205f::t_a675d13ad395ae 1
+site/examples/statistics/rose/demo/rose-label.js
+  s_67de29a0f0205f::t_535676875db4bf 1
+site/examples/statistics/rose/demo/rose.js
+  s_67de29a0f0205f::t_e52914bbf8cf09 1
+site/examples/statistics/rose/demo/stacked-rose.js
+  s_67de29a0f0205f::t_d5b0d0933ddbcf 1
+site/examples/statistics/rose/demo/wind-rose.js
+  s_67de29a0f0205f::t_9b7b155c925836 1
+site/examples/statistics/sankey/demo/alipay.js
+  s_67de29a0f0205f::t_3794accdace40d 1
+site/examples/statistics/sankey/demo/color.js
+  s_67de29a0f0205f::t_0821b0a8690a68 1
+site/examples/statistics/sankey/demo/edge.js
+  s_67de29a0f0205f::t_3c31738e4a9ff7 1
+site/examples/statistics/sankey/demo/node-sort-sankey.js
+  s_67de29a0f0205f::t_d0bcc71a315647 1
+site/examples/statistics/scatter/demo/basic.js
+  s_67de29a0f0205f::t_23726c2d739a54 1
+site/examples/statistics/scatter/demo/line.js
+  s_67de29a0f0205f::t_12931f453e075b 1
+site/examples/statistics/scatter/demo/point-bubble.js
+  s_67de29a0f0205f::t_ec97712f945795 1
+site/examples/statistics/scatter/demo/point-label.js
+  s_67de29a0f0205f::t_32eec973259a3d 1
+site/examples/statistics/scatter/demo/point-log.js
+  s_67de29a0f0205f::t_5abc89be7c703c 1
+site/examples/statistics/scatter/demo/point-one-dimension.js
+  s_67de29a0f0205f::t_812bd115e3b43b 1
+site/examples/statistics/scatter/demo/point-sequential.js
+  s_67de29a0f0205f::t_5b2902ce48242e 1
+site/examples/statistics/scatter/demo/point-shape.js
+  s_67de29a0f0205f::t_c222d629991415 1
+site/examples/statistics/scatter/demo/point-stacked.js
+  s_67de29a0f0205f::t_81d3277256f312 1
+site/examples/statistics/scatter/demo/point-strip.js
+  s_67de29a0f0205f::t_1c8d47646bc9e2 1
+site/examples/statistics/stock/demo/basic.js
+  s_67de29a0f0205f::t_ccb9bb72990d98 1
+site/examples/statistics/stock/demo/color.js
+  s_67de29a0f0205f::t_3d641c98b9b963 1
+site/examples/statistics/stock/demo/line.js
+  s_67de29a0f0205f::t_12b9e6f164cf8e 1
+site/examples/statistics/sunburst/demo/sunburst-color.js
+  s_67de29a0f0205f::t_3bcef3989d15f6 1
+site/examples/statistics/sunburst/demo/sunburst-default.js
+  s_67de29a0f0205f::t_44c6262c7729fa 1
+site/examples/statistics/sunburst/demo/sunburst-interaction.js
+  s_67de29a0f0205f::t_15cd6fa72dee66 1
+site/examples/statistics/sunburst/demo/sunburst-label.js
+  s_67de29a0f0205f::t_12e71c69514c53 1
+site/examples/statistics/sunburst/demo/sunburst-style.js
+  s_67de29a0f0205f::t_1c63799f220f05 1
+site/examples/statistics/tiny/demo/area-annotation.js
+  s_67de29a0f0205f::t_296f2b5f91bcdf 1
+site/examples/statistics/tiny/demo/basic-area.js
+  s_67de29a0f0205f::t_4d20ede381d1bf 1
+site/examples/statistics/tiny/demo/basic-column.js
+  s_67de29a0f0205f::t_13c69aad66340b 1
+site/examples/statistics/tiny/demo/basic-line.js
+  s_67de29a0f0205f::t_5db474677e70bd 1
+site/examples/statistics/tiny/demo/basic-progress.js
+  s_67de29a0f0205f::t_31c1141bec8720 1
+site/examples/statistics/tiny/demo/column-annotation.js
+  s_67de29a0f0205f::t_a986db5e3768cc 1
+site/examples/statistics/tiny/demo/filled-area.js
+  s_67de29a0f0205f::t_669542d956bbb3 1
+site/examples/statistics/tiny/demo/line-annotation.js
+  s_67de29a0f0205f::t_a09e7d5aba10b5 1
+site/examples/statistics/tiny/demo/ring.js
+  s_67de29a0f0205f::t_35c82613278ae1 1
+site/examples/statistics/treemap/demo/drill-down.js
+  s_67de29a0f0205f::t_5cfcbe89643b8a 1
+site/examples/statistics/treemap/demo/treemap.js
+  s_67de29a0f0205f::t_f75a84507ea624 1
+site/examples/statistics/venn/demo/basic.js
+  s_67de29a0f0205f::t_6284f99320003f 1
+site/examples/statistics/venn/demo/custom-color.js
+  s_67de29a0f0205f::t_2a74440a7ee158 1
+site/examples/statistics/venn/demo/custom.js
+  s_67de29a0f0205f::t_13b27a4eeb56ae 1
+site/examples/statistics/venn/demo/interaction.js
+  s_67de29a0f0205f::t_7793a94c022b18 1
+site/examples/statistics/venn/demo/label.js
+  s_67de29a0f0205f::t_77376170e57b1c 1
+site/examples/statistics/violin/demo/basic.js
+  s_67de29a0f0205f::t_4a60d4cda0f043 1
+site/examples/statistics/violin/demo/density.js
+  s_67de29a0f0205f::t_6aeeabffd78998 1
+site/examples/statistics/violin/demo/polar.js
+  s_67de29a0f0205f::t_e20ec5ac1289f3 1
+site/examples/statistics/waterfall/demo/basic.js
+  s_67de29a0f0205f::t_5b78b11792f3f2 1
+site/examples/statistics/waterfall/demo/connector.js
+  s_67de29a0f0205f::t_013c06da72126d 1
+site/examples/statistics/waterfall/demo/reverse.js
+  s_67de29a0f0205f::t_760bd9d5e4fbb7 1
+site/examples/statistics/wordCloud/demo/wordCloud-image.js
+  s_67de29a0f0205f::t_ff0eb2eb94957d 1
+site/examples/statistics/wordCloud/demo/wordCloud.js
+  s_67de29a0f0205f::t_d40774f92ba09e 1
+site/package.json
+  s_67de29a0f0205f::t_a9a486415dcae8 57
+site/viste/render.ts
+  s_67de29a0f0205f::t_ed89aa584ff54c 11
+site/viste/types.ts
+  s_67de29a0f0205f::t_3b0cff835964dd 76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "687f053daadbdae984312370c48990059cd3adea",
+  "prompts": {},
+  "sessions": {
+    "s_67de29a0f0205f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25436-d408-7323-851e-199e017e77e8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0b12338f0f23a5": 63,
+    "t_231dd6a7ccef90": 3,
+    "t_89df99f66a0e41": 1,
+    "t_921c14411f03d1": 63,
+    "t_97a56cf41465a0": 62,
+    "t_989f4a275f5da4": 1,
+    "t_b1635b499f5087": 62,
+    "t_bd633b5a63a0c6": 63,
+    "t_d5d4c8bf4d2882": 62,
+    "t_f61c3be7324331": 67
+  }
+}
