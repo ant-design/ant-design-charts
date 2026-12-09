@@ -24,7 +24,8 @@
       "description": {
         "zh": "在高德底图上标出断桥、三潭印月等景点，点击圆点查看名称。",
         "en": "Plot landmarks such as Broken Bridge and Three Pools Mirroring the Moon on AMap."
-      }
+      },
+      "screenshot": "/brand/map-amap.webp"
     }
   ]
 }

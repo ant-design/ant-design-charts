@@ -57,9 +57,8 @@ export function prepareDocument(context: SiteContext, page: Extract<Page, { kind
       key: input.code ?? input.source,
       title: demoTitle || `${page.title} ${demoLinks.length + 1}`,
       href: `${page.href}#${id}`,
-      category: copy?.category ?? 'docs',
+      category: copy?.chartType ?? 'docs',
       image: copy?.screenshot,
-      tags: [page.title],
       preferred: Boolean(matched),
     });
     if (!isComponent) return embed(renderDemo(input, demoTitle, labels, { href: page.href, anchor: id }), markdown);

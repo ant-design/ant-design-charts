@@ -91,25 +91,11 @@ for (const panel of document.querySelectorAll('[data-demo-editor]')) {
 
 for (const gallery of document.querySelectorAll('[data-component-gallery]')) {
   const filters = gallery.querySelector('.gallery-filters');
-  const buttons = [...filters.querySelectorAll('[data-filter]')];
+  const buttons = filters.querySelectorAll('[data-filter]');
   const cards = [...gallery.querySelectorAll('[data-category]')];
-  const searchInput = gallery.querySelector('[data-gallery-search]');
   const empty = gallery.querySelector('.gallery-empty');
   const selected = new Set();
   filters.hidden = false;
-  const filterCards = () => {
-    const query = searchInput?.value.trim().toLowerCase();
-    for (const card of cards) {
-      const categories = card.dataset.category.split(' ');
-      const matchingCategory = !selected.size || categories.some((value) => selected.has(value));
-      card.hidden = !matchingCategory || Boolean(query && !card.textContent.toLowerCase().includes(query));
-    }
-    empty.hidden = cards.some((card) => !card.hidden);
-  };
-  if (searchInput) {
-    searchInput.closest('label').hidden = false;
-    searchInput.addEventListener('input', filterCards);
-  }
   filters.addEventListener('click', (event) => {
     const button = event.target.closest('[data-filter]');
     if (!button) return;
@@ -121,7 +107,11 @@ for (const gallery of document.querySelectorAll('[data-component-gallery]')) {
       const value = item.dataset.filter;
       item.setAttribute('aria-pressed', String(value ? selected.has(value) : !selected.size));
     }
-    filterCards();
+    for (const card of cards) {
+      const categories = card.dataset.category.split(' ');
+      card.hidden = selected.size > 0 && !categories.some((value) => selected.has(value));
+    }
+    empty.hidden = cards.some((card) => !card.hidden);
   });
 }
 

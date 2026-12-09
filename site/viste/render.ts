@@ -1,6 +1,6 @@
-import { exampleCategories, type Language } from '../content/index.ts';
+import { chartCatalogPath, exampleCategories, type Language } from '../content/index.ts';
 import { prepareDocument, type DemoLink } from '../documents.ts';
-import { renderGallery, type GalleryCard } from './gallery.ts';
+import { renderGroupedGallery, type GalleryCard } from './gallery.ts';
 import { markdownText, renderHomeMarkdown, renderMarkdown } from './markdown.ts';
 import { alternates, escapeHtml as h, linkHref, localeRoot, siteHref } from './routes.ts';
 import { renderSeo } from './seo.ts';
@@ -94,24 +94,34 @@ export function renderPage(context: SiteContext, page: Page, galleryCards: Galle
     <div class="feature-grid">${home.features.cards.map(feature).join('')}</div>
   </section>` : ''}
 </main>`;
-  } else if (page.article.section === 'examples') {
-    const categories = exampleCategories(locale.lang as Language);
-    const empty = locale.lang === 'zh' ? '没有符合条件的示例。' : 'No matching examples.';
-    body = `<main id="main" class="container gallery">
-      <h1>${h(page.title)}</h1>
-      ${renderGallery(t, categories, galleryCards, empty, true)}
-    </main>`;
-    markdown = [`# ${markdownText(page.title)}`, ...categories.flatMap(({ id, label }) => [
-      `\n## ${markdownText(label)}\n`,
-      ...galleryCards.filter(({ category }) => category === id).map(({ title, href }) =>
-        `- [${markdownText(title)}](<${href}>)`),
-    ])].join('\n') + '\n';
   } else {
     const { article } = page;
-    const document = prepareDocument(context, page, t);
-    markdown = document.markdown;
-    demoLinks = document.demoLinks;
-    const rendered = renderMarkdown(context, document.source, t, document);
+    const isCatalog = article.path === chartCatalogPath;
+    let description = page.description;
+    let rendered: ReturnType<typeof renderMarkdown>;
+    if (isCatalog) {
+      const represented = new Set(galleryCards.map(({ category }) => category));
+      const categories = exampleCategories(locale.lang as Language).filter(({ id }) => represented.has(id));
+      const count = (family: string) => categories.filter((category) => category.family === family).length;
+      const countLabel = (family: string, name: string) => {
+        const total = count(family);
+        return `${total} ${name} type${total === 1 ? '' : 's'}`;
+      };
+      description = locale.lang === 'zh'
+        ? `收录 ${count('plots')} 种统计图表、${count('graphs')} 种关系图和 ${count('maps')} 种地图。`
+        : `Explore ${countLabel('plots', 'statistical chart')}, ${countLabel('graphs', 'relation graph')}, and ${countLabel('maps', 'map')}.`;
+      rendered = { html: renderGroupedGallery(categories, galleryCards), headings: [] };
+      markdown = [`# ${markdownText(page.title)}`, `\n${markdownText(description)}`, ...categories.flatMap(({ id, label }) => [
+        `\n## ${markdownText(label)}\n`,
+        ...galleryCards.filter(({ category }) => category === id).map(({ title, href }) =>
+          `- [${markdownText(title)}](<${href}>)`),
+      ])].join('\n') + '\n';
+    } else {
+      const document = prepareDocument(context, page, t);
+      markdown = document.markdown;
+      demoLinks = document.demoLinks;
+      rendered = renderMarkdown(context, document.source, t, document);
+    }
     const groups = new Map<string, Page[]>();
     const siblings: Page[] = [];
     for (const item of context.pages) {
@@ -152,9 +162,9 @@ export function renderPage(context: SiteContext, page: Page, galleryCards: Galle
       <div class="doc-actions"><a href="index.md">${h(t.source)}</a><button type="button" data-copy-markdown data-copied="${h(t.copied)}" hidden>${h(t.copyPage)}</button></div>
     </div>
     <h1>${h(page.title)}</h1>
-    ${page.description ? `<p class="doc-description">${h(page.description)}</p>` : ''}
+    ${description ? `<p class="doc-description">${h(description)}</p>` : ''}
     ${contents ? `<details class="inline-toc"><summary>${h(t.onThisPage)}</summary><nav aria-label="${h(t.onThisPage)}">${contents}</nav></details>` : ''}
-    ${rendered.html.trim() ? `<article class="prose">${rendered.html}</article>` : ''}
+    ${isCatalog ? rendered.html : rendered.html.trim() ? `<article class="prose">${rendered.html}</article>` : ''}
     ${siblings.length > 1 ? `<nav class="doc-pagination" aria-label="${h(t.browse)}">${pagination.map(([item, label]) =>
       item ? `<a href="${h(item.href)}"><span>${h(label)}</span><strong>${h(item.title)}</strong></a>` : '<span></span>').join('')}</nav>` : ''}
   </main>

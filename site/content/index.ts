@@ -4,6 +4,7 @@ import { load } from 'js-yaml';
 import type { Article, ArticleDemo, Locale, Redirect, Site } from '../viste/types.ts';
 
 export const root = resolve(import.meta.dirname, '..');
+export const chartCatalogPath = 'components/all/';
 export const languages = ['zh', 'en'] as const;
 export type Language = (typeof languages)[number];
 type Localized = Record<Language, string>;
@@ -62,12 +63,13 @@ interface DemoEntry extends DemoCopy {
 interface Demo extends Omit<DemoEntry, 'filename'> {
   id: string;
   source: string;
-  category: string;
+  chartType: string;
 }
 
 interface Example {
   path: string;
   category: string;
+  chartType: string;
   demos: Demo[];
   titles: Localized;
   order: number;
@@ -81,16 +83,18 @@ const examples = globSync('examples/*/*/demo/meta.json', { cwd: root }).map((fil
   };
   const readIndex = (language: Language) => readMarkdown(`${path}/index.${language}.md`).meta;
   const category = path.split('/')[1];
+  const chartType = path === 'examples/maps/map-view' ? 'dot-map' : docPath(basename(path)).slice(0, -1);
   const zh = readIndex('zh');
   const en = readIndex('en');
   return {
     path,
     category,
+    chartType,
     titles: { zh: zh.title ?? metadata.title.zh, en: en.title ?? metadata.title.en },
     order: zh.order ?? 0,
     demos: metadata.demos.map(({ filename, ...copy }) => {
       const source = `${path}/demo/${filename}`;
-      return { ...copy, id: basename(filename, extname(filename)), source, category };
+      return { ...copy, id: basename(filename, extname(filename)), source, chartType };
     }),
   };
 }).sort((a, b) => categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category)
@@ -100,13 +104,24 @@ export const demosByPath = new Map(examples.flatMap(({ demos }) => demos.map((de
 const graphDemosDir = 'docs/components/graphs-demos';
 const graphDemos = JSON.parse(readFileSync(resolve(root, graphDemosDir, 'meta.json'), 'utf8')) as { demos: DemoEntry[] };
 export const graphDemosByPath = new Map(graphDemos.demos.map(({ filename, ...copy }) => [
-  `${graphDemosDir}/${filename}`, { ...copy, category: 'relations' },
+  `${graphDemosDir}/${filename}`, { ...copy, chartType: dirname(filename) },
 ]));
 
-export const exampleCategories = (lang: Language) => [
-  ...categoryOrder.map((id) => ({ id, label: sections[id][lang] })),
-  { id: 'docs', label: lang === 'zh' ? '文档示例' : 'Documentation' },
-];
+export function exampleCategories(lang: Language) {
+  const types = new Map<string, string>();
+  const components = componentCatalog(lang);
+  const families = new Map(components.map(({ chartType, group }) => [chartType, group]));
+  for (const [category, folder] of [['statistics', 'plots'], ['relations', 'graphs'], ['maps', 'maps'], ['case']]) {
+    for (const { chartType, titles } of examples.filter((item) => item.category === category)) {
+      const label = chartType === 'dot-map' ? (lang === 'zh' ? '点地图' : 'Dot Map') : titles[lang].trim();
+      types.set(chartType, label);
+    }
+    for (const { chartType, title, path } of components) {
+      if (folder && path.startsWith(`components/${folder}/`) && !types.has(chartType)) types.set(chartType, title);
+    }
+  }
+  return [...types].map(([id, label]) => ({ id, label, family: families.get(id) }));
+}
 
 export function docPath(file: string) {
   return file.replace(/^docs\//, '').replace(/(?:\.(?:zh|en))?\.md$/, '')
@@ -130,6 +145,8 @@ export function componentCatalog(language: Language) {
     locale === language && section === 'components' && meta.category === 'Components',
   ).map(({ group, path, meta }) => ({
     path,
+    group,
+    chartType: group === 'maps' ? 'dot-map' : basename(path),
     title: meta.title ?? path,
     image: meta.cover ?? (group === 'maps' ? '/brand/map-amap.webp' : undefined),
     usage: meta.usage?.split(',').map((id) => id.trim()) ?? (group === 'maps' ? ['map'] : []),
@@ -139,7 +156,10 @@ export function componentCatalog(language: Language) {
 function mergeComponentDemos(articles: Article[], language: Language) {
   const byPath = new Map(articles.map((article) => [article.path, article]));
   const galleryFragments: Record<string, string> = {};
-  const redirects: Record<string, Redirect> = { 'examples/': { href: 'examples/all/', fragments: galleryFragments } };
+  const redirects: Record<string, Redirect> = {
+    'examples/': { href: chartCatalogPath, fragments: galleryFragments },
+    'examples/all/': { href: chartCatalogPath },
+  };
   for (const { path, category, titles, demos } of examples) {
     const name = path.split('/').at(-1)!;
     const slug = docPath(name).slice(0, -1);
@@ -193,7 +213,6 @@ function locale(lang: Language): Locale {
   const navigation = [
     { label: sections.manual[lang], href: 'manual/introduction/', section: 'manual' },
     { label: sections.components[lang], href: 'components/overview/', section: 'components' },
-    { label: zh ? '示例' : 'Examples', href: 'examples/all/', section: 'examples' },
     { label: sections.options[lang], href: 'options/plots/axis/', section: 'options' },
   ];
   const redirects = mergeComponentDemos(articles, lang);
