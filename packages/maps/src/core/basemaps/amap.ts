@@ -1,6 +1,6 @@
 import type { GaodeInstance } from '@antv/l7';
-import type { ExternalBasemap } from './types';
-import { getAMapConfig } from './utils/amap-config';
+import type { ExternalBasemap } from '../../types';
+import { getAMapConfig } from './amap-config';
 
 interface AMapSdk {
   Map: new (

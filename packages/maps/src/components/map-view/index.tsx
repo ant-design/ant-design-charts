@@ -1,9 +1,10 @@
 import { ChartLoading } from '@ant-design/charts-util';
 import type { Map as L7Map, MapInput } from '@antv/l7';
 import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
-import { defaultBasemap } from './amap';
-import { syncLayers } from './layers';
-import type { ManagedBasemap, MapViewConfig, MapViewRef } from './types';
+import { defaultBasemap } from '../../core/basemaps/amap';
+import { syncLayers } from '../../core/layers';
+import type { ManagedBasemap } from '../../types';
+import type { MapViewConfig, MapViewRef } from './types';
 
 interface MapRuntime {
   map: L7Map;
@@ -133,3 +134,5 @@ export const MapView = forwardRef<MapViewRef, MapViewConfig>(function MapView(
     </div>
   );
 });
+
+export type { MapViewConfig, MapViewRef } from './types';

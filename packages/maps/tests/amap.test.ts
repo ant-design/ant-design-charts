@@ -13,7 +13,7 @@ afterEach(() => {
 });
 
 test('waits for the AMap ready callback and retries failed initialization', async () => {
-  const { defaultBasemap } = await import('../src/amap');
+  const { defaultBasemap } = await import('../src/core/basemaps/amap');
   const container = document.createElement('div');
   const scripts = () =>
     document.head.querySelectorAll<HTMLScriptElement>('script[src^="https://webapi.amap.com/maps"]');
@@ -54,7 +54,7 @@ test('waits for the AMap ready callback and retries failed initialization', asyn
 });
 
 test('uses the AMD export when Monaco defines an AMD loader', async () => {
-  const { defaultBasemap } = await import('../src/amap');
+  const { defaultBasemap } = await import('../src/core/basemaps/amap');
   const container = document.createElement('div');
   const destroy = vi.fn();
   const Map = vi.fn(function (container: HTMLElement) {
