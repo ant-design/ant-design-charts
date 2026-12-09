@@ -1,0 +1,52 @@
+site/docs/components/maps/map.en.md
+  s_67de29a0f0205f::t_adfce21e7a15f8 4
+  s_67de29a0f0205f::t_11d78d4011bd4e 24-78,83-88
+site/examples/maps/dot-map/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 2-5,9,12-13,16,20,23-24,27
+  s_67de29a0f0205f::t_adfce21e7a15f8 10-11,14-15,21-22,25-26
+site/examples/maps/dot-map/demo/table.js
+  s_67de29a0f0205f::t_4fed3b3a24248f 2,47-48,50,59-61
+  s_67de29a0f0205f::t_adfce21e7a15f8 5-30,33,36,38,41-43,53-54,56-58,62-63
+site/examples/maps/map-view/demo/delivery-layers.js
+  s_67de29a0f0205f::t_4fed3b3a24248f 2,23-30,80-81,83
+  s_67de29a0f0205f::t_adfce21e7a15f8 5-9,34-35,42-53,59,61,64-65,68,74,86,88-92
+site/examples/maps/dot-map/demo/amap.js
+  s_67de29a0f0205f::t_adfce21e7a15f8 5-12,15-33,43-53
+  s_67de29a0f0205f::t_4fed3b3a24248f 2,34-42
+site/docs/components/maps/map.zh.md
+  s_67de29a0f0205f::t_11d78d4011bd4e 24-78,83-88
+  s_67de29a0f0205f::t_adfce21e7a15f8 4
+site/examples/maps/map-view/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 2-5,9,12-13,16
+  s_67de29a0f0205f::t_adfce21e7a15f8 10-11,14-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "cc802e19966f162b5fb8efa6de51145c3999839b",
+  "prompts": {},
+  "sessions": {
+    "s_67de29a0f0205f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25436-d408-7323-851e-199e017e77e8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    },
+    "s_b28d8cc11e9d66": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a258d9-7fee-7493-a9b1-ff593689cc30",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_11d78d4011bd4e": 71,
+    "t_4fed3b3a24248f": 71,
+    "t_adfce21e7a15f8": 69,
+    "t_d6958bdfb1edad": 5
+  }
+}
