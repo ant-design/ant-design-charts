@@ -14,7 +14,7 @@ order: 17
 
 <img alt="example" src="https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*7_QxQ7n7YEIAAAAAAAAAAAAADmJ7AQ/original" width="640">
 
-```js
+```playground
 import { Line } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';

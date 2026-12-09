@@ -59,3 +59,20 @@ test('the component gallery exports links, not the site widget source', () => {
   assert.match(markdown, /^- \[Line 折线图\]\(<[^>]*\/components\/plots\/line\/>\)/m);
   assert.equal(previews.length, 0);
 });
+
+test('options use the editable workbench but leave configuration snippets as code', () => {
+  const { html, markdown, previews } = render('/options/plots/interaction/brush-highlight/');
+  assert.equal(previews.length, 6);
+  assert.equal([...html.matchAll(/data-demo-editor/g)].length, previews.length);
+  assert.match(html, /id="example-brush-highlight-custom-handle"/);
+  assert.match(markdown, /^```js\nchart\.emit\(/m);
+});
+
+test('the ordinal page renders a semantic table and the snippet without a nested fence', () => {
+  const { html, markdown, previews } = render('/options/plots/scale/ordinal/');
+  assert.match(html, /<div class="docs-table"><table>/);
+  assert.match(html, /aria-current="page">ordinal<\/a>/);
+  assert.match(markdown, /```js\nscale: \{/);
+  assert.doesNotMatch(markdown, /```js\n```js/);
+  assert.equal(previews.length, 3);
+});

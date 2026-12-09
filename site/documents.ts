@@ -4,7 +4,7 @@ import { layoutDemoCards, type DemoCaption } from './demo-layout.ts';
 import { componentCatalog, demosByPath, docPath, graphDemosByPath, readMarkdown, type Language } from './content/index.ts';
 import { graphDemoId, readDemoSource, redirectPreview, renderDemo, type DemoInput, type DemoPage } from './demos.ts';
 import { GRAPH_USAGES } from './docs/components/demos/constants.ts';
-import { renderGallery } from './viste/gallery.ts';
+import { renderGallery, type GalleryCard } from './viste/gallery.ts';
 import { markdownText } from './viste/markdown.ts';
 import { absoluteHref, escapeHtml as h, localeRoot } from './viste/routes.ts';
 import type { Labels, Page, SiteContext } from './viste/types.ts';
@@ -13,6 +13,8 @@ const attribute = (html: string, name: string) => new RegExp(`\\b${name}="([^"]*
 const resolveSource = (file: string, path: string) => path.startsWith('@/')
   ? path.slice(2)
   : posix.join(dirname(file), path);
+
+export type DemoLink = GalleryCard & { key: string; preferred: boolean };
 
 function demoMarkdown(input: DemoInput, title: string, description?: string) {
   const code = readDemoSource(input);
@@ -33,6 +35,7 @@ export function prepareDocument(context: SiteContext, page: Extract<Page, { kind
   const embedded = new Map<string, string>();
   const cards = new Map<string, (caption: DemoCaption) => string>();
   const markdownBlocks = new Map<string, string>();
+  const demoLinks: DemoLink[] = [];
   const available = new Map(article.demos?.map((demo) => [demo.source, demo]));
   const isComponent = article.section === 'components';
 
@@ -47,11 +50,21 @@ export function prepareDocument(context: SiteContext, page: Extract<Page, { kind
     const demoTitle = copy?.title[language] ?? title;
     const summary = copy?.description[language] ?? description;
     const markdown = demoMarkdown(input, demoTitle, summary);
-    if (!isComponent) return embed(renderDemo(input, title, labels, { href: page.href, anchor }), markdown);
     const matched = available.get(input.source);
     if (matched) available.delete(input.source);
+    const id = matched?.anchor ?? anchor ?? `example-inline-${demoLinks.length + 1}`;
+    demoLinks.push({
+      key: input.code ?? input.source,
+      title: demoTitle || `${page.title} ${demoLinks.length + 1}`,
+      href: `${page.href}#${id}`,
+      category: copy?.category ?? 'docs',
+      image: copy?.screenshot,
+      tags: [page.title],
+      preferred: Boolean(matched),
+    });
+    if (!isComponent) return embed(renderDemo(input, demoTitle, labels, { href: page.href, anchor: id }), markdown);
     const location: DemoPage = {
-      href: page.href, anchor: matched?.anchor ?? anchor,
+      href: page.href, anchor: id,
       alias: matched && anchor !== matched.anchor ? anchor : undefined,
       preferred: Boolean(matched), card: true,
       description: summary,
@@ -70,9 +83,7 @@ export function prepareDocument(context: SiteContext, page: Extract<Page, { kind
 
   const read = (file: string): string => {
     const { text } = readMarkdown(file);
-    // Unwrap the legacy band-scale diagram so the next runnable fence can open normally.
-    const markdown = text.replace(/^```js\r?\n(^```plain\r?\n[\s\S]*?^```\r?\n)^```\r?$/m, '$1');
-    return markdown.replace(/^(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\1[ \t]*$|<embed\b[^>]*>\s*<\/embed>|<Playground\b[^>]*>\s*<\/playground>|<code\s+src="[^"]+"[^>]*>[\s\S]*?<\/code>/gim, (tag) => {
+    return text.replace(/^(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\1[ \t]*$|<embed\b[^>]*>\s*<\/embed>|<Playground\b[^>]*>\s*<\/playground>|<code\s+src="[^"]+"[^>]*>[\s\S]*?<\/code>/gim, (tag) => {
       if (/^<embed\b/i.test(tag)) return '\n\n' + read(resolveSource(file, attribute(tag, 'src')!)) + '\n\n';
       if (/^<Playground\b/i.test(tag)) {
         return '\n\n' + referencedDemo(attribute(tag, 'path')!, file, attribute(tag, 'rid')) + '\n\n';
@@ -147,9 +158,7 @@ export function prepareDocument(context: SiteContext, page: Extract<Page, { kind
   };
 
   const html = (text: string) => {
-    // Unwrap the legacy band-scale diagram so the next runnable fence can open normally.
-    const markdown = text.replace(/^```js\r?\n(^```plain\r?\n[\s\S]*?^```\r?\n)^```\r?$/m, '$1');
-    return markdown.replace(/<Badge\b[^>]*>/gi, (tag) => `<span class="doc-badge ${h(attribute(tag, 'type') ?? '')}">`)
+    return text.replace(/<Badge\b[^>]*>/gi, (tag) => `<span class="doc-badge ${h(attribute(tag, 'type') ?? '')}">`)
       .replace(/<\/Badge>/gi, '</span>')
       .replace(/(?:href|src)="([^"]+)"/g, (value, href: string) => value.replace(href, () => h(link(href))));
   };
@@ -165,5 +174,5 @@ export function prepareDocument(context: SiteContext, page: Extract<Page, { kind
   const layout = cards.size ? (tokens: Token[]) => layoutDemoCards(tokens, cards, extra, labels.examples) : undefined;
   const renderCard = (marker: string, caption: DemoCaption) => cards.get(marker)!(caption);
   const expand = (html: string) => html.replace(/<div data-viste-demo="\d+"><\/div>/g, (marker) => embedded.get(marker) ?? marker);
-  return { source, markdown, link, html, expand, layout, renderCard };
+  return { source, markdown, demoLinks, link, html, expand, layout, renderCard };
 }

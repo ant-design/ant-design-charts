@@ -211,7 +211,6 @@ createRoot(document.getElementById('container')).render(<Demo />);
 如果需要自定义排序，可以添加以下配置：
 
 ```js
-```js
 scale: {
   x: {
       compare: (a, b) => a.localeCompare(b), // 按字母顺序排序

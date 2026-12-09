@@ -9,7 +9,7 @@ order: 2
 
 <img src="https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*bhxbTbGXhJwAAAAAAAAAAAAADmJ7AQ/original" width=640 alt="academy">
 
-```js
+```playground
 import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';

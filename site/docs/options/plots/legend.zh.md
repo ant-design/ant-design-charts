@@ -1363,7 +1363,7 @@ legend: {
 
 #### 使用图片
 
-```js
+```playground title="图片图例"
 import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';

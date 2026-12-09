@@ -26,9 +26,7 @@ order: 4
 });
 ```
 
-<img alt="example" src="https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*wICbS6qdoJMAAAAAAAAAAAAADmJ7AQ/original" width="640">
-
-```js
+```playground rid="example-brush-highlight-basic" title="框选散点"
 import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
@@ -239,7 +237,7 @@ createRoot(document.getElementById('container')).render(<DemoArea />);
 | mask[handleName]ShadowOffsetY | 设置阴影距蒙版手柄的垂直距离                                                                                 | number                                  |           |      |
 | mask[handleName]Cursor        | 鼠标样式。同 css 的鼠标样式                                                                                  | string                                  | `default` |      |
 
-```js
+```playground rid="example-brush-highlight-handle-colors" title="自定义手柄颜色"
 import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
@@ -249,7 +247,8 @@ const Demo = () => {
   const config ={
       data: {
         type: 'fetch',
-        value: 'data/penguins.csv',
+        value: 'https://assets.antv.antgroup.com/g2/penguins.json',
+        transform: [{ type: 'filter', callback: (d) => Number.isFinite(+d.culmen_length_mm) && Number.isFinite(+d.culmen_depth_mm) }],
       },
       colorField: 'species',
       xField: 'culmen_length_mm',
@@ -341,17 +340,31 @@ const { width, height, ...rest } = options;
 
 <img src="https://github.com/antvis/G2/assets/49330279/d586fabe-4c34-4dfb-bffa-ef1a354b1333" width=640 alt="custom-brush"/>
 
-```js
+```playground rid="example-brush-highlight-custom-handle" title="自定义手柄形状"
 import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
-const Demo = () => {
+function createPathRender(compute) {
+  return (group, options, document) => {
+    if (!group.handle) {
+      group.handle = document.createElement('path');
+      group.appendChild(group.handle);
+    }
+    const { x, y, width, height, ...style } = options;
+    if (width !== undefined && height !== undefined) {
+      group.handle.attr({ ...style, d: compute(x, y, width, height) });
+    }
+    return group.handle;
+  };
+}
 
+const Demo = () => {
   const config ={
       data: {
         type: 'fetch',
-        value: 'data/penguins.csv',
+        value: 'https://assets.antv.antgroup.com/g2/penguins.json',
+        transform: [{ type: 'filter', callback: (d) => Number.isFinite(+d.culmen_length_mm) && Number.isFinite(+d.culmen_depth_mm) }],
       },
       colorField: 'species',
       xField: 'culmen_length_mm',

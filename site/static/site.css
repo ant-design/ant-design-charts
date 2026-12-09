@@ -279,7 +279,8 @@ pre { max-width: 100%; overflow: auto; padding: 18px; font: 14px/1.7 var(--font-
 .docs-code-toolbar { display: flex; justify-content: space-between; align-items: center; min-height: 35px; padding: 0 12px; border-bottom: 1px solid var(--border); color: var(--muted); font: 11px var(--font-code); }
 .prose .docs-code pre { margin-block: 0; font-size: 12px; line-height: 1.8; }
 .prose blockquote { margin: 20px 0; padding: 6px 16px; border-left: 3px solid var(--accent); border-radius: var(--radius); background: var(--raised-hover); }
-.prose table { display: block; max-width: 100%; width: max-content; overflow: auto; border-collapse: collapse; }
+.docs-table { max-width: 100%; overflow-x: auto; }
+.prose table { width: 100%; border-collapse: collapse; }
 .prose :is(th, td) { padding: 6px 10px; border: 1px solid var(--border); text-align: left; }
 .doc-pagination { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 36px; }
 .doc-pagination a { padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius); text-decoration: none; }

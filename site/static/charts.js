@@ -29,11 +29,16 @@ function enableCopy(button, readSource, handleError) {
   });
 }
 
+const demoDialog = document.querySelector('[data-demo-dialog]');
+const dialogBody = demoDialog?.querySelector('[data-demo-dialog-body]');
+// G2's autoFit listens for window resize, including when only the workbench changes size.
+const fitPreview = () => requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+
 for (const panel of document.querySelectorAll('[data-demo-editor]')) {
-  const card = panel.closest('.demo-card');
-  const mount = card.querySelector('[data-demo-mount]');
+  const workbench = panel.closest('.demo-workbench');
+  const mount = workbench.querySelector('[data-demo-mount]');
   const details = panel.closest('details');
-  const toolbar = details.previousElementSibling;
+  const toolbar = workbench.querySelector('.demo-card-toolbar');
   const toggle = toolbar.querySelector('[data-demo-toggle]');
   const expandLabel = toggle.textContent;
   const run = toolbar.querySelector('[data-demo-run]');
@@ -66,9 +71,21 @@ for (const panel of document.querySelectorAll('[data-demo-editor]')) {
   updateToggle();
   enableCopy(toolbar.querySelector('[data-demo-copy]'), readSource, (error) => showDemoError(mount, error));
   wide.addEventListener('click', () => {
-    const expanded = card.classList.toggle('demo-wide');
-    wide.setAttribute('aria-pressed', String(expanded));
-    if (expanded) mount.scrollIntoView({ block: 'nearest' });
+    if (demoDialog.open) return;
+    const wasOpen = details.open;
+    const spacer = document.createElement('div');
+    spacer.style.height = `${workbench.getBoundingClientRect().height}px`;
+    workbench.before(spacer);
+    dialogBody.append(workbench);
+    details.open = true;
+    demoDialog.showModal();
+    fitPreview();
+    demoDialog.addEventListener('close', () => {
+      spacer.replaceWith(workbench);
+      details.open = wasOpen;
+      wide.focus({ preventScroll: true });
+      fitPreview();
+    }, { once: true });
   });
 }
 
@@ -76,9 +93,23 @@ for (const gallery of document.querySelectorAll('[data-component-gallery]')) {
   const filters = gallery.querySelector('.gallery-filters');
   const buttons = [...filters.querySelectorAll('[data-filter]')];
   const cards = [...gallery.querySelectorAll('[data-category]')];
+  const searchInput = gallery.querySelector('[data-gallery-search]');
   const empty = gallery.querySelector('.gallery-empty');
   const selected = new Set();
   filters.hidden = false;
+  const filterCards = () => {
+    const query = searchInput?.value.trim().toLowerCase();
+    for (const card of cards) {
+      const categories = card.dataset.category.split(' ');
+      const matchingCategory = !selected.size || categories.some((value) => selected.has(value));
+      card.hidden = !matchingCategory || Boolean(query && !card.textContent.toLowerCase().includes(query));
+    }
+    empty.hidden = cards.some((card) => !card.hidden);
+  };
+  if (searchInput) {
+    searchInput.closest('label').hidden = false;
+    searchInput.addEventListener('input', filterCards);
+  }
   filters.addEventListener('click', (event) => {
     const button = event.target.closest('[data-filter]');
     if (!button) return;
@@ -90,11 +121,7 @@ for (const gallery of document.querySelectorAll('[data-component-gallery]')) {
       const value = item.dataset.filter;
       item.setAttribute('aria-pressed', String(value ? selected.has(value) : !selected.size));
     }
-    for (const card of cards) {
-      const categories = card.dataset.category.split(' ');
-      card.hidden = selected.size > 0 && !categories.some((value) => selected.has(value));
-    }
-    empty.hidden = cards.some((card) => !card.hidden);
+    filterCards();
   });
 }
 
@@ -105,12 +132,6 @@ if (search) {
   const results = search.querySelector('[data-search-results]');
   let entries;
   toggle.hidden = false;
-  search.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      search.close();
-    }
-  });
   toggle.addEventListener('click', () => {
     search.showModal();
     entries ??= fetch(search.dataset.index).then((response) => response.json()).catch(() => {
@@ -139,5 +160,6 @@ if (search) {
       result.append(link);
       return result;
     }));
+    results.scrollTop = 0;
   });
 }

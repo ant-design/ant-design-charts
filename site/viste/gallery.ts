@@ -6,7 +6,7 @@ interface Category {
   label: string;
 }
 
-interface GalleryCard {
+export interface GalleryCard {
   title: string;
   href: string;
   category: string;
@@ -14,8 +14,9 @@ interface GalleryCard {
   tags?: string[];
 }
 
-export function renderGallery(labels: Labels, categories: Category[], cards: GalleryCard[], empty: string) {
+export function renderGallery(labels: Labels, categories: Category[], cards: GalleryCard[], empty: string, searchable = false) {
   return `<section class="chart-gallery" data-component-gallery>
+  ${searchable ? `<label class="gallery-search" hidden>${h(labels.search)} <input type="search" data-gallery-search></label>` : ''}
   <div class="gallery-filters" role="group" aria-label="${h(labels.categories)}" hidden>
     <button type="button" data-filter="" aria-pressed="true">${h(labels.all)}</button>
     ${categories.map(({ id, label }) => `<button type="button" data-filter="${h(id)}" aria-pressed="false">${h(label)}</button>`).join('')}

@@ -56,11 +56,13 @@ interface DemoCopy {
 
 interface DemoEntry extends DemoCopy {
   filename: string;
+  screenshot?: string;
 }
 
-interface Demo extends DemoCopy {
+interface Demo extends Omit<DemoEntry, 'filename'> {
   id: string;
   source: string;
+  category: string;
 }
 
 interface Example {
@@ -78,16 +80,17 @@ const examples = globSync('examples/*/*/demo/meta.json', { cwd: root }).map((fil
     demos: DemoEntry[];
   };
   const readIndex = (language: Language) => readMarkdown(`${path}/index.${language}.md`).meta;
+  const category = path.split('/')[1];
   const zh = readIndex('zh');
   const en = readIndex('en');
   return {
     path,
-    category: path.split('/')[1],
+    category,
     titles: { zh: zh.title ?? metadata.title.zh, en: en.title ?? metadata.title.en },
     order: zh.order ?? 0,
-    demos: metadata.demos.map(({ filename, title, description }) => {
+    demos: metadata.demos.map(({ filename, ...copy }) => {
       const source = `${path}/demo/${filename}`;
-      return { id: basename(filename, extname(filename)), source, title, description };
+      return { ...copy, id: basename(filename, extname(filename)), source, category };
     }),
   };
 }).sort((a, b) => categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category)
@@ -96,7 +99,14 @@ const examples = globSync('examples/*/*/demo/meta.json', { cwd: root }).map((fil
 export const demosByPath = new Map(examples.flatMap(({ demos }) => demos.map((demo) => [demo.source, demo] as const)));
 const graphDemosDir = 'docs/components/graphs-demos';
 const graphDemos = JSON.parse(readFileSync(resolve(root, graphDemosDir, 'meta.json'), 'utf8')) as { demos: DemoEntry[] };
-export const graphDemosByPath = new Map(graphDemos.demos.map(({ filename, ...copy }) => [`${graphDemosDir}/${filename}`, copy]));
+export const graphDemosByPath = new Map(graphDemos.demos.map(({ filename, ...copy }) => [
+  `${graphDemosDir}/${filename}`, { ...copy, category: 'relations' },
+]));
+
+export const exampleCategories = (lang: Language) => [
+  ...categoryOrder.map((id) => ({ id, label: sections[id][lang] })),
+  { id: 'docs', label: lang === 'zh' ? '文档示例' : 'Documentation' },
+];
 
 export function docPath(file: string) {
   return file.replace(/^docs\//, '').replace(/(?:\.(?:zh|en))?\.md$/, '')
@@ -129,7 +139,7 @@ export function componentCatalog(language: Language) {
 function mergeComponentDemos(articles: Article[], language: Language) {
   const byPath = new Map(articles.map((article) => [article.path, article]));
   const galleryFragments: Record<string, string> = {};
-  const redirects: Record<string, Redirect> = { 'examples/': { href: 'components/overview/', fragments: galleryFragments } };
+  const redirects: Record<string, Redirect> = { 'examples/': { href: 'examples/all/', fragments: galleryFragments } };
   for (const { path, category, titles, demos } of examples) {
     const name = path.split('/').at(-1)!;
     const slug = docPath(name).slice(0, -1);
@@ -183,6 +193,7 @@ function locale(lang: Language): Locale {
   const navigation = [
     { label: sections.manual[lang], href: 'manual/introduction/', section: 'manual' },
     { label: sections.components[lang], href: 'components/overview/', section: 'components' },
+    { label: zh ? '示例' : 'Examples', href: 'examples/all/', section: 'examples' },
     { label: sections.options[lang], href: 'options/plots/axis/', section: 'options' },
   ];
   const redirects = mergeComponentDemos(articles, lang);
@@ -193,7 +204,7 @@ function locale(lang: Language): Locale {
       source: 'Markdown 源文', onThisPage: '本页目录', browse: '浏览页面', copy: '复制',
       copied: '已复制', copyPage: '复制全文', previous: '上一篇', next: '下一篇',
       all: '全部', categories: '示例分类', examples: '代码演示', demoSource: '查看代码', demoNotes: '示例说明', hideDemoSource: '收起代码',
-      preview: '图表预览', runDemo: '运行', demoWide: '宽屏', codeEditor: '代码编辑器', search: '搜索', close: '关闭',
+      preview: '图表预览', runDemo: '运行', demoWide: '宽屏', demoExitWide: '退出宽屏', codeEditor: '代码编辑器', search: '搜索', close: '关闭',
     } : undefined,
     navigation,
     home: {

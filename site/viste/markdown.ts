@@ -1,5 +1,5 @@
 import GithubSlugger from 'github-slugger';
-import { Marked, TextRenderer, type Parser, type Token, type Tokens } from 'marked';
+import { Marked, Renderer, TextRenderer, type Parser, type Token, type Tokens } from 'marked';
 import type { DemoCaption, DemoCardToken } from '../demo-layout.ts';
 import { createHighlighter } from 'shiki';
 import { absoluteHref, escapeHtml, linkHref, localeRoot, siteHref } from './routes.ts';
@@ -85,6 +85,9 @@ export function renderMarkdown(context: SiteContext, source: string, labels: Lab
         /\bid=/.test(attributes) ? heading : `<h${level}${attributes} id="${escapeHtml(slugger.slug(title))}">${title}</h${level}>`),
       heading(token) {
         return renderHeading(this.parser, token);
+      },
+      table(token) {
+        return `<div class="docs-table">${Renderer.prototype.table.call(this, token)}</div>\n`;
       },
       code({ text, lang }) {
         const language = lang?.split(/\s+/)[0] ?? 'text';

@@ -16,9 +16,23 @@ for (const menu of document.querySelectorAll('.mobile-nav, .language-menu')) {
 
 const chapters = document.querySelector('[data-chapters]');
 if (chapters) {
+  const sidebar = chapters.closest('.chapter-sidebar');
+  const nav = chapters.querySelector('nav');
+  const active = nav.querySelector('[aria-current="page"]');
   const narrow = window.matchMedia('(max-width: 720px)');
+  const revealActive = () => {
+    if (!chapters.open || !active) return;
+    const scroller = narrow.matches ? nav : sidebar;
+    const { top, bottom, height } = active.getBoundingClientRect();
+    const bounds = scroller.getBoundingClientRect();
+    if (top < bounds.top || bottom > bounds.bottom) {
+      scroller.scrollTop += top - bounds.top - (scroller.clientHeight - height) / 2;
+    }
+  };
   const updateChapters = () => { chapters.open = !narrow.matches; };
   updateChapters();
+  revealActive();
+  chapters.addEventListener('toggle', revealActive);
   narrow.addEventListener('change', updateChapters);
 }
 
