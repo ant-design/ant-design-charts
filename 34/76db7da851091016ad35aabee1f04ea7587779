@@ -1,0 +1,78 @@
+packages/graphs/tests/units/options.spec.ts
+  s_a8b90598790c1d::t_61a6cab48b984e 1-18
+tsconfig.json
+  s_a8b90598790c1d::t_61a6cab48b984e 23
+  s_a8b90598790c1d::t_37d05771dd6add 25-26
+CONTRIBUTING.zh-CN.md
+  s_a8b90598790c1d::t_19b90685d32f63 11-12,14-17,20-21,33,35,39
+  s_a8b90598790c1d::t_5fb438acfeccf1 43,99,101
+config/jest.js
+  s_a8b90598790c1d::t_61a6cab48b984e 19
+packages/plots/package.json
+  s_a8b90598790c1d::t_61a6cab48b984e 54
+  s_a8b90598790c1d::t_64270839540360 34
+packages/plots/jest.config.js
+  s_a8b90598790c1d::t_61a6cab48b984e 1
+.github/workflows/sync-issue-label.yml
+  s_2b219de683da47::t_6752eb5ae465e4 78,83,88
+packages/graphs/jest.config.js
+  s_a8b90598790c1d::t_61a6cab48b984e 1
+site/static/brand/map-layers-readme.svg
+  s_2b219de683da47::t_1dbc1bcfd2ca38 2-3
+  s_a8b90598790c1d::t_b3f24e3f92409a 1
+.github/workflows/deploy.yml
+  s_58a1fc13e0316f::t_95ef4b02fad51d 1,4-5,7,10,12,15-19,21,23-36
+.github/workflows/manage-labeled.yml
+  s_a8b90598790c1d::t_a968cd68a15e76 15,22,24,26-29,31-33
+.github/workflows/publish.yml
+  s_a8b90598790c1d::t_a3af337d227e3c 10-15,20-23,26-28,31,33-34,36-37,39-43,46,48-49
+README.md
+  s_2b219de683da47::t_06855aaa429429 1,4-17,20-41,43-45,47,49-51,53-58,60-62,65,67,69,71,73-77,79,83,86-89,92,94,96,98,102
+README.zh-CN.md
+  s_2b219de683da47::t_4362abd3baa4e8 1-102
+package.json
+  s_a8b90598790c1d::t_d385339303e824 14
+packages/charts/package.json
+  s_a8b90598790c1d::t_871bf75fa9487c 29,42
+packages/util/package.json
+  s_a8b90598790c1d::t_eaee86d1d60e42 34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3476db7da851091016ad35aabee1f04ea7587779",
+  "prompts": {},
+  "sessions": {
+    "s_2b219de683da47": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25949-7355-7d41-9213-896b77f62050",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    },
+    "s_58a1fc13e0316f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2594a-ba1c-7971-a21a-16c07b482fda",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    },
+    "s_a8b90598790c1d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25948-2c90-7342-aa58-0784ee959bfa",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_19b90685d32f63": 2,
+    "t_1dbc1bcfd2ca38": 2,
+    "t_37d05771dd6add": 5,
+    "t_61a6cab48b984e": 2,
+    "t_6752eb5ae465e4": 1
+  }
+}
