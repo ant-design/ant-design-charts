@@ -1,0 +1,47 @@
+packages/plots/tsconfig.json
+  s_05ec2eb6130699::t_14fb3cd54bb6a7 3-4
+.github/workflows/build.yml
+  s_2a7881f062b45f::t_b516f2ca7b3f77 1,5-6,9,11,13,15-16,19-29,31-33
+README.md
+  s_2a7881f062b45f::t_adce096fdf0174 9
+README.zh-CN.md
+  s_2a7881f062b45f::t_edaf0e086d1a8a 9
+packages/graphs/package.json
+  s_2a7881f062b45f::t_d558a2908e0f4a 56-57
+packages/graphs/src/components/fishbone/options.tsx
+  s_2a7881f062b45f::t_ba795aa57dc423 1,61
+packages/graphs/src/components/indented-tree/options.tsx
+  s_2a7881f062b45f::t_f1a71977b79e37 1,117,182
+packages/graphs/src/components/mind-map/options.tsx
+  s_2a7881f062b45f::t_b02f31202c0226 1,117,184
+packages/plots/tsconfig.prod.json
+  s_05ec2eb6130699::t_794c16062b3239 3-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "badfc9e1b142723431ee5966c35a7e4948f90d8f",
+  "prompts": {},
+  "sessions": {
+    "s_05ec2eb6130699": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a259a6-b5e4-7460-b617-9aec187ed2d5",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    },
+    "s_2a7881f062b45f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2595c-0779-7ff3-ae25-79dadf6fbd6b",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_14fb3cd54bb6a7": 1,
+    "t_46594db293d636": 1
+  }
+}
