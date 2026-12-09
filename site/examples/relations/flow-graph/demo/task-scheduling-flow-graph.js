@@ -1,4 +1,4 @@
-import { FlowGraph } from '@ant-design/graphs';
+import { FlowGraph } from '@ant-design/charts';
 import { Typography } from 'antd';
 import insertCss from 'insert-css';
 import React, { useEffect, useState } from 'react';

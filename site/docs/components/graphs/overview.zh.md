@@ -3,7 +3,7 @@ title: 总览
 order: 0
 ---
 
-@ant-design/graphs 是基于 [G6](https://g6.antv.antgroup.com/manual/introduction) 精心打造的 React 组件库，旨在为开发者提供一套直接可用于业务的 “一图一做” 封装，同时保持 G6 能力同步，让关系图集成变得更加简单、高效。
+`@ant-design/charts` 的关系图组件 是基于 [G6](https://g6.antv.antgroup.com/manual/introduction) 精心打造的 React 组件库，旨在为开发者提供一套直接可用于业务的 “一图一做” 封装，同时保持 G6 能力同步，让关系图集成变得更加简单、高效。
 
 **如何理解 “一图一做”？**
 
@@ -92,7 +92,7 @@ Behavior 可定义为静态数组或动态函数：
 - **（👍 推荐）** 动态函数：基于现有交互数组，动态添加或调整。
 
 ```jsx
-import { MindMap } from '@ant-design/graphs';
+import { MindMap } from '@ant-design/charts';
 
 export default () => {
   // 静态数组形式
@@ -154,7 +154,7 @@ Transform 可定义为静态数组或动态函数：
 - **（👍 推荐）** 动态函数：基于现有转换器数组，动态生成新的转换器数组。
 
 ```jsx
-import { MindMap } from '@ant-design/graphs';
+import { MindMap } from '@ant-design/charts';
 
 export default () => {
   // 静态数组形式
@@ -246,7 +246,7 @@ Plugin 可定义为静态数组或动态函数：
 - **（👍 推荐）** 动态函数：基于现有插件，动态新增或调整。
 
 ```jsx
-import { MindMap } from '@ant-design/graphs';
+import { MindMap } from '@ant-design/charts';
 
 export default () => {
   // 静态数组形式

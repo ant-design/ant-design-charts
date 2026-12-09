@@ -24,19 +24,23 @@ order: 10
 
 ### 基础用法
 
-<Playground path="/statistics/gauge/demo/gauge.js" rid="gauge-basic"></playground>
+```playground path="/statistics/gauge/demo/gauge.js" rid="gauge-basic"
+```
 
 ### 自定义颜色
 
-<Playground path="/statistics/gauge/demo/gauge-color.js" rid="gauge-color"></playground>
+```playground path="/statistics/gauge/demo/gauge-color.js" rid="gauge-color"
+```
 
 ### 自定义样式
 
-<Playground path="/statistics/gauge/demo/custom-style.js" rid="gauge-custom-style"></playground>
+```playground path="/statistics/gauge/demo/custom-style.js" rid="gauge-custom-style"
+```
 
 ### 自定义指针
 
-<Playground path="/statistics/gauge/demo/custom-pointer.js" rid="gauge-custom-pointer"></playground>
+```playground path="/statistics/gauge/demo/custom-pointer.js" rid="gauge-custom-pointer"
+```
 
 
 ## 配置项

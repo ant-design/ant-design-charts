@@ -10,7 +10,7 @@ order: 6
 用于直观展示流动路径和量值变化。
 
 ```js
-import { FlowDirectionGraph } from '@ant-design/graphs';
+import { FlowDirectionGraph } from '@ant-design/charts';
 ```
 
 ## 何时使用

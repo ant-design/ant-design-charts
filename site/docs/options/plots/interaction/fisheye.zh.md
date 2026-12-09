@@ -10,7 +10,7 @@ order: 16
 <img alt="example" src="https://gw.alipayobjects.com/zos/raptor/1669041902028/fisheye.gif" width="640">
 
 ```ts
-import { Scatter } from '@ant-design/plots';
+import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

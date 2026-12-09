@@ -42,7 +42,7 @@ Titles can also be configured at the View level:
 ## Getting Started
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -191,7 +191,7 @@ The chart subtitle, which can be customized with the following configurations fo
 Try it out:
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

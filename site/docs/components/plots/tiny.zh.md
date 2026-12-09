@@ -24,13 +24,11 @@ order: 12
 
 ### 示例
 
-**基本用法**
+```playground path="/statistics/tiny/demo/basic-area.js" rid="tiny-area"
+```
 
-<Playground path="/statistics/tiny/demo/basic-area.js" rid="tiny-area"></playground>
-
-**带辅助线**
-
-<Playground path="/statistics/tiny/demo/area-annotation.js" rid="tiny-area-annotation"></playground>
+```playground path="/statistics/tiny/demo/area-annotation.js" rid="tiny-area-annotation"
+```
 
 ### 配置
 
@@ -40,13 +38,11 @@ order: 12
 
 ### 示例
 
-**基本用法**
+```playground path="/statistics/tiny/demo/basic-line.js" rid="tiny-line"
+```
 
-<Playground path="/statistics/tiny/demo/basic-line.js" rid="tiny-line"></playground>
-
-**带辅助线**
-
-<Playground path="/statistics/tiny/demo/line-annotation.js" rid="tiny-line-annotation"></playground>
+```playground path="/statistics/tiny/demo/line-annotation.js" rid="tiny-line-annotation"
+```
 
 ### 配置
 
@@ -56,13 +52,11 @@ order: 12
 
 ### 示例
 
-**基本用法**
+```playground path="/statistics/tiny/demo/basic-column.js" rid="tiny-column"
+```
 
-<Playground path="/statistics/tiny/demo/basic-column.js" rid="tiny-column"></playground>
-
-**带辅助线**
-
-<Playground path="/statistics/tiny/demo/column-annotation.js" rid="tiny-column-annotation"></playground>
+```playground path="/statistics/tiny/demo/column-annotation.js" rid="tiny-column-annotation"
+```
 
 ### 配置
 

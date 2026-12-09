@@ -27,9 +27,13 @@ jobs:
       - name: setup pnpm config
         run: pnpm config set store-dir $PNPM_CACHE_FOLDER
       - name: install dependencies
-        run: pnpm install
+        run: pnpm install --ignore-scripts
       - name: test
         run: pnpm test
+      - name: Use Node.js 24 for Playwright
+        uses: actions/setup-node@v3
+        with:
+          node-version: 24
       - name: Run Playwright tests
         run: |
           pnpm exec playwright install chromium

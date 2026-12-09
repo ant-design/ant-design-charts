@@ -1,4 +1,4 @@
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import { forEach, groupBy } from 'lodash';
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -25,15 +25,12 @@ const DemoColumn = () => {
     annotations.push({
       type: 'text',
       data: [k, value],
-      style: {
-        textAlign: 'center',
-        fontSize: 14,
-        fill: 'rgba(0,0,0,0.85)',
-      },
       xField: 'year',
       yField: 'value',
       style: {
         text: `${value}`,
+        fontSize: 14,
+        fill: 'rgba(0,0,0,0.85)',
         textBaseline: 'bottom',
         position: 'top',
         textAlign: 'center',

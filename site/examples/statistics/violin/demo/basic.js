@@ -1,4 +1,4 @@
-import { Violin } from '@ant-design/plots';
+import { Violin } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

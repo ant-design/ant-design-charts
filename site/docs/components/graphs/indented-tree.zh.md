@@ -10,7 +10,7 @@ order: 2
 用于表示层次结构数据的图形结构，通过缩进来展示父子关系。
 
 ```js
-import { IndentedTree } from '@ant-design/graphs';
+import { IndentedTree } from '@ant-design/charts';
 ```
 
 ## 何时使用

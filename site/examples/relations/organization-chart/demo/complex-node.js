@@ -1,4 +1,4 @@
-import { OrganizationChart, RCNode } from '@ant-design/graphs';
+import { OrganizationChart, RCNode } from '@ant-design/charts';
 import React, { useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 

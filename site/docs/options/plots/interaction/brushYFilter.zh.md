@@ -18,7 +18,7 @@ order: 8
 动态响应：筛选结果实时映射到关联视图
 
 ```js
-import { Scatter } from '@ant-design/plots';
+import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -301,7 +301,7 @@ chart.emit('brush:filter', {
 ## 案例
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

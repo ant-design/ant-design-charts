@@ -10,7 +10,7 @@ order: 6
 Used to visually display flow paths and value changes.
 
 ```js
-import { FlowDirectionGraph } from '@ant-design/graphs';
+import { FlowDirectionGraph } from '@ant-design/charts';
 ```
 
 ## When to Use

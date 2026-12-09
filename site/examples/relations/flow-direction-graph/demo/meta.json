@@ -7,16 +7,24 @@
     {
       "filename": "default.js",
       "title": {
-        "zh": "流向图",
-        "en": "Default Flow Direction Graph"
+        "zh": "页面访问流向",
+        "en": "Page traffic flow"
+      },
+      "description": {
+        "zh": "用箭头表示访问方向，线宽表示流量。",
+        "en": "Use arrows for direction and line width for traffic volume."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*YHZzS6I5T1cAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "custom.js",
       "title": {
-        "zh": "自定义流向图",
-        "en": "Custom Flow Direction Graph"
+        "zh": "流量节点样式",
+        "en": "Custom traffic nodes"
+      },
+      "description": {
+        "zh": "在页面节点中显示指标，并自定义连线样式。",
+        "en": "Show metrics inside page nodes and style their links."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*jOEPRKWxPE0AAAAAAAAAAAAADmJ7AQ/original"
     }

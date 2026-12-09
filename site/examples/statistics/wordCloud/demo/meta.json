@@ -7,16 +7,24 @@
     {
       "filename": "wordCloud.js",
       "title": {
-        "zh": "词云图",
-        "en": "WordCloud Chart"
+        "zh": "关键词词云",
+        "en": "Keyword word cloud"
+      },
+      "description": {
+        "zh": "用字号展示词语的相对频率。",
+        "en": "Use text size to show relative word frequency."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*hC4uR6yuBa4AAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "wordCloud-image.js",
       "title": {
-        "zh": "带图片遮罩的词云图",
-        "en": "WordCloud with image mask"
+        "zh": "按轮廓排列的词云",
+        "en": "Image-shaped word cloud"
+      },
+      "description": {
+        "zh": "在图片轮廓内排列关键词。",
+        "en": "Fit keywords inside an image silhouette."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*xgP6QJlzghYAAAAAAAAAAAAADmJ7AQ/original"
     }

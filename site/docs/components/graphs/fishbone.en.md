@@ -10,7 +10,7 @@ order: 2
 The Fishbone diagram, also known as the Ishikawa diagram, is a systematic graphical tool for analyzing the root causes of problems. By breaking a problem down into various factors, it assists in identifying and resolving issues.
 
 ```js
-import { Fishbone } from '@ant-design/graphs';
+import { Fishbone } from '@ant-design/charts';
 ```
 
 ## When to Use

@@ -29,7 +29,7 @@ Load data from a `url` specified by the `value` option. Ant Design Charts will i
 ## 开始使用
 
 ```js | ob { autoMount: true }
-import { Scatter } from '@ant-design/plots';
+import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

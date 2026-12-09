@@ -18,29 +18,35 @@ order: 2
 
 ### 基础用法
 
-<Playground path="/statistics/area/demo/basic.js" rid="area-basic"></playground>
+```playground path="/statistics/area/demo/basic.js" rid="area-basic"
+```
 
 ### 渐变面积图
 
-<Playground path="/statistics/area/demo/area-gradient.js" rid="area-gradient"></playground>
+```playground path="/statistics/area/demo/area-gradient.js" rid="area-gradient"
+```
 
 ### 百分比面积图
 
-<Playground path="/statistics/area/demo/percentage-area.js" rid="area-percentage"></playground>
+```playground path="/statistics/area/demo/percentage-area.js" rid="area-percentage"
+```
 
 ### 标记点面积图
 
 通过配置 `line` 给面积图加上线条属性，通过 `point` 给面积图加上 [symbols](/options/plots/legend#symbols-可选类型) 标记，注意前后顺序，会出现覆盖情况。
 
-<Playground path="/statistics/area/demo/marker.js" rid="area-marker"></playground>
+```playground path="/statistics/area/demo/marker.js" rid="area-marker"
+```
 
 ### 堆叠面积图
 
-<Playground path="/statistics/area/demo/stacked-area.js" rid="area-stacked"></playground>
+```playground path="/statistics/area/demo/stacked-area.js" rid="area-stacked"
+```
 
 ### 区间面积图
 
-<Playground path="/statistics/area/demo/range-spline-area.js" rid="area-range-spline"></playground>
+```playground path="/statistics/area/demo/range-spline-area.js" rid="area-range-spline"
+```
 
 ### 差分面积图
 
@@ -51,13 +57,15 @@ order: 2
 
 例如下面的的案例是看 New York 和 San Francisco 两个城市的天气情况的趋势，通过 diffY 就可以凸显出在同一个时间 x 下，到底那个城市的温度更高。
 
-<Playground path="/statistics/area/demo/area-difference.js" rid="area-difference"></playground>
+```playground path="/statistics/area/demo/area-difference.js" rid="area-difference"
+```
 
 ### 添加事件
 
 获取点击图表时映射的 X 数据，更多详见[事件](/options/plots/event)。
 
-<Playground path="/statistics/events/demo/get-area-data.js" rid="area-get-data"></playground>
+```playground path="/statistics/events/demo/get-area-data.js" rid="area-get-data"
+```
 
 
 ## 配置项

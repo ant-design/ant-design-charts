@@ -17,29 +17,35 @@ For more examples, see [Pie Chart](/examples#statistics-pie)
 
 ### Basic Usage
 
-<Playground path="/statistics/pie/demo/basic.js" rid="pie-basic"></playground>
+```playground path="/statistics/pie/demo/basic.js" rid="pie-basic"
+```
 
 ### Adjust Label Position
 
-<Playground path="/statistics/pie/demo/outer-label.js" rid="pie-outer-label"></playground>
+```playground path="/statistics/pie/demo/outer-label.js" rid="pie-outer-label"
+```
 
 ### Custom Label
 
 Implemented through `label.render`.
 
-<Playground path="/statistics/pie/demo/custom-label.js" rid="pie-custom-label"></playground>
+```playground path="/statistics/pie/demo/custom-label.js" rid="pie-custom-label"
+```
 
 ### Adjust Inner Radius
 
-<Playground path="/statistics/pie/demo/basic-donut.js" rid="pie-basic-donut"></playground>
+```playground path="/statistics/pie/demo/basic-donut.js" rid="pie-basic-donut"
+```
 
 ### Set Drawing Area
 
-<Playground path="/statistics/pie/demo/quarter-circle.js" rid="pie-quarter-circle"></playground>
+```playground path="/statistics/pie/demo/quarter-circle.js" rid="pie-quarter-circle"
+```
 
 ### Image Fill
 
-<Playground path="/statistics/pie/demo/pie-texture.js" rid="pie-pie-texture"></playground>
+```playground path="/statistics/pie/demo/pie-texture.js" rid="pie-pie-texture"
+```
 
 ## Configuration
 

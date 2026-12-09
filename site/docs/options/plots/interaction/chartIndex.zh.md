@@ -10,7 +10,7 @@ order: 9
 <img alt="example" src="https://gw.alipayobjects.com/zos/raptor/1669041887727/chart-index.gif" width="640">
 
 ```js
-import { Line } from '@ant-design/plots';
+import { Line } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -124,7 +124,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 ### 指示线和文字
 
 ```js | ob { autoMount: true }
-import { Line } from '@ant-design/plots';
+import { Line } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

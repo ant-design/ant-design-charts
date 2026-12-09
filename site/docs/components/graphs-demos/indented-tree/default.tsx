@@ -1,4 +1,4 @@
-import { IndentedTree, type IndentedTreeOptions } from '@ant-design/graphs';
+import { IndentedTree, type IndentedTreeOptions } from '@ant-design/charts';
 import React, { useEffect, useState } from 'react';
 
 export default () => {

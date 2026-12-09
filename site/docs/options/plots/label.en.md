@@ -43,7 +43,7 @@ Multiple labels can be added to a mark:
 Each mark can have multiple labels. Here's a simple example:
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -93,7 +93,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 `label` text element content configuration
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -144,4 +144,26 @@ You can also try configuring HTMLElement with `render`, the parameters differ fr
 type RenderFunc = (text: string, datum: object, index: number, {channel: Record<string, Channel>}) => String | HTMLElement;
 ```
 
-More options about label, see the document of [label](/options/plots/label).
+### selector
+
+When a mark represents several data items, use `selector: 'first'` or `selector: 'last'` to label one item, or supply a function to select items yourself.
+
+### transform
+
+Use `transform` to improve label placement and legibility. For example, `{ type: 'overlapHide' }` hides overlapping labels, `{ type: 'overlapDodgeY' }` moves labels vertically to avoid collisions, and `{ type: 'contrastReverse' }` selects a contrasting text color.
+
+### position
+
+For Cartesian charts, use `top`, `bottom`, `left`, `right`, the four corners (such as `top-left`), or `inside`. For pie and donut charts, use `inside` or `outside`. See [Pie: Adjust Label Position](/components/plots/pie#example-pie-outer-label).
+
+### style
+
+Use `style` to set text properties such as `fill`, `fontSize`, and `fontWeight`. See [Drawing Properties](/options/plots/style#drawing-properties) for common graphics properties.
+
+### background
+
+Use `background` to toggle the label's background. Customize it with prefixed properties such as `backgroundFill`, `backgroundRadius`, and `backgroundPadding`.
+
+### connector
+
+Use `connector` to toggle the line between a label and its mark, for positions such as `spider` and `surround`. Customize the line with properties such as `connectorStroke`, `connectorLineWidth`, and `connectorDistance`.

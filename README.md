@@ -83,8 +83,10 @@ Preview
 $ git clone git@github.com:ant-design/ant-design-charts.git
 $ cd ant-design-charts
 $ pnpm install
-$ pnpm build:lib & pnpm start
+$ pnpm start
 ```
+
+The website uses [Viste](https://github.com/antvis/viste) and requires Node.js 22.18 or later. `pnpm build:site` writes the static website to `site/dist`.
 
 ## 🤝 How to Contribute
 

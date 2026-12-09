@@ -1,4 +1,4 @@
-import { Gauge } from '@ant-design/plots';
+import { Gauge } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

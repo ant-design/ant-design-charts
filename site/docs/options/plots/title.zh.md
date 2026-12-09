@@ -42,7 +42,7 @@ Ant Design Charts 中**标题（Title）** 用于指定图表的标题内容，�
 ## 开始使用
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -192,7 +192,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 尝试一下：
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

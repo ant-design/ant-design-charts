@@ -7,24 +7,36 @@
     {
       "filename": "basic.js",
       "title": {
-        "zh": "瀑布图 - 基础用法",
-        "en": "Waterfall plot - Basic Usage"
+        "zh": "累计变化瀑布图",
+        "en": "Cumulative waterfall"
+      },
+      "description": {
+        "zh": "分色展示每期增减及最终总量。",
+        "en": "Color each increase, decrease, and final total."
       },
       "screenshot": "https://gw.alipayobjects.com/mdn/rms_d314dd/afts/img/A*xOfKT5qr9R4AAAAAAAAAAAAAARQnAQ"
     },
     {
       "filename": "connector.js",
       "title": {
-        "zh": "瀑布图 - 连接线",
-        "en": "Waterfall plot with connector"
+        "zh": "瀑布图连接线",
+        "en": "Waterfall connectors"
+      },
+      "description": {
+        "zh": "连接相邻柱子，追踪累计值的变化。",
+        "en": "Connect adjacent bars to trace the running total."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*9BOSQozPCx4AAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "reverse.js",
       "title": {
-        "zh": "瀑布图 - 反向连线",
-        "en": "Waterfall plot with reverse connector"
+        "zh": "反向瀑布图连接线",
+        "en": "Reversed waterfall connectors"
+      },
+      "description": {
+        "zh": "反转连接线方向，呈现另一种走线方式。",
+        "en": "Reverse the direction of connectors between bars."
       },
       "screenshot": "https://mdn.alipayobjects.com/mdn/huamei_qa8qxu/afts/img/A*fG4DT7XWNzUAAAAAAAAAAAAADmJ7AQ"
     }

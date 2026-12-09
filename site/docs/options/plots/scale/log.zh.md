@@ -18,7 +18,7 @@ Ant Design Charts 中 **对数比例尺（log scale）** 是使用对数函数�
 ## 使用方式
 
 ```js | ob { autoMount: true }
-import { Scatter } from '@ant-design/plots';
+import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -108,14 +108,14 @@ createRoot(document.getElementById('container')).render(<Demo />);
 }
 ```
 
-如果需要最小值 `domainMin:0` 的情况， 可参考 [图表示例 - 对数柱形图](/examples#column-log)页面。
+对数比例尺的定义域不能包含 `0`。如果需要从 `0` 开始的坐标轴，可使用[线性比例尺](/options/plots/scale/linear)并设置 `domainMin: 0`。
 
 ## 示例
 
 ### 格式化转化为 `linear`
 
 ```js | ob { autoMount: true }
-import { DualAxes } from '@ant-design/plots';
+import { DualAxes } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

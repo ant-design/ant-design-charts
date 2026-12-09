@@ -1,5 +1,5 @@
 ---
-title: 📈 图表分类
+title: 图表分类
 showToc: false
 ---
 

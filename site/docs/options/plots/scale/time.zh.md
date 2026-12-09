@@ -56,7 +56,7 @@ type Interpolate = (a: number, b: number) => (t: number) => T;
 ### 开始使用
 
 ```js | ob { autoMount: true }
-import { DualAxes } from '@ant-design/plots';
+import { DualAxes } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

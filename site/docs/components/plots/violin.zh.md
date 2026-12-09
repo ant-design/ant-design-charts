@@ -19,15 +19,18 @@ order: 13
 
 ### 基础用法
 
-<Playground path="/statistics/violin/demo/violin.js" rid="violin-basic"></playground>
+```playground path="/statistics/violin/demo/violin.js" rid="violin-basic"
+```
 
 ### 核密度图
 
-<Playground path="/statistics/violin/demo/density.js" rid="violin-density"></playground>
+```playground path="/statistics/violin/demo/density.js" rid="violin-density"
+```
 
 ### 极坐标小提琴图
 
-<Playground path="/statistics/violin/demo/polar.js" rid="violin-polar"></playground>
+```playground path="/statistics/violin/demo/polar.js" rid="violin-polar"
+```
 
 ## 配置项
 

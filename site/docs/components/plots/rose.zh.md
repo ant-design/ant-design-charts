@@ -24,23 +24,28 @@ order: 10
 
 ### 基础用法
 
-<Playground path="/statistics/rose/demo/rose.js" rid="rose-basic"></playground>
+```playground path="/statistics/rose/demo/rose.js" rid="rose-basic"
+```
 
 ### 添加标签
 
-<Playground path="/statistics/rose/demo/rose-label.js" rid="rose-label"></playground>
+```playground path="/statistics/rose/demo/rose-label.js" rid="rose-label"
+```
 
 ### 堆叠
 
-<Playground path="/statistics/rose/demo/stacked-rose.js" rid="rose-stacked"></playground>
+```playground path="/statistics/rose/demo/stacked-rose.js" rid="rose-stacked"
+```
 
 ### 添加交互
 
-<Playground path="/statistics/rose/demo/donut-rose.js" rid="rose-donut"></playground>
+```playground path="/statistics/rose/demo/donut-rose.js" rid="rose-donut"
+```
 
 ### 风向图
 
-<Playground path="/statistics/rose/demo/wind-rose.js" rid="rose-wind"></playground>
+```playground path="/statistics/rose/demo/wind-rose.js" rid="rose-wind"
+```
 
 ## 配置项
 

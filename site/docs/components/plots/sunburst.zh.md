@@ -18,19 +18,23 @@ order: 10
 
 ### 基础用法
 
-<Playground path="/statistics/sunburst/demo/sunburst-default.js" rid="sunburst-basic"></playground>
+```playground path="/statistics/sunburst/demo/sunburst-default.js" rid="sunburst-basic"
+```
 
 ### 带标签
 
-<Playground path="/statistics/sunburst/demo/sunburst-label.js" rid="sunburst-label"></playground>
+```playground path="/statistics/sunburst/demo/sunburst-label.js" rid="sunburst-label"
+```
 
 ### 自定义样式
 
-<Playground path="/statistics/sunburst/demo/sunburst-style.js" rid="sunburst-style"></playground>
+```playground path="/statistics/sunburst/demo/sunburst-style.js" rid="sunburst-style"
+```
 
 ### 交互配置
 
-<Playground path="/statistics/sunburst/demo/sunburst-interaction.js" rid="sunburst-interaction"></playground>
+```playground path="/statistics/sunburst/demo/sunburst-interaction.js" rid="sunburst-interaction"
+```
 
 ## 配置项
 

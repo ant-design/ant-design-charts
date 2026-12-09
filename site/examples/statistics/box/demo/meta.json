@@ -7,80 +7,120 @@
     {
       "filename": "basic.js",
       "title": {
-        "zh": "基础箱线图",
-        "en": "Basic box plot"
+        "zh": "预计算箱线图",
+        "en": "Precomputed box plot"
+      },
+      "description": {
+        "zh": "用预先算好的五数概括绘制箱线。",
+        "en": "Draw boxes from precomputed five-number summaries."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_za7we3/afts/img/A*NDHsSaeEmxYAAAAAAAAAAAAADo2bAQ/original"
     },
     {
       "filename": "box.js",
       "title": {
-        "zh": "预处理箱线图",
-        "en": "Boxplot"
+        "zh": "按组着色箱线图",
+        "en": "Colored box plots"
+      },
+      "description": {
+        "zh": "用不同颜色区分各组预计算箱线。",
+        "en": "Color each group of precomputed box plots."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*A746SrYUxbsAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "grouped-box.js",
       "title": {
-        "zh": "预处理分组箱线图",
-        "en": "Grouped Boxplot"
+        "zh": "分组箱线图",
+        "en": "Grouped box plots"
+      },
+      "description": {
+        "zh": "并排比较不同分类下各测量指标的分布。",
+        "en": "Compare distributions across measurement groups."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*90B8R433zSAAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "boxplot-no-outlier.js",
       "title": {
-        "zh": "无异常点箱线图",
-        "en": "Boxplot no outlier"
+        "zh": "不显示离群点",
+        "en": "Box plots without outliers"
+      },
+      "description": {
+        "zh": "直接从原始值计算箱线，隐藏离群点。",
+        "en": "Compute boxes from raw values and hide outlier points."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*xoCiQYXmOewAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "boxplot-outlier.js",
       "title": {
-        "zh": "带异常点箱线图",
-        "en": "Boxplot with Outlier"
+        "zh": "显示箱线图离群点",
+        "en": "Box plots with outliers"
+      },
+      "description": {
+        "zh": "从原始值计算箱线，并单独标出离群点。",
+        "en": "Compute boxes from raw values and mark outliers."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*yeZuSY9YIEAAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "grouped-boxplot-outlier.js",
       "title": {
-        "zh": "带异常点分组箱线图",
-        "en": "grouped Boxplot with Outlier"
+        "zh": "分组箱线与离群点",
+        "en": "Grouped boxes and outliers"
+      },
+      "description": {
+        "zh": "按物种和性别比较鳍长，并标出离群点。",
+        "en": "Compare flipper lengths by species and sex, with outliers."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*w565TbseqlMAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "boxplot-one-dimension.js",
       "title": {
-        "zh": "一维箱线图",
-        "en": "Boxplot one dimension"
+        "zh": "单变量箱线图",
+        "en": "Single-variable box plot"
+      },
+      "description": {
+        "zh": "用一条横向箱线展示一次实验的结果分布。",
+        "en": "Show one experiment's distribution in a horizontal box."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*ZOhpRaAAFpkAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "polar-box.js",
       "title": {
-        "zh": "径向箱线图",
-        "en": "Polar Boxplot"
+        "zh": "极坐标箱线图",
+        "en": "Polar box plot"
+      },
+      "description": {
+        "zh": "沿圆周排列箱线，比较各组分布。",
+        "en": "Arrange boxes around a circle to compare groups."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*G2DrSK5xIzsAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "box-tooltip.js",
       "title": {
-        "zh": "预处理箱线图 tooltip 配置",
-        "en": "Box tooltip"
+        "zh": "预计算箱线提示框",
+        "en": "Precomputed box tooltip"
+      },
+      "description": {
+        "zh": "悬停查看预先计算的分位数等统计量。",
+        "en": "Hover to see precomputed quartiles and other statistics."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_za7we3/afts/img/A*LeZrRoOmJxsAAAAAAAAAAAAADo2bAQ/original"
     },
     {
       "filename": "boxplot-tooltip.js",
       "title": {
-        "zh": "箱线图 tooltip 配置",
-        "en": "Boxplot tooltip"
+        "zh": "自动统计箱线提示框",
+        "en": "Computed box tooltip"
+      },
+      "description": {
+        "zh": "悬停查看由原始观测值算出的统计量。",
+        "en": "Hover to see statistics calculated from raw observations."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_za7we3/afts/img/A*KQ0ZTIRDDg0AAAAAAAAAAAAADo2bAQ/original"
     }

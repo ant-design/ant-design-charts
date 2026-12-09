@@ -1,4 +1,4 @@
-import { BidirectionalBar } from '@ant-design/plots';
+import { BidirectionalBar } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

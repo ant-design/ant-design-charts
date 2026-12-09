@@ -23,19 +23,23 @@ order: 7
 
 ### 基础用法
 
-<Playground path="/statistics/heatmap/demo/basic.js" rid="heatmap-basic"></playground>
+```playground path="/statistics/heatmap/demo/basic.js" rid="heatmap-basic"
+```
 
 ### 形状修改
 
-<Playground path="/statistics/heatmap/demo/shape.js" rid="heatmap-shape"></playground>
+```playground path="/statistics/heatmap/demo/shape.js" rid="heatmap-shape"
+```
 
 ### 自定义形状
 
-<Playground path="/statistics/heatmap/demo/custom-shape.js" rid="heatmap-custom-shape"></playground>
+```playground path="/statistics/heatmap/demo/custom-shape.js" rid="heatmap-custom-shape"
+```
 
 ### 密度热力图
 
-<Playground path="/statistics/heatmap/demo/heatmap-density.js" rid="heatmap-density"></playground>
+```playground path="/statistics/heatmap/demo/heatmap-density.js" rid="heatmap-density"
+```
 
 ## 配置项
 

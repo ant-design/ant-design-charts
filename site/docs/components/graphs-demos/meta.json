@@ -1,0 +1,367 @@
+{
+  "demos": [
+    {
+      "filename": "dendrogram/collapse-expand.tsx",
+      "title": {
+        "zh": "谱系树折叠节点",
+        "en": "Collapsible dendrogram"
+      },
+      "description": {
+        "zh": "收起或展开分支，聚焦特定类别。",
+        "en": "Collapse or expand branches to focus on a category."
+      }
+    },
+    {
+      "filename": "dendrogram/compact.tsx",
+      "title": {
+        "zh": "紧凑谱系树布局",
+        "en": "Compact dendrogram layouts"
+      },
+      "description": {
+        "zh": "比较三个方向上的紧凑树布局。",
+        "en": "Compare compact tree layouts in three directions."
+      }
+    },
+    {
+      "filename": "dendrogram/default.tsx",
+      "title": {
+        "zh": "算法分类树",
+        "en": "Algorithm taxonomy"
+      },
+      "description": {
+        "zh": "用谱系树展开算法分类的层级关系。",
+        "en": "Show the hierarchy of algorithm categories."
+      }
+    },
+    {
+      "filename": "dendrogram/direction.tsx",
+      "title": {
+        "zh": "谱系树布局方向",
+        "en": "Dendrogram directions"
+      },
+      "description": {
+        "zh": "比较横向、纵向和放射三种布局。",
+        "en": "Compare horizontal, vertical, and radial layouts."
+      }
+    },
+    {
+      "filename": "fishbone/decision.tsx",
+      "title": {
+        "zh": "决策鱼骨图",
+        "en": "Decision fishbone"
+      },
+      "description": {
+        "zh": "用鱼骨分支组织决策因素。",
+        "en": "Organize decision factors along fishbone branches."
+      }
+    },
+    {
+      "filename": "fishbone/default.tsx",
+      "title": {
+        "zh": "鱼骨图定位原因",
+        "en": "Cause analysis fishbone"
+      },
+      "description": {
+        "zh": "按分支整理问题的潜在原因。",
+        "en": "Group potential causes of a problem into branches."
+      }
+    },
+    {
+      "filename": "fishbone/layout.tsx",
+      "title": {
+        "zh": "鱼骨图间距",
+        "en": "Fishbone layout spacing"
+      },
+      "description": {
+        "zh": "通过布局参数调整分支和节点间距。",
+        "en": "Adjust spacing between branches and nodes."
+      }
+    },
+    {
+      "filename": "flow-direction-graph/custom.tsx",
+      "title": {
+        "zh": "自定义流量卡片",
+        "en": "Custom traffic cards"
+      },
+      "description": {
+        "zh": "在节点中展示页面指标，并定制连线。",
+        "en": "Show page metrics in nodes and customize the links."
+      }
+    },
+    {
+      "filename": "flow-direction-graph/default.tsx",
+      "title": {
+        "zh": "访问量流向图",
+        "en": "Traffic direction graph"
+      },
+      "description": {
+        "zh": "箭头指向下游页面，线宽表示访问量。",
+        "en": "Read page direction from arrows and traffic from link width."
+      }
+    },
+    {
+      "filename": "flow-direction-graph/hover-activate-chain.tsx",
+      "title": {
+        "zh": "流向图高亮链路",
+        "en": "Highlight a traffic path"
+      },
+      "description": {
+        "zh": "悬停页面或连线，沿链路查看流向。",
+        "en": "Hover over a page or link to trace its traffic path."
+      }
+    },
+    {
+      "filename": "flow-direction-graph/hover-activate-neighbor.tsx",
+      "title": {
+        "zh": "流向图高亮邻居",
+        "en": "Highlight flow neighbors"
+      },
+      "description": {
+        "zh": "悬停节点，突出与它直接相连的页面。",
+        "en": "Hover over a node to highlight directly connected pages."
+      }
+    },
+    {
+      "filename": "flow-graph/custom-node.tsx",
+      "title": {
+        "zh": "流程图自定义节点",
+        "en": "Custom flow nodes"
+      },
+      "description": {
+        "zh": "用自定义节点和连线展示页面流转。",
+        "en": "Show page transitions with custom nodes and links."
+      }
+    },
+    {
+      "filename": "flow-graph/default.tsx",
+      "title": {
+        "zh": "页面流转流程图",
+        "en": "Page transition graph"
+      },
+      "description": {
+        "zh": "用带箭头的连线展示页面之间的流转。",
+        "en": "Follow arrows to see transitions between pages."
+      }
+    },
+    {
+      "filename": "flow-graph/hover-activate-chain.tsx",
+      "title": {
+        "zh": "流程图高亮链路",
+        "en": "Highlight a process path"
+      },
+      "description": {
+        "zh": "悬停元素，突出它所在的流程链路。",
+        "en": "Hover over an element to highlight its process path."
+      }
+    },
+    {
+      "filename": "indented-tree/collapse-expand.tsx",
+      "title": {
+        "zh": "缩进树折叠触发",
+        "en": "Indented tree collapse controls"
+      },
+      "description": {
+        "zh": "比较点击图标、节点或关闭折叠的效果。",
+        "en": "Compare icon clicks, node clicks, and disabled collapsing."
+      }
+    },
+    {
+      "filename": "indented-tree/color.tsx",
+      "title": {
+        "zh": "缩进树分支配色",
+        "en": "Indented tree branch colors"
+      },
+      "description": {
+        "zh": "按一级分支区分颜色，追踪子节点归属。",
+        "en": "Color by top-level branch to show where nodes belong."
+      }
+    },
+    {
+      "filename": "indented-tree/custom-node.tsx",
+      "title": {
+        "zh": "自定义缩进树节点",
+        "en": "Custom indented tree nodes"
+      },
+      "description": {
+        "zh": "用自定义组件呈现树节点。",
+        "en": "Render tree nodes with a custom component."
+      }
+    },
+    {
+      "filename": "indented-tree/default.tsx",
+      "title": {
+        "zh": "分类缩进树",
+        "en": "Category indented tree"
+      },
+      "description": {
+        "zh": "用逐级缩进的节点展示分类层级。",
+        "en": "Show category depth with indented nodes."
+      }
+    },
+    {
+      "filename": "indented-tree/direction.tsx",
+      "title": {
+        "zh": "缩进树分支方向",
+        "en": "Indented tree directions"
+      },
+      "description": {
+        "zh": "切换分支方向，调整子节点分布。",
+        "en": "Change the direction to rearrange child nodes."
+      }
+    },
+    {
+      "filename": "indented-tree/type.tsx",
+      "title": {
+        "zh": "缩进树节点样式",
+        "en": "Indented tree styles"
+      },
+      "description": {
+        "zh": "对比线条和方框两种节点样式。",
+        "en": "Compare linear and boxed nodes."
+      }
+    },
+    {
+      "filename": "mind-map/collapse-expand.tsx",
+      "title": {
+        "zh": "思维导图折叠触发",
+        "en": "Mind map collapse controls"
+      },
+      "description": {
+        "zh": "比较不同的子主题展开和收起方式。",
+        "en": "Compare ways to expand and collapse subtopics."
+      }
+    },
+    {
+      "filename": "mind-map/color.tsx",
+      "title": {
+        "zh": "思维导图分支配色",
+        "en": "Mind map branch colors"
+      },
+      "description": {
+        "zh": "用不同颜色标出各主题分支。",
+        "en": "Use different colors to identify topic branches."
+      }
+    },
+    {
+      "filename": "mind-map/custom-node.tsx",
+      "title": {
+        "zh": "自定义思维导图节点",
+        "en": "Custom mind map nodes"
+      },
+      "description": {
+        "zh": "自定义主题节点和连接边的外观。",
+        "en": "Customize the appearance of topic nodes and links."
+      }
+    },
+    {
+      "filename": "mind-map/default.tsx",
+      "title": {
+        "zh": "思维导图主题层级",
+        "en": "Mind map topics"
+      },
+      "description": {
+        "zh": "从中心主题展开多层子主题。",
+        "en": "Expand subtopics from a central topic."
+      }
+    },
+    {
+      "filename": "mind-map/direction.tsx",
+      "title": {
+        "zh": "思维导图分支方向",
+        "en": "Mind map directions"
+      },
+      "description": {
+        "zh": "切换主题分支的展开方向。",
+        "en": "Switch which way topic branches grow."
+      }
+    },
+    {
+      "filename": "mind-map/type.tsx",
+      "title": {
+        "zh": "思维导图节点样式",
+        "en": "Mind map styles"
+      },
+      "description": {
+        "zh": "比较线条节点与方框节点的效果。",
+        "en": "Compare linear and boxed topic styles."
+      }
+    },
+    {
+      "filename": "network-graph/default.tsx",
+      "title": {
+        "zh": "关系网络布局",
+        "en": "Network graph layout"
+      },
+      "description": {
+        "zh": "用节点和连接展示网络中的关系。",
+        "en": "Show relationships between nodes in a network."
+      }
+    },
+    {
+      "filename": "network-graph/label.tsx",
+      "title": {
+        "zh": "网络长标签换行",
+        "en": "Wrapped network labels"
+      },
+      "description": {
+        "zh": "限制标签行数，悬停时显示更多文字。",
+        "en": "Limit label lines and show more text on hover."
+      }
+    },
+    {
+      "filename": "network-graph/node-importance.tsx",
+      "title": {
+        "zh": "节点大小与重要性",
+        "en": "Node size by importance"
+      },
+      "description": {
+        "zh": "用圆点大小体现不同节点的重要性。",
+        "en": "Size points to reflect each node's importance."
+      }
+    },
+    {
+      "filename": "organization-chart/collapse-expand.tsx",
+      "title": {
+        "zh": "组织图分支折叠",
+        "en": "Org chart collapse controls"
+      },
+      "description": {
+        "zh": "展开或收起团队，并比较折叠图标样式。",
+        "en": "Expand or collapse teams with custom toggle icons."
+      }
+    },
+    {
+      "filename": "organization-chart/custom-node.tsx",
+      "title": {
+        "zh": "组织成员卡片",
+        "en": "Custom org chart cards"
+      },
+      "description": {
+        "zh": "比较自定义成员卡片和连接线样式。",
+        "en": "Compare custom profile cards and link styles."
+      }
+    },
+    {
+      "filename": "organization-chart/default.tsx",
+      "title": {
+        "zh": "组织人员层级",
+        "en": "Organizational hierarchy"
+      },
+      "description": {
+        "zh": "用成员姓名和连接展示汇报层级。",
+        "en": "Show reporting levels with member names and links."
+      }
+    },
+    {
+      "filename": "organization-chart/direction.tsx",
+      "title": {
+        "zh": "组织架构布局切换",
+        "en": "Org chart direction toggle"
+      },
+      "description": {
+        "zh": "在横向和纵向组织图之间切换。",
+        "en": "Switch between horizontal and vertical layouts."
+      }
+    }
+  ]
+}

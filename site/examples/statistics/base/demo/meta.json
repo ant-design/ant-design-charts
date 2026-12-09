@@ -7,48 +7,72 @@
     {
       "filename": "space-layer.js",
       "title": {
-        "zh": "层叠容器",
-        "en": "Space Layer"
+        "zh": "叠加饼图和柱状图",
+        "en": "Layered pie and columns"
+      },
+      "description": {
+        "zh": "在同一视图中叠放两种图表。",
+        "en": "Overlay a pie and columns in one view."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*PuiQQZJXxNsAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "space-flex.js",
       "title": {
-        "zh": "弹性容器",
-        "en": "Space Flex"
+        "zh": "天气组合视图",
+        "en": "Weather dashboard layout"
+      },
+      "description": {
+        "zh": "组合天气热力图和边缘的汇总柱状图。",
+        "en": "Pair a weather heatmap with summary columns."
       },
       "screenshot": "https://mdn.alipayobjects.com/mdn/huamei_qa8qxu/afts/img/A*lLecQJkdPbIAAAAAAAAAAAAADmJ7AQ"
     },
     {
       "filename": "facet-rect.js",
       "title": {
-        "zh": "矩行分面",
-        "en": "Rect facet"
+        "zh": "矩形分面散点图",
+        "en": "Faceted scatter plots"
+      },
+      "description": {
+        "zh": "将数据拆成小图，同时保留整体作为背景。",
+        "en": "Split data into panels with all points in the background."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*gfDVQ7anJCMAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "circle.js",
       "title": {
-        "zh": "圆形分面",
-        "en": "Facet Circle"
+        "zh": "环形分面图",
+        "en": "Circular facets"
+      },
+      "description": {
+        "zh": "将多张小柱状图沿圆周排列。",
+        "en": "Arrange small column charts around a circle."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*Mp6ET7Ctw3UAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "matrix-col.js",
       "title": {
-        "zh": "列重复矩阵",
-        "en": "Repeat Matrix, Col"
+        "zh": "天气指标折线矩阵",
+        "en": "Weather trend matrix"
+      },
+      "description": {
+        "zh": "把多个天气指标排列成独立折线图。",
+        "en": "Place multiple weather trends in separate panels."
       },
       "screenshot": "https://mdn.alipayobjects.com/mdn/huamei_qa8qxu/afts/img/A*MhTMTrLKT5UAAAAAAAAAAAAADmJ7AQ"
     },
     {
       "filename": "matrix.js",
       "title": {
-        "zh": "重复矩阵",
-        "en": "Repeat Matrix"
+        "zh": "散点图矩阵",
+        "en": "Scatterplot matrix"
+      },
+      "description": {
+        "zh": "两两组合企鹅测量指标，查看变量关系。",
+        "en": "Pair penguin measurements to reveal relationships."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*nUQ-TK4x8AgAAAAAAAAAAAAADmJ7AQ/original"
     }

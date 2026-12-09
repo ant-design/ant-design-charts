@@ -18,29 +18,34 @@ order: 5
 
 ### 基础用法
 
-<Playground path="/statistics/scatter/demo/basic.js" rid="scatter-basic"></playground>
+```playground path="/statistics/scatter/demo/basic.js" rid="scatter-basic"
+```
 
 ### 带标签
 
-<Playground path="/statistics/scatter/demo/point-label.js" rid="scatter-label"></playground>
+```playground path="/statistics/scatter/demo/point-label.js" rid="scatter-label"
+```
 
 ### 多形状
 
 通过 `scale.shape: { range: ['point', 'plus', 'diamond'] }` 指定映射值，通过 `shapeField: 'category'` 指定映射关系。也可以通过 `shapeField: 'diamond'` 指定具体值。
 
-<Playground path="/statistics/scatter/demo/point-shape.js" rid="scatter-shape"></playground>
+```playground path="/statistics/scatter/demo/point-shape.js" rid="scatter-shape"
+```
 
 ### 气泡图
 
 通过 `sizeField: 'Deaths'` 指定大小映射字段，通过 `scale.size.rangeMax: 35` 指定最大值。
 
-<Playground path="/statistics/scatter/demo/point-bubble.js" rid="scatter-bubble"></playground>
+```playground path="/statistics/scatter/demo/point-bubble.js" rid="scatter-bubble"
+```
 
 ### 对数气泡图
 
 通过 `scale.size: {type: 'log'}` 实现。
 
-<Playground path="/statistics/scatter/demo/point-log.js" rid="scatter-log"></playground>
+```playground path="/statistics/scatter/demo/point-log.js" rid="scatter-log"
+```
 
 ## 配置项
 
@@ -88,7 +93,7 @@ order: 5
 1. 如何自定义散点图形状？
 
 ```js
-import { G2, Scatter } from '@ant-design/plots';
+import { G2, Scatter } from '@ant-design/charts';
 
 // 自定义一个 Shape
 G2.register('shape.point.customShape', (style, context) => {

@@ -24,19 +24,23 @@ order: 10
 
 ### 基础用法
 
-<Playground path="/statistics/bullet/demo/bullet.js" rid="bullet-basic"></playground>
+```playground path="/statistics/bullet/demo/bullet.js" rid="bullet-basic"
+```
 
 ### 多指标子弹图
 
-<Playground path="/statistics/bullet/demo/bullets.js" rid="bullet-bullets"></playground>
+```playground path="/statistics/bullet/demo/bullets.js" rid="bullet-bullets"
+```
 
 ### 坐标转置
 
-<Playground path="/statistics/bullet/demo/bullet-vertical.js" rid="bullet-transpose"></playground>
+```playground path="/statistics/bullet/demo/bullet-vertical.js" rid="bullet-transpose"
+```
 
 ### 分组子弹图
 
-<Playground path="/statistics/bullet/demo/bullet-group.js" rid="bullet-group"></playground>
+```playground path="/statistics/bullet/demo/bullet-group.js" rid="bullet-group"
+```
 
 ## 配置项
 
@@ -93,7 +97,7 @@ order: 10
 
 | 属性    | 描述                          | 类型               | 默认值     | 必选 |
 | ------- | ----------------------------- | ------------------ | ---------- | ---- |
-| style | Mark 样式     | [详见>>](options/plots/style#配置图形样式)        |  -    |
+| style | Mark 样式     | [配置图形样式](/options/plots/style#配置图形样式) |  -    |
 | sizeField | 尺寸映射        |   number  | - |      |
 
 

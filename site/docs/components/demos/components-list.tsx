@@ -51,7 +51,7 @@ export default () => {
         .filter(
           (meta) =>
             selectedUsages.includes('all') ||
-            selectedUsages.every((usage) => meta.usages.some((item) => item.id === usage)),
+            meta.usages.some(({ id }) => selectedUsages.includes(id)),
         )
         .sort((a, b) => a.title.localeCompare(b.title)),
     [data, lang, selectedUsages],
@@ -61,7 +61,7 @@ export default () => {
     let nextSelectedUsages;
 
     if (tag === 'all') {
-      nextSelectedUsages = checked ? ['all'] : [];
+      nextSelectedUsages = ['all'];
     } else {
       nextSelectedUsages = checked
         ? [...selectedUsages.filter((t) => t !== 'all'), tag]

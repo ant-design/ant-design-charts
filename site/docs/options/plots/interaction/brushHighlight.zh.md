@@ -29,7 +29,7 @@ order: 4
 <img alt="example" src="https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*wICbS6qdoJMAAAAAAAAAAAAADmJ7AQ/original" width="640">
 
 ```js
-import { Scatter } from '@ant-design/plots';
+import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -109,7 +109,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 - `series: false`
 
 ```js | ob {  pin: false , autoMount: true }
-import { Line } from '@ant-design/plots';
+import { Line } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -143,7 +143,7 @@ createRoot(document.getElementById('container')).render(<DemoArea />);
 - `series: true`
 
 ```js | ob {  pin: false , autoMount: true }
-import { Line } from '@ant-design/plots';
+import { Line } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -240,7 +240,7 @@ createRoot(document.getElementById('container')).render(<DemoArea />);
 | mask[handleName]Cursor        | 鼠标样式。同 css 的鼠标样式                                                                                  | string                                  | `default` |      |
 
 ```js
-import { Scatter } from '@ant-design/plots';
+import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -342,7 +342,7 @@ const { width, height, ...rest } = options;
 <img src="https://github.com/antvis/G2/assets/49330279/d586fabe-4c34-4dfb-bffa-ef1a354b1333" width=640 alt="custom-brush"/>
 
 ```js
-import { Scatter } from '@ant-design/plots';
+import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -432,7 +432,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 有些交互会改变元素状态，我们可以通过配置元素状态的表现来改变交互的效果。
 
 ```js | ob { autoMount: true }
-import { Scatter } from '@ant-design/plots';
+import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

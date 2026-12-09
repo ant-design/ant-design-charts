@@ -28,7 +28,7 @@ order: 5
 <img alt="example" src="https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*liG4Rq7bzmwAAAAAAAAAAAAADmJ7AQ/original" width="640">
 
 ```js
-import { Scatter } from '@ant-design/plots';
+import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -201,7 +201,7 @@ chart.emit('brush:highlight', { data: { selection } });
 ### 多视图图表联动
 
 ```js | ob { autoMount: true }
-import { Area } from '@ant-design/plots';
+import { Area } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

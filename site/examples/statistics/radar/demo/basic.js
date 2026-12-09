@@ -1,4 +1,4 @@
-import { Radar } from '@ant-design/plots';
+import { Radar } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

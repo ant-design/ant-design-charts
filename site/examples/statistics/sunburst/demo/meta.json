@@ -7,40 +7,60 @@
     {
       "filename": "sunburst-default.js",
       "title": {
-        "zh": "旭日图",
-        "en": "Sunburst Chart"
+        "zh": "咖啡风味旭日图",
+        "en": "Coffee flavor sunburst"
+      },
+      "description": {
+        "zh": "从中心向外展示咖啡风味的分类层级。",
+        "en": "Show coffee flavor categories in rings from the center out."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*-aInRJfa4-8AAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "sunburst-label.js",
       "title": {
-        "zh": "旭日图带标签",
-        "en": "Sunburst Label Chart"
+        "zh": "旭日图扇区标签",
+        "en": "Sunburst slice labels"
+      },
+      "description": {
+        "zh": "在扇区内显示名称，隐藏放不下的标签。",
+        "en": "Name slices and hide labels that do not fit."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*GBxdT697NYQAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "sunburst-color.js",
       "title": {
-        "zh": "旭日图自定义颜色通道",
-        "en": "Sunburst ColorField Chart"
+        "zh": "旭日图分类配色",
+        "en": "Sunburst colors by category"
+      },
+      "description": {
+        "zh": "按标签分类为扇区分配颜色。",
+        "en": "Assign slice colors by category label."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*7L4tQ4F61ZkAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "sunburst-style.js",
       "title": {
-        "zh": "旭日图自定义样式",
-        "en": "Sunburst Style Chart"
+        "zh": "强调旭日图扇区",
+        "en": "Highlighted sunburst slices"
+      },
+      "description": {
+        "zh": "为指定分类设置醒目的填充色。",
+        "en": "Use a distinct fill to emphasize selected categories."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*BP7zQ6SMiKcAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "sunburst-interaction.js",
       "title": {
-        "zh": "旭日图交互配置",
-        "en": "Sunburst Interaction Config Chart"
+        "zh": "旭日图分类下钻",
+        "en": "Sunburst drill-down"
+      },
+      "description": {
+        "zh": "点击扇区查看子分类，沿路径返回上级。",
+        "en": "Click a slice to drill down and use breadcrumbs to go back."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*7C0NQK9_TfwAAAAAAAAAAAAADmJ7AQ/original"
     }

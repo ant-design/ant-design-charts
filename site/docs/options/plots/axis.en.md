@@ -265,7 +265,7 @@ Configure axis breaks for discontinuous data ranges.
 ## Example
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -327,4 +327,4 @@ const Demo = () => {
 createRoot(document.getElementById('container')).render(<Demo />);
 ```
 
-For more examples, see the [Chart Examples - Axis](/examples/component/axis/#axis-x) page.
+For another example of formatting tick labels, see [Column: Custom Axis Labels](/components/plots/column#example-column-label-text).

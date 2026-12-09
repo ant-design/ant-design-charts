@@ -7,32 +7,48 @@
     {
       "filename": "gauge.js",
       "title": {
-        "zh": "仪表盘",
-        "en": "Gauge Chart"
+        "zh": "得分仪表盘",
+        "en": "Score gauge"
+      },
+      "description": {
+        "zh": "用指针显示当前得分相对满分的位置。",
+        "en": "Show the current score against the maximum with a needle."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*hpjTRr6LM7IAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "gauge-color.js",
       "title": {
-        "zh": "自定义仪表盘颜色",
-        "en": "Gauge Chart"
+        "zh": "分段仪表盘",
+        "en": "Gauge with thresholds"
+      },
+      "description": {
+        "zh": "用不同颜色区分阈值区间。",
+        "en": "Color each threshold band separately."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*VSrGTYrM954AAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "custom-style.js",
       "title": {
-        "zh": "自定义仪表盘风格",
-        "en": "Custom Gauge Chart Style"
+        "zh": "渐变仪表盘",
+        "en": "Gradient gauge"
+      },
+      "description": {
+        "zh": "自定义仪表盘渐变、数值文本和指针样式。",
+        "en": "Customize the gauge gradient, text, and needle style."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*rEH1R622m88AAAAAQmAAAAgAemJ7AQ/fmt.avif"
     },
     {
       "filename": "custom-pointer.js",
       "title": {
-        "zh": "自定义指针",
-        "en": "Custom Pointer"
+        "zh": "自绘仪表盘指针",
+        "en": "Custom gauge needle"
+      },
+      "description": {
+        "zh": "用自绘路径替换默认指针。",
+        "en": "Replace the default needle with a custom path."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*F7gPRqPPXdgAAAAAQVAAAAgAemJ7AQ/fmt.webp"
     }

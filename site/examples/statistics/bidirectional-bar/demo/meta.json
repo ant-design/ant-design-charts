@@ -7,16 +7,24 @@
     {
       "filename": "basic.js",
       "title": {
-        "zh": "对称条形图",
-        "en": "Bidirectional Bar Chart"
+        "zh": "双向条形图",
+        "en": "Diverging bars"
+      },
+      "description": {
+        "zh": "按国家对比耕地总面积与转基因种植面积。",
+        "en": "Compare total and GMO cropland by country."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*19M9So-1OpoAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "layout.js",
       "title": {
-        "zh": "垂直对称条形图",
-        "en": "Vertical Bidirectional Bar Chart"
+        "zh": "纵向双向条形图",
+        "en": "Vertical diverging bars"
+      },
+      "description": {
+        "zh": "将两项耕地指标绘在同一基线两侧。",
+        "en": "Plot the two cropland measures on either side of a baseline."
       },
       "screenshot": "https://gw.alipayobjects.com/mdn/rms_d314dd/afts/img/A*dpEiSZht_1AAAAAAAAAAAAAAARQnAQ"
     }

@@ -1,4 +1,4 @@
-import { OrganizationChart, RCNode, type OrganizationChartOptions } from '@ant-design/graphs';
+import { OrganizationChart, RCNode, type OrganizationChartOptions } from '@ant-design/charts';
 import React, { useEffect, useState } from 'react';
 
 const { OrganizationChartNode } = RCNode;

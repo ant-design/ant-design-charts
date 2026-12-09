@@ -7,32 +7,48 @@
     {
       "filename": "interval-point.js",
       "title": {
-        "zh": "点标记的条形图",
-        "en": "Interval, Point Annotation"
+        "zh": "目标值标记",
+        "en": "Target ticks on bars"
+      },
+      "description": {
+        "zh": "用红色短线标记每个条形的参考值。",
+        "en": "Mark each bar's reference value with a red tick."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*ypE2SbuV6kwAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "line-badge.js",
       "title": {
-        "zh": "徽章标记的折线图",
-        "en": "Line, Badge Annotation"
+        "zh": "折线徽标",
+        "en": "Badges on lines"
+      },
+      "description": {
+        "zh": "在折线末端添加徽标，区分不同系列。",
+        "en": "Add badges at line ends to identify each series."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*INjOS7ExVzYAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "watermark.js",
       "title": {
-        "zh": "徽章水印",
-        "en": "Watermark"
+        "zh": "图表水印",
+        "en": "Chart watermark"
+      },
+      "description": {
+        "zh": "在图面叠加重复的斜向文字水印。",
+        "en": "Overlay repeated diagonal text on the chart."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*LA11Rqfk2Y4AAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "line.js",
       "title": {
-        "zh": "折标记",
-        "en": "Line Annotation"
+        "zh": "散点图参考线",
+        "en": "Scatter reference lines"
+      },
+      "description": {
+        "zh": "添加横纵参考线和文字，标出对比基准。",
+        "en": "Mark comparison thresholds with labeled reference lines."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*5KFfRr4Kk3UAAAAARhAAAAgAemJ7AQ/fmt.webp"
     }

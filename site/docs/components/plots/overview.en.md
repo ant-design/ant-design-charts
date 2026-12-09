@@ -50,4 +50,21 @@ Refer to the [Slider](/options/plots/slider) tutorial for more information.
 
 When the mouse hovers over a point, a tooltip appears showing information related to that point, such as its value and data units. The tooltip's content can also be dynamically specified using a formatting function.
 
-Refer to the [Tooltip](/options/plots/tooltip) tutorial for more information.  
+Refer to the [Tooltip](/options/plots/tooltip) tutorial for more information.
+
+## Chart Methods
+
+Use `onReady` to access the plot instance when it renders, or pass a React `ref` to the chart component. The plot's `chart` property exposes the underlying chart for event listeners. To export the plot, call `downloadImage()` or `toDataURL()` on the instance. To update the data, pass a new `data` prop or call `changeData(newData)` on the plot instance.
+
+## Chart Layout
+
+`margin` sets the space between the view boundary and the plot. `padding` reserves space inside the plot for components such as axes and legends. `inset` adds space between those components and the marks. Use `Top`, `Right`, `Bottom`, or `Left` suffixes to set individual sides. When `padding` is left at `auto`, the chart derives it from the size of its components.
+
+### Common Configuration
+
+| Option | Description |
+| --- | --- |
+| `autoFit` | Fits the chart to its container. |
+| `width`, `height` | Set the chart dimensions. |
+| `margin`, `padding`, `inset` | Set the spacing within the [chart layout](#chart-layout). |
+| `viewStyle` | Styles the view, plot, main, and content areas. See [View Style](/options/plots/style#view-style). |

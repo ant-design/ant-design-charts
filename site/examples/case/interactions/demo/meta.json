@@ -7,104 +7,156 @@
     {
       "filename": "link.js",
       "title": {
-        "zh": "图表联动",
-        "en": "Chart link"
+        "zh": "跨图表提示框联动",
+        "en": "Linked chart tooltips"
+      },
+      "description": {
+        "zh": "悬停任一图表，同步查看同一天的数据。",
+        "en": "Hover over either chart to see the same date in both."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*dBDRR43tju8AAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "tooltip.js",
       "title": {
-        "zh": "默认提示",
-        "en": "Default tooltip"
+        "zh": "默认显示提示框",
+        "en": "Tooltip on load"
+      },
+      "description": {
+        "zh": "图表绘制后，自动提示一个数据点。",
+        "en": "Show a tooltip for one data point after rendering."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*vqr9QrFDTEgAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "segmented-line.js",
       "title": {
-        "zh": "分段线",
-        "en": "Segmented line"
+        "zh": "分段折线图",
+        "en": "Segmented line chart"
+      },
+      "description": {
+        "zh": "为折线的不同区段设置不同样式。",
+        "en": "Give different sections of a line their own styles."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*wL0FRJvibpAAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "memo.js",
       "title": {
-        "zh": "防止重复渲染",
-        "en": "Memo"
+        "zh": "饼图减少重绘",
+        "en": "Memoized pie chart"
+      },
+      "description": {
+        "zh": "更新计数不重绘饼图，更新数据才重绘。",
+        "en": "Changing the count leaves the pie alone; new data redraws it."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*y2aySIowQlUAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "filter.js",
       "title": {
-        "zh": "图例过滤",
-        "en": "Legend filter"
+        "zh": "默认筛选降雨量",
+        "en": "Preset rainfall filter"
+      },
+      "description": {
+        "zh": "加载时通过图例筛选，只显示伦敦降雨量。",
+        "en": "Start with the legend filtered to London rainfall."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*2e6jSoEnW60AAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "change-data.js",
       "title": {
-        "zh": "数据更新",
-        "en": "Data update"
+        "zh": "饼图延迟载入",
+        "en": "Delayed pie data"
+      },
+      "description": {
+        "zh": "从空数据开始，载入后显示各分类占比。",
+        "en": "Start empty and show category shares when data arrives."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*0O5VR5z7zlgAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "custom-shape.js",
       "title": {
-        "zh": "自定义图形标记",
-        "en": "Custom shape"
+        "zh": "自定义柱顶标记",
+        "en": "Custom column caps"
+      },
+      "description": {
+        "zh": "用自定义形状标记柱子的顶部。",
+        "en": "Add custom shapes to the tops of columns."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*n4GESr9WhDQAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "default-selected.js",
       "title": {
-        "zh": "默认选中",
-        "en": "Default selected"
+        "zh": "默认选中柱子",
+        "en": "Preselected column"
+      },
+      "description": {
+        "zh": "图表加载时自动选中第一个分类。",
+        "en": "Select the first category when the chart loads."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*PKwaRJj4WNsAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "custom-color.js",
       "title": {
-        "zh": "自定义颜色",
-        "en": "Custom color"
+        "zh": "分类销售配色",
+        "en": "Sales colors by category"
+      },
+      "description": {
+        "zh": "为不同商品类别分配自定义颜色。",
+        "en": "Assign custom colors to product categories."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*n4wzQaprBt0AAAAAAAAAAAAAemJ7AQ/fmt.webp"
     },
     {
       "filename": "custom-single-color.js",
       "title": {
-        "zh": "自定义单个颜色",
-        "en": "Custom single color"
+        "zh": "单色销售条形图",
+        "en": "Single-color sales bars"
+      },
+      "description": {
+        "zh": "用统一颜色展示各商品类别的销量。",
+        "en": "Show sales by product category in one color."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*xOaPSo1iIAUAAAAAAAAAAAAAemJ7AQ/fmt.webp"
     },
     {
       "filename": "segmented-area.js",
       "title": {
-        "zh": "分段面积",
-        "en": "Segmented area"
+        "zh": "正负分色面积图",
+        "en": "Positive and negative areas"
+      },
+      "description": {
+        "zh": "以零为界，为正值和负值分别填色。",
+        "en": "Fill positive and negative values in different colors."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*BuR7R5myNyoAAAAAR3AAAAgAemJ7AQ/fmt.webp"
     },
     {
       "filename": "break.js",
       "title": {
-        "zh": "断轴",
-        "en": "Break axis"
+        "zh": "断轴柱状图",
+        "en": "Columns with an axis break"
+      },
+      "description": {
+        "zh": "跳过纵轴部分区间，让小值看得更清楚。",
+        "en": "Skip part of the value axis to make smaller values visible."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*4XzGRa_Zq0AAAAAAR3AAAAgAemJ7AQ/fmt.webp"
     },
     {
       "filename": "quadrants.js",
       "title": {
-        "zh": "象限",
-        "en": "Quadrants"
+        "zh": "象限散点图",
+        "en": "Quadrant scatter plot"
+      },
+      "description": {
+        "zh": "用背景色划分四个象限，比较各国指标。",
+        "en": "Use four shaded quadrants to compare country metrics."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*g8i_Ra_TBKkAAAAAQ3AAAAgAemJ7AQ/fmt.webp"
     }

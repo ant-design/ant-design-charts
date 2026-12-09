@@ -1,4 +1,4 @@
-import { IndentedTree, type IndentedTreeOptions, measureTextSize } from '@ant-design/graphs';
+import { IndentedTree, type IndentedTreeOptions, measureTextSize } from '@ant-design/charts';
 import React, { useEffect, useState } from 'react';
 
 const CustomNode = ({ text }: { text: string }) => {

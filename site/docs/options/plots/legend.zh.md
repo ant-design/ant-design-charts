@@ -309,7 +309,7 @@ Legend 组件的尺寸，用于 Ant Design Charts 内部布局计算和空间分
 - 对于水平布局图例（`position: 'top'` 或 `'bottom'`），控制图例的高度
 - 对于垂直布局图例（`position: 'left'` 或 `'right'`），控制图例的宽度
 
-手动配置会导致 Ant Design Charts 内部计算逻辑失效，需要自己配置 margin、padding、inset 等大小，详见[图表布局](/options/plots/core/chart/chart-component#图表布局)。除非需要定制化的场景，否则不建议配置。
+手动配置会导致 Ant Design Charts 内部计算逻辑失效，需要自己配置 margin、padding、inset 等大小，详见[图表布局](/components/plots/overview#图表布局)。除非需要定制化的场景，否则不建议配置。
 
 ### length
 
@@ -1364,7 +1364,7 @@ legend: {
 #### 使用图片
 
 ```js
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -1499,7 +1499,7 @@ function legendColor(chart) {
 绘制完图例项之后我们就应该给每个图例项通过 `item.onclick` 添加交互，收集当前选中的值，并且根据这个值去给图表的声明添加 Filter 转换，最后重新渲染图表。最后完整的实现如下：
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

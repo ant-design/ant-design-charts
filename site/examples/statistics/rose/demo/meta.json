@@ -7,40 +7,60 @@
     {
       "filename": "rose.js",
       "title": {
-        "zh": "南丁格尔玫瑰图",
-        "en": "Nightingale Rose Chart"
+        "zh": "分类玫瑰图",
+        "en": "Category rose chart"
+      },
+      "description": {
+        "zh": "用扇区半径比较各类别数值。",
+        "en": "Compare category values by sector radius."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*Tf0uTLRnoCEAAAAAQjAAAAgAemJ7AQ/fmt.webp"
     },
     {
       "filename": "rose-label.js",
       "title": {
-        "zh": "带标签南丁格尔玫瑰图",
-        "en": "Nightingale Rose Chart, Labeled"
+        "zh": "带标签的玫瑰图",
+        "en": "Labeled rose chart"
+      },
+      "description": {
+        "zh": "在扇区附近直接显示类别名称。",
+        "en": "Label each sector with its category name."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*wIgxSpFybFEAAAAAQhAAAAgAemJ7AQ/fmt.avif"
     },
     {
       "filename": "stacked-rose.js",
       "title": {
-        "zh": "堆积玫瑰图",
-        "en": "Stacked Rose Chart"
+        "zh": "堆叠人口玫瑰图",
+        "en": "Stacked population rose"
+      },
+      "description": {
+        "zh": "按年龄堆叠扇区，比较各地区人口构成。",
+        "en": "Stack age groups by region to compare population mix."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*Lv1oT5JCtrMAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "donut-rose.js",
       "title": {
-        "zh": "带交互的玫瑰图",
-        "en": "Interactive Rose Chart"
+        "zh": "环形玫瑰图",
+        "en": "Donut rose chart"
+      },
+      "description": {
+        "zh": "保留中央留白，按年份比较人口。",
+        "en": "Compare population by year around a center opening."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*FZtzRbGNkRMAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "wind-rose.js",
       "title": {
-        "zh": "风向图",
-        "en": "Wind Rose"
+        "zh": "风向与风速",
+        "en": "Wind rose chart"
+      },
+      "description": {
+        "zh": "按风向堆叠风速等级，展示频率分布。",
+        "en": "Stack wind speed bands by direction to show frequency."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*pu1LTrmzMyUAAAAAAAAAAAAADmJ7AQ/original"
     }

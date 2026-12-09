@@ -19,22 +19,7 @@ redirect_from:
 
 #### 依赖关系
 
-<table style="width:100%; margin: 0">
-  <tr>
-    <td>主包</td>
-    <td>子包/依赖</td>
-    <td>描述</td>
-  </tr>
-  <tr>
-    <td rowspan="2">@ant-design/charts</td>
-    <td>@ant-design/plots</td>
-    <td>统计图表</td>
-  </tr>
-  <tr>
-    <td>@ant-design/graphs</td>
-    <td>关系图</td>
-  </tr>
-</table>
+统计图表、关系图和地图组件都通过 `@ant-design/charts` 提供。
 
 #### 概览
 

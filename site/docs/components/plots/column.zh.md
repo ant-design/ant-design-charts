@@ -18,30 +18,35 @@ order: 1.1
 
 ### 基础用法
 
-<Playground path="/statistics/column/demo/column.js" rid="column-basic"></playground>
+```playground path="/statistics/column/demo/column.js" rid="column-basic"
+```
 
 ### 背景色
 
-<Playground path="/statistics/column/demo/background.js" rid="column-background"></playground>
+```playground path="/statistics/column/demo/background.js" rid="column-background"
+```
 
 ### 柱子颜色
 
 通过配置 `style.fill` 设置柱子颜色，也可以使用 `colorField` 结合 `scale.color.range: ['color1', 'color2', xx]` 实现。
 
-<Playground path="/statistics/column/demo/color.js" rid="column-color"></playground>
+```playground path="/statistics/column/demo/color.js" rid="column-color"
+```
 
 ### 分组柱状图
 
 通过 `group: true` 实现，可配置为对象调整分组间距离。
 
-<Playground path="/statistics/column/demo/group-padding.js" rid="column-group-padding"></playground>
+```playground path="/statistics/column/demo/group-padding.js" rid="column-group-padding"
+```
 
 
 ### 堆叠柱状图
 
 通过 `stack: true` 实现，并通过 `interaction.tooltip.render` 实现自定义提示。
 
-<Playground path="/statistics/column/demo/tooltip.js" rid="column-tooltip"></playground>
+```playground path="/statistics/column/demo/tooltip.js" rid="column-tooltip"
+```
 
 ### 转化率柱状图
 
@@ -57,11 +62,13 @@ conversionTag: {
 },
 ```
 
-<Playground path="/statistics/column/demo/conversion-tag.js" rid="column-conversion-tag"></playground>
+```playground path="/statistics/column/demo/conversion-tag.js" rid="column-conversion-tag"
+```
 
 ### 自定义轴标签
 
-<Playground path="/statistics/column/demo/label-text.js" rid="column-label-text"></playground>
+```playground path="/statistics/column/demo/label-text.js" rid="column-label-text"
+```
 
 ## 配置项
 
@@ -80,7 +87,7 @@ conversionTag: {
 | group | 柱状图是否分组 | boolean\|[Group](#group) | false |
 | percent | 堆叠状态下柱状图是否百分比展示 | boolean | false |
 | conversionTag | 转化率配置 | [conversionTag](#conversiontag) | - |
-| markBackground | 元素背景配置，和配置柱子无区别，可以看做是放置于底层的 Column 组件，需要配置 `scale.y.domain` 才能生效 | [MarkBackground](#markBackground) | - |
+| markBackground | 元素背景配置，和配置柱子无区别，可以看做是放置于底层的 Column 组件，需要配置 `scale.y.domain` 才能生效 | [MarkBackground](#markbackground) | - |
 | title | 用于指定图表的标题内容，详见[标题](/options/plots/title) | object（可选） | - |
 | axis | 用于建立数据与视觉位置的映射关系，详见[坐标轴](/options/plots/axis) | object（可选） | - |
 | legend | 图表的辅助元素，使用颜色、大小、形状区分不同的数据类型，用于图表中数据的筛选，详见[图例](/options/plots/legend) | object（可选） | - |

@@ -54,15 +54,18 @@ p12         p11           p13
 
 ### 基础用法
 
-<Playground path="/statistics/box/demo/basic.js" rid="box-basic"></playground>
+```playground path="/statistics/box/demo/basic.js" rid="box-basic"
+```
 
 ### 颜色映射
 
-<Playground path="/statistics/box/demo/box.js" rid="box-box"></playground>
+```playground path="/statistics/box/demo/box.js" rid="box-box"
+```
 
 ### 分组箱线图
 
-<Playground path="/statistics/box/demo/grouped-box.js" rid="box-grouped"></playground>
+```playground path="/statistics/box/demo/grouped-box.js" rid="box-grouped"
+```
 
 ### 高阶标记
 
@@ -75,15 +78,18 @@ p12         p11           p13
 
 因此，`box` 更适用于后端对超大数据进行计算和统计之后的可视化展示，而 `boxplot` 更适合用于前端数据的探索和分析过程。
 
-<Playground path="/statistics/box/demo/boxplot-no-outlier.js" rid="boxplot-no-outlier"></playground>
+```playground path="/statistics/box/demo/boxplot-no-outlier.js" rid="boxplot-no-outlier"
+```
 
 ### 预处理箱线图 tooltip 配置
 
-<Playground path="/statistics/box/demo/box-tooltip.js" rid="box-tooltip"></playground>
+```playground path="/statistics/box/demo/box-tooltip.js" rid="box-tooltip"
+```
 
 ### 径向箱线图
 
-<Playground path="/statistics/box/demo/polar-box.js" rid="box-polar"></playground>
+```playground path="/statistics/box/demo/polar-box.js" rid="box-polar"
+```
 
 ## 配置项
 

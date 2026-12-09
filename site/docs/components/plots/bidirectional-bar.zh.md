@@ -25,11 +25,13 @@ order: 10
 
 ### 基础用法
 
-<Playground path="/statistics/bidirectional-bar/demo/basic.js" rid="bidirectional-bar-basic"></playground>
+```playground path="/statistics/bidirectional-bar/demo/basic.js" rid="bidirectional-bar-basic"
+```
 
 ### 垂直对称条形图
 
-<Playground path="/statistics/bidirectional-bar/demo/layout.js" rid="bidirectional-bar-layout"></playground>
+```playground path="/statistics/bidirectional-bar/demo/layout.js" rid="bidirectional-bar-layout"
+```
 
 ## 配置项
 

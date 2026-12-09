@@ -7,24 +7,36 @@
     {
       "filename": "binx.js",
       "title": {
-        "zh": "直方图",
-        "en": "Histogram"
+        "zh": "失业率直方图",
+        "en": "Unemployment histogram"
+      },
+      "description": {
+        "zh": "按失业率分箱，查看各区间的频数。",
+        "en": "Bin unemployment rates to show their frequency."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*yTCIRruhfOoAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "binx-color.js",
       "title": {
-        "zh": "颜色分类直方图",
-        "en": "Histogram with Color"
+        "zh": "分组体重直方图",
+        "en": "Weight histogram by sex"
+      },
+      "description": {
+        "zh": "按体重分箱，并用颜色区分运动员性别。",
+        "en": "Bin athlete weights and distinguish sexes by color."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*sk8XRJTkuwYAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "binWidth.js",
       "title": {
-        "zh": "直方图范围刻度",
-        "en": "Bin histogram plot"
+        "zh": "自定义直方图组距",
+        "en": "Custom histogram bin width"
+      },
+      "description": {
+        "zh": "指定分箱宽度，控制每根柱覆盖的区间。",
+        "en": "Set how wide a value range each bin covers."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*3Q40QKcUIfIAAAAAAAAAAAAADmJ7AQ/original"
     }

@@ -16,7 +16,7 @@ order: 2
 ### 映射效果示意图
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -85,7 +85,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 ### 散点图
 
 ```js | ob { autoMount: true }
-import { Scatter } from '@ant-design/plots';
+import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -113,7 +113,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 ### 色块图
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

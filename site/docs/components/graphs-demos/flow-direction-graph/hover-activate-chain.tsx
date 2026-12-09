@@ -1,4 +1,4 @@
-import { FlowDirectionGraph, type FlowDirectionGraphOptions } from '@ant-design/graphs';
+import { FlowDirectionGraph, type FlowDirectionGraphOptions } from '@ant-design/charts';
 import React from 'react';
 
 const blue = 'rgba(99, 149, 250, 1)';

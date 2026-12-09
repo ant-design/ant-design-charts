@@ -139,7 +139,7 @@ ordinal 比例尺提供了以下配置选项：
 下面是一个使用 ordinal 比例尺将分类数据映射到颜色的基础示例：
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -179,7 +179,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 下面的示例展示了一个基本的分类数据可视化：
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -230,7 +230,7 @@ scale: {
 以下是一个使用 Ant Design Charts 声明式语法（Ant Design ChartsSpec）配置 ordinal 比例尺的完整示例：
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

@@ -10,7 +10,7 @@ order: 3
 将事物或现象分解成树枝状结构，来系统地展示其构成关系或内在逻辑关系。
 
 ```js
-import { Dendrogram } from '@ant-design/graphs';
+import { Dendrogram } from '@ant-design/charts';
 ```
 
 ## 何时使用

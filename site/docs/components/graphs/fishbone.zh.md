@@ -10,7 +10,7 @@ order: 2
 鱼骨图，又名石川图，用于系统地分析问题根本原因的图表工具，通过将问题分解为多个因素，帮助识别和解决问题。
 
 ```js
-import { Fishbone } from '@ant-design/graphs';
+import { Fishbone } from '@ant-design/charts';
 ```
 
 ## 何时使用

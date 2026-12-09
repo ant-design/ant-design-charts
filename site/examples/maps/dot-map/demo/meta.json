@@ -1,0 +1,30 @@
+{
+  "title": {
+    "zh": "散点地图",
+    "en": "Dot Map"
+  },
+  "demos": [
+    {
+      "filename": "table.js",
+      "title": {
+        "zh": "七普人口气泡图",
+        "en": "Population bubbles from the 2020 census"
+      },
+      "description": {
+        "zh": "以部分省级地区的省会或首府定位，圆点大小表示常住人口。",
+        "en": "Place selected provincial records at their capitals and size bubbles by resident population."
+      }
+    },
+    {
+      "filename": "amap.js",
+      "title": {
+        "zh": "西湖经典景点",
+        "en": "West Lake landmarks"
+      },
+      "description": {
+        "zh": "在高德底图上标出断桥、三潭印月等景点，点击圆点查看名称。",
+        "en": "Plot landmarks such as Broken Bridge and Three Pools Mirroring the Moon on AMap."
+      }
+    }
+  ]
+}

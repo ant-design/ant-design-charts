@@ -1,4 +1,4 @@
-import { MindMap, type MindMapOptions, measureTextSize } from '@ant-design/graphs';
+import { MindMap, type MindMapOptions, measureTextSize } from '@ant-design/charts';
 import React from 'react';
 
 const data = {

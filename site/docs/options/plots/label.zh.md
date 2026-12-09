@@ -39,7 +39,7 @@ Ant Design Charts 中**数据标签（Label）** 是给图表添加标注的手�
 每一个标记都可以有多个标签，下面是一个简单的例子：
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -89,7 +89,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 `label` 标签文本元素内容配置
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -148,7 +148,7 @@ type RenderFunc = (text: string, datum: object, index: number, {channel: Record<
 - `function` - 自定义选择器
 
 ```js | ob { autoMount: true }
-import { Line } from '@ant-design/plots';
+import { Line } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -232,7 +232,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 ##### 问题案例
 
 ```js | ob {  pin: false, autoMount: true }
-import { Line } from '@ant-design/plots';
+import { Line } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -262,7 +262,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 ##### 配置 `overlapDodgeY` 转化标签
 
 ```js | ob { autoMount: true }
-import { Line } from '@ant-design/plots';
+import { Line } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -304,7 +304,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 当部分图形颜色和标签颜色接近时，会出现看不清的问题。
 
 ```js | ob {  pin: false, autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -337,7 +337,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 对不明显的 `label` 标签 颜色进行优化
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -379,7 +379,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 下面示例中 label 颜色与背景柱形区分明显，但溢出部分可读性又非常差。
 
 ```js | ob {  pin: false, autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -424,7 +424,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 对溢出后可读性差的 `label` 标签添加描边进行优化
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -500,7 +500,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 当部分图形颜色和标签颜色接近时，会出现看不清的问题。
 
 ```js | ob {  pin: false, autoMount: true }
-import { Line } from '@ant-design/plots';
+import { Line } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -532,7 +532,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 对不明显的 `label` 标签 颜色进行优化
 
 ```js | ob { autoMount: true }
-import { Line } from '@ant-design/plots';
+import { Line } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -581,7 +581,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 `label` 标签会超出图表，超出的部分会被截断。
 
 ```js | ob {  pin: false, autoMount: true }
-import { Line } from '@ant-design/plots';
+import { Line } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -613,7 +613,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 <img alt="chart-component" src="https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*tFaaTbBg-_cAAAAAAAAAAAAAemJ7AQ/original" width=900/>
 
 ```js | ob { autoMount: true }
-import { Line } from '@ant-design/plots';
+import { Line } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -645,7 +645,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 使用 `bounds: 'main'` 配置，在标签超出主区域（不包含 margin 和 padding）时就会进行调整。
 
 ```js | ob { autoMount: true }
-import { Line } from '@ant-design/plots';
+import { Line } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -679,14 +679,14 @@ createRoot(document.getElementById('container')).render(<Demo />);
 
 #### 非笛卡尔坐标系下
 
-支持 `outside`, `inside` 两种。见 [饼图/环形图](/zh/examples/general/pie/#donut-base)。
+支持 `outside` 和 `inside` 两种位置。见[饼图：调整标签位置](/components/plots/pie#example-pie-outer-label)。
 
 | position   | 用途                                                    | 使用前                                                                                                              | 使用后                                                                                                      |
 | ---------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | `spider`   | 调整标签沿坐标轴边沿两端对齐，适用于 polar 坐标系       | ![without-spider](https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*zadTTJI2nOEAAAAAAAAAAAAADmJ7AQ/original)   | ![spider](https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*gC20SLxWVicAAAAAAAAAAAAADmJ7AQ/original)   |
 | `surround` | 调整标签环形环绕做坐标系，适用于 polar 坐标系下的玫瑰图 | ![without-surround](https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*Cx8zT7vT5bUAAAAAAAAAAAAADmJ7AQ/original) | ![surround](https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*lRJqTLldgRYAAAAAAAAAAAAADmJ7AQ/original) |
 
-此外，针对面积图提供特殊 `area`，见 [面积图特殊标签](/zh/examples/general/area/#label)。针对 radial 类型的图标，增加了 `spider`、`surround` 两种类型。
+面积图还支持 `position: 'area'`，用于把标签放在面积区域内。
 
 | position | 用途                                                   | 使用前                                                                                                       | 使用后                                                                                                  |
 | -------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
@@ -779,7 +779,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 | connectorDistance  | 连接线和文本的间距   | _number_            | -      |      |
 
 ```js | ob { autoMount: true }
-import { Pie } from '@ant-design/plots';
+import { Pie } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -834,7 +834,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 | backgroundLineWidth | 背景描边宽度     | _number_            | -      |      |
 
 ```js | ob { autoMount: true }
-import { Pie } from '@ant-design/plots';
+import { Pie } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

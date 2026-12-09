@@ -1,0 +1,47 @@
+:root {
+  --content-width: 1280px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --header-height: clamp(68px, 5.83vw, 84px);
+  --radius: 4px;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --background: #101011;
+  --surface: #171718;
+  --raised: #242329;
+  --raised-hover: #332f41;
+  --text: #f2f2ef;
+  --muted: #b6b7b3;
+  --border: #323234;
+  --accent: #afa4ff;
+  --accent-hover: #c3baff;
+  --on-accent: #171326;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-page {
+  --background: #fff;
+  --surface: #f7f9fc;
+  --raised: #eaf0f9;
+  --raised-hover: #dfebfb;
+  --text: #162135;
+  --muted: #4d5b70;
+  --border: #dfe6ef;
+  --accent: #234fbe;
+  --accent-hover: #193e9d;
+  --on-accent: #fff;
+  --hero-background: #f8fbff;
+}
+
+.inner-page {
+  --header-height: 72px;
+  --background: #fff;
+  --surface: #fafafa;
+  --raised: #f2f2f5;
+  --raised-hover: #eeebfc;
+  --text: #18181b;
+  --muted: #5f5f6b;
+  --border: #e4e4e7;
+  --accent: #5141b5;
+  --accent-hover: #433499;
+  --on-accent: #fff;
+}

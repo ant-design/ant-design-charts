@@ -7,40 +7,60 @@
     {
       "filename": "basic.js",
       "title": {
-        "zh": "基础雷达图",
-        "en": "Basic Radar"
+        "zh": "星标数雷达图",
+        "en": "Star count radar"
+      },
+      "description": {
+        "zh": "用多个径向轴比较项目的星标数。",
+        "en": "Compare project star counts on radial axes."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*4hmoSL4PlgsAAAAAQkAAAAgAemJ7AQ/fmt.avif"
     },
     {
       "filename": "grid.js",
       "title": {
-        "zh": "带网格",
-        "en": "Grid Radar"
+        "zh": "多边形网格雷达图",
+        "en": "Radar with polygon grid"
+      },
+      "description": {
+        "zh": "用多边形网格辅助对照各维度得分。",
+        "en": "Use a polygon grid to compare scores across axes."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*KSGXSr7E-2IAAAAAQ2AAAAgAemJ7AQ/fmt.webp"
     },
     {
       "filename": "background.js",
       "title": {
-        "zh": "带底色",
-        "en": "Background Radar"
+        "zh": "分层底色雷达图",
+        "en": "Radar with shaded bands"
+      },
+      "description": {
+        "zh": "交替填充网格层，便于读出分数范围。",
+        "en": "Shade alternating grid bands to clarify score ranges."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*I7RoR7ma9tUAAAAARDAAAAgAemJ7AQ/fmt.webp"
     },
     {
       "filename": "radar.js",
       "title": {
-        "zh": "雷达图(一般极坐标 polar)",
-        "en": "Radar (coordinate polar)"
+        "zh": "平滑雷达图",
+        "en": "Smoothed radar"
+      },
+      "description": {
+        "zh": "用平滑轮廓和半透明填充比较两组得分。",
+        "en": "Compare two sets of scores with smooth, translucent shapes."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*6QupRa5exboAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "area-radial.js",
       "title": {
-        "zh": "径向雷达图",
-        "en": "Radial Radar Chart"
+        "zh": "季节气温径向图",
+        "en": "Radial temperature chart"
+      },
+      "description": {
+        "zh": "将日均气温沿圆周排列，显示季节变化。",
+        "en": "Wrap daily average temperatures around the calendar."
       },
       "screenshot": "https://mdn.alipayobjects.com/mdn/huamei_qa8qxu/afts/img/A*-m-2QolJUt0AAAAAAAAAAAAADmJ7AQ"
     }

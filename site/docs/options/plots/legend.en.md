@@ -244,7 +244,7 @@ Here are some common legend layout requirements and their configuration methods:
 - For horizontal layout legends (`position: 'top'` or `'bottom'`), controls the legend width
 - For vertical layout legends (`position: 'left'` or `'right'`), controls the legend height
 
-Manual configuration will cause Ant Design Charts internal calculation logic to fail, requiring you to configure margin, padding, inset, etc. yourself. See [Chart Layout](/options/plots/core/chart/chart-component#图表布局). Not recommended for configuration unless customization scenarios are needed.
+Manual configuration overrides automatic sizing, so you may need to set the margin, padding, and inset yourself. See [Chart Layout](/components/plots/overview#chart-layout). Only use manual sizing when you need a custom layout.
 
 ### maxRows and maxCols
 

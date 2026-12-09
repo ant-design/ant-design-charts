@@ -18,17 +18,20 @@ order: 1.2
 
 ### 基础用法
 
-<Playground path="/statistics/bar/demo/bar.js" rid="bar-basic"></playground>
+```playground path="/statistics/bar/demo/bar.js" rid="bar-basic"
+```
 
 ### 背景色
 
-<Playground path="/statistics/bar/demo/background.js" rid="bar-background"></playground>
+```playground path="/statistics/bar/demo/background.js" rid="bar-background"
+```
 
 ### 分组条形图
 
 通过 `group: true` 实现，可配置为对象调整分组间距离。
 
-<Playground path="/statistics/bar/demo/group.js" rid="bar-group"></playground>
+```playground path="/statistics/bar/demo/group.js" rid="bar-group"
+```
 
 ### 转化率条形图
 
@@ -44,17 +47,20 @@ conversionTag: {
 },
 ```
 
-<Playground path="/statistics/bar/demo/conversion-tag.js" rid="bar-conversion-tag"></playground>
+```playground path="/statistics/bar/demo/conversion-tag.js" rid="bar-conversion-tag"
+```
 
 ### 反射条形图
 
-<Playground path="/statistics/bar/demo/reflect.js" rid="bar-reflect"></playground>
+```playground path="/statistics/bar/demo/reflect.js" rid="bar-reflect"
+```
 
 ### 甘特图
 
 通过 `group: true` 实现，可配置为对象调整分组间距离。
 
-<Playground path="/statistics/bar/demo/gantt.js" rid="bar-gantt"></playground>
+```playground path="/statistics/bar/demo/gantt.js" rid="bar-gantt"
+```
 
 ## 配置项
 
@@ -73,7 +79,7 @@ conversionTag: {
 | group | 条形图是否分组 | boolean\|[Group](#group) | false |
 | percent | 堆叠状态下条形图是否百分比展示 | boolean | false |
 | conversionTag | 转化率配置 | [conversionTag](#conversiontag) | - |
-| markBackground | 元素背景配置，和配置柱子无区别，可以看做是放置于底层的 bar 组件，需要配置 `scale.y.domain` 才能生效 | [MarkBackground](#markBackground) | - |
+| markBackground | 元素背景配置，和配置柱子无区别，可以看做是放置于底层的 bar 组件，需要配置 `scale.y.domain` 才能生效 | [MarkBackground](#markbackground) | - |
 | title | 用于指定图表的标题内容，详见[标题](/options/plots/title) | object（可选） | - |
 | axis | 用于建立数据与视觉位置的映射关系，详见[坐标轴](/options/plots/axis) | object（可选） | - |
 | legend | 图表的辅助元素，使用颜色、大小、形状区分不同的数据类型，用于图表中数据的筛选，详见[图例](/options/plots/legend) | object（可选） | - |

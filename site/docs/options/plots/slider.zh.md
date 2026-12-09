@@ -319,7 +319,7 @@ Ant Design Charts 中**缩略轴（Slider）** 可以用于过滤数据，让用
 | valuechange | 选区发生变化时触发，通过事件监听 | `({detail: { value: any; }}) => void` |
 
 ```js | ob { autoMount: true }
-import { Line } from '@ant-design/plots';
+import { Line } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

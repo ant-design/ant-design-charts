@@ -22,23 +22,28 @@ order: 10
 
 ### 基础用法
 
-<Playground path="/statistics/radar/demo/basic.js" rid="radar-basic"></playground>
+```playground path="/statistics/radar/demo/basic.js" rid="radar-basic"
+```
 
 ### 带网格
 
-<Playground path="/statistics/radar/demo/grid.js" rid="radar-grid"></playground>
+```playground path="/statistics/radar/demo/grid.js" rid="radar-grid"
+```
 
 ### 带底色
 
-<Playground path="/statistics/radar/demo/background.js" rid="radar-background"></playground>
+```playground path="/statistics/radar/demo/background.js" rid="radar-background"
+```
 
 ### 平滑曲线
 
-<Playground path="/statistics/radar/demo/radar.js" rid="radar-radar"></playground>
+```playground path="/statistics/radar/demo/radar.js" rid="radar-radar"
+```
 
 ### 径向雷达图
 
-<Playground path="/statistics/radar/demo/area-radial.js" rid="radar-area-radial"></playground>
+```playground path="/statistics/radar/demo/area-radial.js" rid="radar-area-radial"
+```
 
 ## 配置项
 

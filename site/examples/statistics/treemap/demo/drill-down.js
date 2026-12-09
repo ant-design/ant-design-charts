@@ -1,4 +1,4 @@
-import { Treemap } from '@ant-design/plots';
+import { Treemap } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

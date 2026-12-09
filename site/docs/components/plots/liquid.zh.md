@@ -21,19 +21,23 @@ order: 9
 
 ### 基础用法
 
-<Playground path="/statistics/liquid/demo/liquid.js" rid="liquid-basic"></playground>
+```playground path="/statistics/liquid/demo/liquid.js" rid="liquid-basic"
+```
 
 ### 水滴形状
 
-<Playground path="/statistics/liquid/demo/liquid-pin.js" rid="liquid-pin"></playground>
+```playground path="/statistics/liquid/demo/liquid-pin.js" rid="liquid-pin"
+```
 
 ### 带背景
 
-<Playground path="/statistics/liquid/demo/liquid-background.js" rid="liquid-background"></playground>
+```playground path="/statistics/liquid/demo/liquid-background.js" rid="liquid-background"
+```
 
 ### 自定义形状
 
-<Playground path="/statistics/liquid/demo/liquid-custom-shape.js" rid="liquid-custom-shape"></playground>
+```playground path="/statistics/liquid/demo/liquid-custom-shape.js" rid="liquid-custom-shape"
+```
 
 ## 配置项
 

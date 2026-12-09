@@ -1,4 +1,4 @@
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React, { useEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 

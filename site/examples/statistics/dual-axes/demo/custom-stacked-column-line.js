@@ -1,4 +1,4 @@
-import { DualAxes } from '@ant-design/plots';
+import { DualAxes } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -44,7 +44,6 @@ const DemoDualAxes = () => {
         label: { position: 'inside' },
         scale: { y: { domainMax: 1200 } },
         interaction: {
-          elementHighlight: true,
           elementHighlight: { background: true },
         },
       },

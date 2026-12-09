@@ -195,7 +195,7 @@ chart.emit('brushAxis:remove', {});
 ### 平行坐标系框选高亮
 
 ```js | ob { autoMount: true }
-import { Line } from '@ant-design/plots';
+import { Line } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -286,7 +286,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 ### 自定义手柄样式
 
 ```js | ob { autoMount: true }
-import { Scatter } from '@ant-design/plots';
+import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

@@ -29,7 +29,7 @@ linear 比例尺常规用于将数据映射到归一化坐标上。这个例子�
 不仅可以在数据类型为连续数值数据时使用，也可以在需要保持数据比例关系中使用。
 
 ```ts
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -91,7 +91,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 ## 示例
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

@@ -10,7 +10,7 @@ order: 2
 An indented tree is used to represent hierarchical data, displaying parent-child relationships through indentation.
 
 ```js
-import { IndentedTree } from '@ant-design/graphs';
+import { IndentedTree } from '@ant-design/charts';
 ```
 
 ## When to Use

@@ -1,4 +1,4 @@
-import { Dendrogram, G6 } from '@ant-design/graphs';
+import { Dendrogram, G6 } from '@ant-design/charts';
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 

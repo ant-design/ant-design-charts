@@ -18,13 +18,15 @@ order: 5
 
 ### 基础用法
 
-<Playground path="/statistics/wordCloud/demo/wordCloud.js" rid="word-cloud-basic"></playground>
+```playground path="/statistics/wordCloud/demo/wordCloud.js" rid="word-cloud-basic"
+```
 
 ### 根据背景图进行布局
 
 可以使用图表路径或图片 base64 数据。
 
-<Playground path="/statistics/wordCloud/demo/wordCloud-image.js" rid="word-cloud-image"></playground>
+```playground path="/statistics/wordCloud/demo/wordCloud-image.js" rid="word-cloud-image"
+```
 
 
 ## 配置项

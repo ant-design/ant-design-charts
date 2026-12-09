@@ -7,24 +7,36 @@
     {
       "filename": "circlePacking.js",
       "title": {
-        "zh": "基础捆绑图",
-        "en": "CirclePacking Chart"
+        "zh": "圆形打包图",
+        "en": "Circle packing"
+      },
+      "description": {
+        "zh": "用嵌套圆表示层级，用圆大小表示数值。",
+        "en": "Use nested circles for hierarchy and size for value."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*ZMEHT7WqQmIAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "circlePackingLabel.js",
       "title": {
-        "zh": "捆绑图 - 显示Label",
-        "en": "CirclePacking Chart With Label"
+        "zh": "圆内标签",
+        "en": "Circle packing labels"
+      },
+      "description": {
+        "zh": "在圆内显示名称，并隐藏放不下的标签。",
+        "en": "Name circles and hide labels that do not fit."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*epG0TaxEVTsAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "circlePackingPadding.js",
       "title": {
-        "zh": "捆绑图 - 自定义padding距离",
-        "en": "Custom Padding Distance For CirclePacking Chart"
+        "zh": "圆形打包间距",
+        "en": "Circle packing spacing"
+      },
+      "description": {
+        "zh": "调整圆之间的留白，让层级更清晰。",
+        "en": "Adjust the space between circles to clarify the hierarchy."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*_4mJRL2Izd8AAAAAAAAAAAAADmJ7AQ/original"
     }

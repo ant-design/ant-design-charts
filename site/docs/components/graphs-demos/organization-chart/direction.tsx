@@ -1,4 +1,4 @@
-import { OrganizationChart, type OrganizationChartOptions } from '@ant-design/graphs';
+import { OrganizationChart, type OrganizationChartOptions } from '@ant-design/charts';
 import { Divider, Radio } from 'antd';
 import React, { useEffect, useState } from 'react';
 

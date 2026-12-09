@@ -10,7 +10,7 @@ order: 2
 ### 映射效果举例
 
 ```js | ob { autoMount: true }
-import { Scatter } from '@ant-design/plots';
+import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -76,7 +76,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 以下示例展示如何用 quantile 比例尺将薪资数据分为三组并映射为不同颜色：
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

@@ -90,7 +90,7 @@ export const ChartLoading = ({ loadingTemplate, theme = 'light', loading }: Char
   const { container = {}, icon = {} } = typeof loading === 'object' ? loading : {};
 
   React.useEffect(() => {
-    if (!loadingTemplate && shadow.current) {
+    if (!loadingTemplate && shadow.current && !shadow.current.shadowRoot) {
       shadowLoading(shadow.current, icon);
     }
   }, []);

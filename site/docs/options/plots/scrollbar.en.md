@@ -10,7 +10,7 @@ In Ant Design Charts, **Scrollbar** can be used to filter data and can be bound 
 When to use: Whether content exceeds the display area depends on the amount of content and the size of the display area. When the content to be displayed exceeds the size of the display area in the vertical direction, a vertical scrollbar should be used to control the displayed portion. The same principle applies to horizontal scrollbars.
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -89,7 +89,7 @@ Scrollbars can also be configured at the View level. Scrollbars have inheritance
 | style      | Scrollbar style configuration, all styles can be configured directly            | [style](#style) |               |          |
 
 ```js | ob { autoMount: true }
-import { Area } from '@ant-design/plots';
+import { Area } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 

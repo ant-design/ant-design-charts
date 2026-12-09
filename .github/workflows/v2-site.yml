@@ -19,10 +19,10 @@ jobs:
           fetch-depth: 0
       - name: Switch to site branch
         run: git checkout -b gh-pages
-      - name: Use Node.js 20
+      - name: Use Node.js 24
         uses: actions/setup-node@v3
         with:
-          node-version: 20
+          node-version: 24
       - name: install pnpm
         run: npm i pnpm@latest -g
       - name: Setup npmrc
@@ -37,11 +37,9 @@ jobs:
       - name: setup pnpm config
         run: pnpm config set store-dir $PNPM_STORE
       - name: install dependencies
-        run: pnpm install
+        run: pnpm install --ignore-scripts
       - name: build site
-        run: |
-          pnpm run build:lib
-          pnpm run build:site
+        run: pnpm run build:site
       - name: copy and delete files
         run: |
           find . -maxdepth 1 -type f -exec rm -f {} \;

@@ -2,7 +2,7 @@
   "name": "charts",
   "private": true,
   "scripts": {
-    "start": "pnpm run build:lib && pnpm -r --stream --filter=./site run start",
+    "start": "pnpm -r --stream --filter=./site run start",
     "test": "pnpm -r --stream --filter=./packages/* run test",
     "test:e2e": "pnpm exec playwright test",
     "lint": "pnpm -r --stream --filter=./packages/* run lint",

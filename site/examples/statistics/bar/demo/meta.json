@@ -7,48 +7,72 @@
     {
       "filename": "bar.js",
       "title": {
-        "zh": "柱形图",
-        "en": "Bar Chart"
+        "zh": "字母频率条形图",
+        "en": "Letter frequency bars"
+      },
+      "description": {
+        "zh": "用水平条长比较不同字母的出现频率。",
+        "en": "Compare letter frequencies with horizontal bars."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*eU1cRqm_fPAAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "shape.js",
       "title": {
-        "zh": "自定义条形图 shape",
-        "en": "Customize shape of bar plot"
+        "zh": "空心条形图",
+        "en": "Hollow bars"
+      },
+      "description": {
+        "zh": "只绘制条形轮廓，比较各年数值。",
+        "en": "Compare yearly values with outlined bars."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*hB17Sq7hyuMAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "stacked.js",
       "title": {
-        "zh": "堆叠条形图",
-        "en": "Stacked Bar Chart"
+        "zh": "堆叠人口条形图",
+        "en": "Stacked population bars"
+      },
+      "description": {
+        "zh": "按年龄堆叠各州人口，显示总量和构成。",
+        "en": "Stack age groups to show each state's population and mix."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*LJi6RaswKdkAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "reflect.js",
       "title": {
-        "zh": "反射条形图",
-        "en": "Reflected Bar Chart"
+        "zh": "带倒影的条形图",
+        "en": "Bars with reflections"
+      },
+      "description": {
+        "zh": "为销售条形添加镜像倒影。",
+        "en": "Add a mirrored reflection to sales bars."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*Ah0RRpZkOiAAAAAAQyAAAAgAemJ7AQ/fmt.webp"
     },
     {
       "filename": "normalized-stacked.js",
       "title": {
-        "zh": "归一化条形图",
-        "en": "Normalized Bar Chart"
+        "zh": "百分比堆叠条形图",
+        "en": "100% stacked bars"
+      },
+      "description": {
+        "zh": "把各州总人口归一为 100%，比较年龄构成。",
+        "en": "Compare age shares with bars normalized to 100%."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*K_YBQ7TmxkQAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "background.js",
       "title": {
-        "zh": "背景条形图",
-        "en": "Background Bar Chart"
+        "zh": "带背景的条形图",
+        "en": "Bars with tracks"
+      },
+      "description": {
+        "zh": "用等长背景衬托实际值和完成比例。",
+        "en": "Show actual values and completion against equal tracks."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*oDkdRodUnXwAAAAAAAAAAAAADmJ7AQ/original"
     },
@@ -56,23 +80,35 @@
       "filename": "group.js",
       "title": {
         "zh": "分组条形图",
-        "en": "Grouped Bar Chart"
+        "en": "Grouped bars"
+      },
+      "description": {
+        "zh": "按星期并排展示两个系列的数值。",
+        "en": "Compare two series side by side for each weekday."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*g98_Sq4L9pYAAAAAQwAAAAgAemJ7AQ/fmt.avif"
     },
     {
       "filename": "gantt.js",
       "title": {
-        "zh": "甘特图",
-        "en": "Gantt Chart"
+        "zh": "任务时间区间",
+        "en": "Task Gantt chart"
+      },
+      "description": {
+        "zh": "用横条标出每项任务的起止时间。",
+        "en": "Show each task's start and end with a horizontal bar."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*y260TK0A4UQAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "conversion-tag.js",
       "title": {
-        "zh": "转化率条形图",
-        "en": "Conversion Rate Bar Chart"
+        "zh": "条形图转化率",
+        "en": "Bar conversion labels"
+      },
+      "description": {
+        "zh": "在相邻条形间标出各步骤的转化率。",
+        "en": "Label conversion rates between consecutive bars."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*_z66TaKARl0AAAAAQmAAAAgAemJ7AQ/fmt.webp"
     }

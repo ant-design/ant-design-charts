@@ -20,50 +20,10 @@ order: 8
 
 ### 2、打包文件过大，如何按需加载
 
-方案 1：从 es 引入
+从 `@ant-design/charts` 按名称导入组件。生产构建时保留 ES Module 的 `import` / `export` 语法，让打包工具通过 tree shaking 去掉未使用的导出。
 
-从对应子包里面引入
-
-```ts
-// 统计图表
-import Line from '@ant-design/plots/es/components/line';
-```
-
-方案 2： 开启 sideEffects
-
-开启 webpack sideEffcets 配置，webpack 4+ 默认应该是开启的。
-
-```ts
-{
-  optimization: {
-     sideEffects: true,
-  }
-}
-```
-
-方案 3： 使用 [babel-plugin-import](https://github.com/ant-design/babel-plugin-import)
-
-```ts
-  // 安装依赖
-  npm install babel-plugin-import -D
-
-  // 配置 .babelrc 文件
-  {
-    "plugins": [
-      ["import", {
-        "libraryName": "@ant-design/plots",
-        "libraryDirectory": "es"
-      }],
-      ["import", {
-        "libraryName": "@ant-design/graphs",
-        "libraryDirectory": "es"
-      }],
-      ["import", {
-        "libraryName": "@ant-design/maps",
-        "libraryDirectory": "es"
-      }]
-    ]
-  }
+```tsx
+import { Line } from '@ant-design/charts';
 ```
 
 ### 3、为什么图表一直重绘

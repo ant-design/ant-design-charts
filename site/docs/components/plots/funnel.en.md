@@ -22,19 +22,23 @@ For more examples, see [Funnel Chart](/examples#statistics-funnel)
 
 ### Basic Usage
 
-<Playground path="/statistics/funnel/demo/funnel.js" rid="funnel-basic"></playground>
+```playground path="/statistics/funnel/demo/funnel.js" rid="funnel-basic"
+```
 
 ### Different Shapes
 
-<Playground path="/statistics/funnel/demo/pyramid.js" rid="funnel-pyramid"></playground>
+```playground path="/statistics/funnel/demo/pyramid.js" rid="funnel-pyramid"
+```
 
 ### Transposed
 
-<Playground path="/statistics/funnel/demo/transpose.js" rid="funnel-transpose"></playground>
+```playground path="/statistics/funnel/demo/transpose.js" rid="funnel-transpose"
+```
 
 ### Mirror Comparison
 
-<Playground path="/statistics/funnel/demo/mirror-funnel.js" rid="funnel-mirror"></playground>
+```playground path="/statistics/funnel/demo/mirror-funnel.js" rid="funnel-mirror"
+```
 
 
 ## Configuration

@@ -1,4 +1,4 @@
-import { type FlowDirectionGraphOptions, FlowGraph } from '@ant-design/graphs';
+import { type FlowDirectionGraphOptions, FlowGraph } from '@ant-design/charts';
 import React, { useEffect, useState } from 'react';
 
 const CustomNode = ({ text }: { text: string }) => {

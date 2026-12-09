@@ -50,7 +50,7 @@ order: 2
 下面的示例展示了如何创建基本的密度图，展示不同物种的数据分布：
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -95,7 +95,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 在极坐标系中使用 KDE 可以创建环形的小提琴图，为数据分布可视化提供新的视角：
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -151,7 +151,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
 通过调整 KDE 的参数，可以控制密度估计的平滑程度和精度：
 
 ```js | ob { autoMount: true }
-import { Column } from '@ant-design/plots';
+import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -204,4 +204,4 @@ KDE 数据转换是 Ant Design Charts 中一个强大的工具，可以帮助你
 
 在不同的坐标系中使用 KDE，可以为数据分布提供不同的视角。结合其他图表类型，如箱线图，可以创建更丰富的数据可视化。
 
-更多的案例，可以查看[图表示例 - 小提琴图](/examples#general-violin)页面。
+更多案例见[小提琴图：核密度图](/components/plots/violin#example-violin-density)。

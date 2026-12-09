@@ -7,24 +7,36 @@
     {
       "filename": "basic.js",
       "title": {
-        "zh": "基础面积图",
-        "en": "Basic Area plot"
+        "zh": "收盘价面积图",
+        "en": "Closing price area chart"
+      },
+      "description": {
+        "zh": "用填充面积展示苹果股价的变化。",
+        "en": "Use a filled area to show Apple's closing prices."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*ZxtyTrhyN4sAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "marker.js",
       "title": {
-        "zh": "标记点面积图",
-        "en": "Area plot with markers"
+        "zh": "面积图数据点",
+        "en": "Area chart markers"
+      },
+      "description": {
+        "zh": "叠加折线和圆点，标出每个观测值。",
+        "en": "Overlay a line and dots to mark individual values."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*_0N2SaeLbK0AAAAAQmAAAAgAemJ7AQ/fmt.avif"
     },
     {
       "filename": "missing-data-area.js",
       "title": {
-        "zh": "数据缺失面积图",
-        "en": "missing data area plot"
+        "zh": "带缺口的面积图",
+        "en": "Area chart with gaps"
+      },
+      "description": {
+        "zh": "在数据缺失处留白，避免误读为连续趋势。",
+        "en": "Leave gaps where values are missing."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*ns2sS5S_VEAAAAAAAAAAAAAADmJ7AQ/original"
     },
@@ -32,7 +44,11 @@
       "filename": "stacked-area.js",
       "title": {
         "zh": "堆叠面积图",
-        "en": "Stacked Area Chart"
+        "en": "Stacked area chart"
+      },
+      "description": {
+        "zh": "叠加各行业失业人数，查看总量和构成。",
+        "en": "Stack unemployment by industry to show totals and mix."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*z1rZToSDbZcAAAAAAAAAAAAADmJ7AQ/original"
     },
@@ -40,7 +56,11 @@
       "filename": "percentage-area.js",
       "title": {
         "zh": "百分比面积图",
-        "en": "Percentage Area Chart"
+        "en": "100% stacked area"
+      },
+      "description": {
+        "zh": "比较各行业失业人数占比随时间的变化。",
+        "en": "Track each industry's share of unemployment over time."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*pC8lSIAE9g0AAAAAAAAAAAAADmJ7AQ/original"
     },
@@ -48,55 +68,83 @@
       "filename": "step-area.js",
       "title": {
         "zh": "阶梯面积图",
-        "en": "Step Area Chart"
+        "en": "Step area chart"
+      },
+      "description": {
+        "zh": "用水平阶梯表现数值在时间点之间的变化。",
+        "en": "Hold values flat between observations with steps."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*NRD9RKPyOEsAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "area-gradient.js",
       "title": {
-        "zh": "渐变色面积图",
-        "en": "Gradient Area Chart"
+        "zh": "渐变面积图",
+        "en": "Gradient area chart"
+      },
+      "description": {
+        "zh": "用渐变填充展示谷歌股价走势。",
+        "en": "Apply a gradient fill to Google's price trend."
       },
       "screenshot": "https://mdn.alipayobjects.com/mdn/huamei_qa8qxu/afts/img/A*VasvRpYGSLYAAAAAAAAAAAAADmJ7AQ"
     },
     {
       "filename": "orderly-area.js",
       "title": {
-        "zh": "彩条图",
-        "en": "Stripe Chart"
+        "zh": "行业面积图",
+        "en": "Area chart by industry"
+      },
+      "description": {
+        "zh": "用不同颜色的面积区分各行业失业趋势。",
+        "en": "Distinguish industry unemployment trends with colored areas."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*jyBQQo9Dr84AAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "streamgraph.js",
       "title": {
-        "zh": "河流图",
-        "en": "Streamgraph"
+        "zh": "失业人数流图",
+        "en": "Unemployment streamgraph"
+      },
+      "description": {
+        "zh": "以居中基线展示各行业失业人数变化。",
+        "en": "Center industry unemployment bands around a baseline."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*q6vQRZf60uEAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "range-spline-area.js",
       "title": {
-        "zh": "区间曲线面积图",
-        "en": "Range Spline Area Chart"
+        "zh": "平滑区间面积图",
+        "en": "Smoothed range area"
+      },
+      "description": {
+        "zh": "在上下界之间填色，展示数值区间。",
+        "en": "Fill between smoothed lower and upper bounds."
       },
       "screenshot": "https://mdn.alipayobjects.com/mdn/huamei_qa8qxu/afts/img/A*oLjrRb6l8CAAAAAAAAAAAAAADmJ7AQ"
     },
     {
       "filename": "cascade-area.js",
       "title": {
-        "zh": "出现顺序堆叠面积图",
-        "en": "Stacked Area"
+        "zh": "分层堆叠面积图",
+        "en": "Layered stacked areas"
+      },
+      "description": {
+        "zh": "按媒体类型分层展示各格式的收入变化。",
+        "en": "Layer revenue trends by media group and format."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*eLO6QLNTEAQAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "area-difference.js",
       "title": {
-        "zh": "差分面积图",
-        "en": "Area Difference"
+        "zh": "两地温差面积图",
+        "en": "Temperature difference area"
+      },
+      "description": {
+        "zh": "用两条曲线之间的填色对比两地温度。",
+        "en": "Shade between curves to compare temperatures in two cities."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*ynkRQoVt2VAAAAAAAAAAAAAADmJ7AQ/original"
     }
