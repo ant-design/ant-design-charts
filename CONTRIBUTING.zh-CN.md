@@ -8,26 +8,16 @@
 
 ### 提交 Pull Request
 
+请使用 Node.js 24 和 pnpm 11.1.3，与文档站部署环境保持一致。
+
 ```bash
-# clone 代码
-$ git clone -b v2 https://github.com/ant-design/ant-design-charts.git
-$ cd ./ant-design-charts
-# 依赖安装，由于项目使用了 pnpm 做多包管理，如果没有安装 pnpm，请先[安装pnpm](https://pnpm.io/installation#using-npm)，并配置对应的 [store-dir](https://pnpm.io/configuring) 
-$ pnpm i
-# 先创建开发分支开发，分支名应该有含义，避免使用 update、tmp 之类的
-$ git checkout -b branch-name
-# 启动本地官网
-$ pnpm build:lib & pnpm start
-# 监听要改动的包，eg plots
-$ cd ./packages/plots
-$ pnpm start
-# 开发完成后跑下测试是否通过，必要时需要新增或修改测试用例
-$ pnpm test
-# 测试通过后，提交代码，message 见下面的规范
-$ git add . # git add -u 删除文件
-$ git commit -m "fix(role): role.use must xxx"
-$ git push origin branch-name
+git clone https://github.com/ant-design/ant-design-charts.git
+cd ant-design-charts
+git switch -c my-change
+pnpm install
 ```
+
+在仓库根目录运行 `pnpm start` 构建并预览文档站，无需先构建组件包。修改文档后重新运行 `pnpm build:site` 生成产物。调试统计图或关系图时，可分别运行 `pnpm dev:plots` 和 `pnpm dev:graphs`。
 
 提交后就可以在 [Ant Design Charts](https://github.com/ant-design/ant-design-charts/pulls) 创建 Pull Request 了。
 
@@ -40,22 +30,17 @@ $ git push origin branch-name
 
 ### 测试
 
-由于 Ant Design Charts 使用多包管理，除主包(packages/charts)外，各包之间相互独立，测试只需要保证当前包通过即可。
+从仓库根目录运行 `pnpm test` 执行各工作区包的单测。也可用 `pnpm --filter @ant-design/plots test` 单独测试某个包。改动公共工具包时，请运行全部单测。
 
-```ts
-- packages
-  - charts
-  - plots
-  - util
-```
+涉及关系图渲染或交互时，先用 `pnpm exec playwright install chromium` 安装浏览器，再运行 `pnpm test:e2e`。涉及文档站时，运行 `pnpm --filter @ant-design/charts-site check` 和 `pnpm build:site`。
 
 ### 代码风格
 
-你的代码风格必须通过 eslint，你可以运行 `$ pnpm lint -r` 本地测试。
+运行 `pnpm lint` 检查代码风格。部分包会自动修复或格式化文件，提交前请检查 `git diff`。
 
 ### Commit 提交规范
 
-根据 [angular 规范](https://github.com/angular/angular.js/blob/master/CONTRIBUTING.md#commit-message-format)提交 commit，这样 history 看起来更加清晰，还可以自动生成 changelog。
+提交消息遵循以下格式，便于阅读提交历史。
 
 ```xml
 <type>(<scope>): <subject>
@@ -109,40 +94,11 @@ BREAKING CHANGE:
   Breaks foo.bar api, foo.baz should be used instead
 ```
 
-查看具体[文档](https://docs.google.com/document/d/1QrDFcIiPjSLDn3EL15IJygNPiHORgU1_OOAqWjiDU5Y/edit)
-
 ## 发布管理
 
-- [Publishing maintenance releases](https://github.com/semantic-release/semantic-release/blob/master/docs/recipes/maintenance-releases.md)
-- [Publishing pre-releases](https://github.com/semantic-release/semantic-release/blob/master/docs/recipes/pre-releases.md)
+维护者在发布前更新受影响包的版本和 `CHANGELOG.md`。废弃公开 API 时，请注明替代用法，并遵守语义化版本的兼容要求。
 
-Ant Design Charts 基于 [semver](http://semver.org/lang/zh-CN/) 语义化版本号进行发布。
-
-`master` 分支为当前稳定发布的版本。
-
-- 直接从 `master` 切出开发分支。
-- 所有 API 的废弃都需要在当前的稳定版本上 `deprecate` 提示，并保证在当前的稳定版本上一直兼容到新版本的发布。
-
-### 发布策略
-
-每个大版本都有一个发布经理管理（PM），他/她要做的事情
-
-#### 准备工作：
-
-- 建立 milestone，确认需求关联 milestone，指派和更新 issues。
-
-#### 发布前：
-
-- 确认当前 Milestone 所有的 issue 都已关闭或可延期，完成性能测试。
-- 发起一个新的 [Release Proposal MR](https://github.com/nodejs/node/pull/4181)，按照 [node CHANGELOG](https://github.com/nodejs/node/blob/master/CHANGELOG.md) 进行 `History` 的编写，修正文档中与版本相关的内容。
-- 指定下一个大版本的 PM。
-
-#### 发布时：
-
-- 将老的稳定版本（master）备份到以当前大版本为名字的分支上（例如 `1.x`），并设置 tag 为 {v}.x`（ v 为当前版本，例如 `1.x`）。
-- 发布新的稳定版本到 [npm](http://npmjs.com)，并通知上层框架进行更新。
-- `npm publish` 之前，请先阅读[『我是如何发布一个 npm 包的』](https://fengmk2.com/blog/2016/how-i-publish-a-npm-package)。
-
+合并到 `master` 不会自动发布 npm 包。需要从主干发包时，维护者先运行 `pnpm build` 验证产物，再使用 `pnpm run publish`。普通贡献不需要发布到 npm。
 
 ## 提交 issue
 

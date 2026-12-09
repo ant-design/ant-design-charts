@@ -35,16 +35,12 @@
     "build:esm": "rimraf ./es && tsc --module ESNext --outDir es -p tsconfig.prod.json",
     "build:lib": "rimraf ./lib && tsc --module commonjs --outDir lib -p tsconfig.prod.json",
     "build:umd": "rimraf ./dist && webpack --config webpack.config.js --mode production",
-    "changelog": "conventional-changelog -p angular -i CHANGELOG.md -s",
-    "ci": "run-s lint build test",
     "clean": "rimraf lib es dist",
     "dev": "vite",
     "lint": "eslint --cache --ext .js,.jsx,.ts,.tsx  --fix --format=pretty ./src && npm run lint:prettier",
     "lint:prettier": "npm run prettier && git diff && prettier --version && prettier --check \"src/**/**.{js,jsx,tsx,ts,less,md,json}\" --end-of-line auto",
     "prepublishOnly": "pnpm run build",
     "prettier": "prettier --write \"**/**.{js,jsx,tsx,ts,less,md,json}\"",
-    "profile": "webpack --config webpack.config.js --mode production --profile --json > stats.json",
-    "start": "npm run build:esm --w",
     "test": "jest"
   },
   "dependencies": {

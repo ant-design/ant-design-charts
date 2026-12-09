@@ -7,30 +7,43 @@ on:
     branches:
       - v2
 
+permissions: {}
+
+concurrency:
+  group: npm-publish-v2
+  cancel-in-progress: false
+
 jobs:
   publish:
     runs-on: ubuntu-latest
     if: contains(github.event.pull_request.labels.*.name, 'publish') && github.event.pull_request.merged == true
+    permissions:
+      contents: read
+      id-token: write
+    environment: npm
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v6.0.2
+        with:
+          persist-credentials: false
 
       - name: Install Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v6.3.0
         with:
-          node-version: 18
+          node-version: 24
+          package-manager-cache: false
 
-      - name: Install pnpm and dependencies
-        uses: pnpm/action-setup@v4
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6.0.5
         with:
-          version: 9
-          run_install: true
+          version: 11.1.3
+
+      - name: Install dependencies
+        # v2 does not have a lockfile yet; pnpm freezes it in CI once it exists.
+        run: pnpm install --ignore-scripts
 
       - name: Build
-        run: npm run build
+        run: pnpm run build
 
-      - name: Publish
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: pnpm config set //registry.npmjs.org/:_authToken ${NPM_TOKEN} & pnpm run publish
+      - name: Publish with npm Trusted Publishing
+        run: pnpm run publish --registry https://registry.npmjs.org/

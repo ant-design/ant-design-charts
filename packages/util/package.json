@@ -22,10 +22,8 @@
     "start": "pnpm lib:es --w",
     "build": "run-s clean lib dist",
     "build:lib": "run-s clean lib",
-    "ci": "pnpm run build && pnpm run test:coverage",
     "clean": "rimraf lib es dist",
     "dist": "webpack --config webpack.config.js --mode production",
-    "profile": "webpack --config webpack.config.js --mode production --profile --json > stats.json",
     "lib": "run-p lib:*",
     "lib:cjs": "tsc -p tsconfig.prod.json --target ES5 --module commonjs --outDir lib",
     "lib:es": "tsc -p tsconfig.prod.json --target ES5 --module ESNext --outDir es",
@@ -33,9 +31,7 @@
     "lint:prettier": "pnpm run prettier &&  git diff && prettier --version && prettier --check \"src/**/**.{js,jsx,tsx,ts,less,md,json}\" --end-of-line auto",
     "prettier": "prettier --write \"**/**.{js,jsx,tsx,ts,less,md,json}\"",
     "test": "jest",
-    "test:live": "DEBUG_MODE=1 jest --watch ./tests/utils/use-chart.test.tsx --no-cache",
-    "prepublishOnly": "pnpm run build",
-    "changelog": "conventional-changelog -p angular -i CHANGELOG.md -s"
+    "prepublishOnly": "pnpm run build"
   },
   "peerDependencies": {
     "react": ">=16.8.4",

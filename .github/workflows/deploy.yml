@@ -1,0 +1,36 @@
+name: Deploy
+
+on:
+  push:
+    branches: [master, main]
+
+concurrency: pages
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.1.3
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm build:site
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site/dist
+      - uses: actions/deploy-pages@v5
+        id: deployment

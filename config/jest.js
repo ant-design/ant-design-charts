@@ -16,10 +16,4 @@ const BaseJestConfig = {
   testMatch: ['**/?(*[.-])+(spec|test).[jt]s?(x)'],
 };
 
-const OnlineConfig = {
-  runner: 'jest-electron/runner',
-  testEnvironment: 'jest-electron/environment',
-  setupFilesAfterEnv: ['jest-extended', './jest.setup.js'],
-};
-
-module.exports = { BaseJestConfig, OnlineConfig };
+module.exports = { BaseJestConfig };

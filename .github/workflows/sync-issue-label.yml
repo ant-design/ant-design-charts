@@ -75,17 +75,17 @@ jobs:
               },
               {
                 name: 'stale',
-                description: 'This issue has not had recent activity or appears to be solved. It will be automatically closed',
+                description: 'This issue has not had recent activity or appears to be solved',
                 color: 'eeeeee'
               },
               {
                 name: 'wontfix',
-                description: 'This issue will not be fixed or otherwise handled. It will be automatically closed',
+                description: 'This issue will not be fixed or otherwise handled',
                 color: 'eeeeee'
               },
               {
                 name: 'notabug',
-                description: 'This issue reported is not a bug (e.g., misreported, not reproducible) and will be automatically closed',
+                description: 'This issue does not describe a bug',
                 color: 'eeeeee'
               }
             ];
