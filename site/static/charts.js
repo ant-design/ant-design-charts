@@ -1,42 +1,15 @@
-import { disposePreview, observePreview, showDemoError } from './demo-preview.js';
+import { observePreview, showDemoError } from './demo-preview.js';
 
-const demoSet = document.querySelector('[data-demo-set]');
-if (demoSet) {
-  const demos = [...demoSet.querySelectorAll('.live-demo')];
-  const links = [...demoSet.querySelectorAll('.demo-tabs a')];
-  const language = document.querySelector('[data-language]');
-  const translation = language?.href;
-  let active;
-  const updateDemo = () => {
-    const selected = demos.find((demo) => '#' + demo.id === location.hash) ?? demos[0];
-    if (selected !== active) {
-      if (active) disposePreview(active.querySelector('[data-demo-mount]'));
-      active = selected;
-      for (const demo of demos) demo.hidden = demo !== selected;
-      const mount = selected.querySelector('[data-demo-mount]');
-      observePreview(mount);
-    }
-    for (const link of links) {
-      if (link.hash === '#' + selected.id) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
-    }
-    if (language) language.href = translation + location.hash;
+for (const mount of document.querySelectorAll('[data-demo-mount]')) observePreview(mount);
+
+const language = document.querySelector('[data-language]');
+if (language) {
+  const translation = language.href;
+  const updateTranslation = () => {
+    language.href = translation + (location.hash.startsWith('#example-') ? location.hash : '');
   };
-  for (const link of links) {
-    link.addEventListener('click', (event) => {
-      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      if (link.hash !== location.hash) history.pushState(null, '', link.hash);
-      updateDemo();
-    });
-  }
-  demoSet.dataset.active = '';
-  updateDemo();
-  window.addEventListener('hashchange', updateDemo);
-}
-
-for (const mount of document.querySelectorAll('[data-demo-mount]')) {
-  if (!mount.closest('[data-demo-set]')) observePreview(mount);
+  updateTranslation();
+  window.addEventListener('hashchange', updateTranslation);
 }
 
 function enableCopy(button, readSource, handleError) {

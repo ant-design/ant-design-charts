@@ -80,12 +80,11 @@ function previewState(mount) {
 async function render(mount, edited) {
   observer.unobserve(mount);
   const state = previewState(mount);
-  if (edited !== undefined) state.edited = edited || undefined;
   if (mount.closest('[hidden]')) return;
   const revision = ++state.revision;
   report(mount);
   try {
-    const run = state.edited ?? (await import(mount.dataset.demoModule)).default;
+    const run = edited ?? (await import(mount.dataset.demoModule)).default;
     if (revision !== state.revision) return;
     state.session?.dispose();
     state.session = createSession(mount);
@@ -103,14 +102,6 @@ const observer = new IntersectionObserver((entries) => {
 
 export function observePreview(mount) {
   observer.observe(mount);
-}
-
-export function disposePreview(mount) {
-  observer.unobserve(mount);
-  const state = previewState(mount);
-  state.revision++;
-  state.session?.dispose();
-  state.session = undefined;
 }
 
 export function showDemoError(mount, error) {

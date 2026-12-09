@@ -29,16 +29,26 @@ export interface Home extends Section {
   features?: { title: string; cards: Card[] };
 }
 
+export interface ArticleDemo {
+  anchor: string;
+  source: string;
+  title: string;
+}
+
+export interface Redirect {
+  href: string;
+  fragments?: Record<string, string>;
+}
+
 export interface Article extends Section {
   id: string;
   path: string;
   source: string;
-  kind: 'doc' | 'example' | 'page';
+  kind: 'doc' | 'page';
   section: string;
   group?: string;
-  category?: string;
   showToc?: boolean;
-  demos?: { id: string; source: string; title: string; screenshot?: string }[];
+  demos?: ArticleDemo[];
   image?: Image;
 }
 
@@ -58,7 +68,8 @@ export interface Labels {
   next: string;
   all: string;
   categories: string;
-  backToExamples: string;
+  examples: string;
+  demoSource: string;
   download: string;
   preview: string;
   editDemo: string;
@@ -77,7 +88,7 @@ export interface Locale {
   home: Home;
   navigation: (Link & { section: string })[];
   footer?: { title: string; links: Link[] }[];
-  gallery?: Section;
+  redirects?: Record<string, Redirect>;
   articles: Article[];
 }
 
@@ -95,11 +106,12 @@ export type Page = Section & {
   id: string;
   href: string;
   locale: Locale;
-} & ({ kind: 'home' } | { kind: 'gallery' } | { kind: 'article'; article: Article });
+} & ({ kind: 'home' } | { kind: 'article'; article: Article });
 
 export interface SiteContext {
   site: Site;
   url?: URL;
   base: string;
   pages: Page[];
+  redirects: Map<string, Redirect>;
 }

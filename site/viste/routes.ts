@@ -1,4 +1,4 @@
-import type { Link, Locale, Page, Site, SiteContext } from './types.ts';
+import type { Link, Locale, Page, Redirect, Site, SiteContext } from './types.ts';
 
 export function createSite(site: Site): SiteContext {
   const url = site.siteUrl ? new URL(site.siteUrl) : undefined;
@@ -7,6 +7,7 @@ export function createSite(site: Site): SiteContext {
   }
   const base = url?.pathname.replace(/\/?$/, '/') ?? '/';
   const pages: Page[] = [];
+  const redirects = new Map<string, Redirect>();
   const paths = new Set<string>();
   const languages = new Set<string>();
   if (site.locales[0].prefix !== '') throw new Error('The first locale must use an empty prefix.');
@@ -19,8 +20,13 @@ export function createSite(site: Site): SiteContext {
     const localized: Page[] = [
       { kind: 'home', id: 'home', href: root, locale, title: locale.home.title, description: locale.home.description },
     ];
-    if (locale.gallery) {
-      localized.push({ ...locale.gallery, kind: 'gallery', id: 'gallery', href: root + 'examples/', locale });
+    for (const [path, { href, fragments }] of Object.entries(locale.redirects ?? {})) {
+      const redirect = {
+        href: root + href,
+        fragments: fragments && Object.fromEntries(Object.entries(fragments).map(([key, target]) => [key, root + target])),
+      };
+      redirects.set(root + path, redirect);
+      if (!locale.prefix) redirects.set(root + 'zh/' + path, redirect);
     }
     for (const article of locale.articles) {
       if (!/^(?:[a-zA-Z0-9]+(?:-[a-zA-Z0-9]+)*\/)+$/.test(article.path)) {
@@ -36,7 +42,7 @@ export function createSite(site: Site): SiteContext {
       pages.push(page);
     }
   }
-  return { site, url, base, pages };
+  return { site, url, base, pages, redirects };
 }
 
 export function localeRoot(locale: Locale): string {

@@ -2,7 +2,7 @@ import { globSync, readFileSync } from 'node:fs';
 import { basename, dirname, extname, resolve } from 'node:path';
 import { load } from 'js-yaml';
 import manifest from '../package.json' with { type: 'json' };
-import type { Article, Locale, Site } from '../viste/types.ts';
+import type { Article, ArticleDemo, Locale, Redirect, Site } from '../viste/types.ts';
 
 export const root = resolve(import.meta.dirname, '..');
 export const languages = ['zh', 'en'] as const;
@@ -29,7 +29,7 @@ export function readMarkdown(file: string) {
 }
 
 const sections: Record<string, Localized> = {
-  case: { zh: '场景案例', en: 'Show Case' },
+  case: { zh: '场景案例', en: 'Showcase' },
   statistics: { zh: '统计图表', en: 'Statistics' },
   relations: { zh: '关系图', en: 'Relations' },
   maps: { zh: '地理可视化', en: 'Maps' },
@@ -54,7 +54,6 @@ export interface Demo {
   id: string;
   source: string;
   title: Localized;
-  screenshot?: string;
 }
 
 interface Example {
@@ -65,17 +64,11 @@ interface Example {
   order: number;
 }
 
-const mapThumbnails: Record<string, string> = {
-  'examples/maps/dot-map/demo/table.js': '/brand/map-table.webp',
-  'examples/maps/dot-map/demo/amap.js': '/brand/map-amap.webp',
-  'examples/maps/map-view/demo/delivery-layers.js': '/brand/map-layers.webp',
-};
-
 const examples = globSync('examples/*/*/demo/meta.json', { cwd: root }).map((file): Example => {
   const path = dirname(dirname(file));
   const metadata = JSON.parse(readFileSync(resolve(root, file), 'utf8')) as {
     title: Localized;
-    demos: { filename: string; title: Localized; screenshot?: string }[];
+    demos: { filename: string; title: Localized }[];
   };
   const readIndex = (language: Language) => readMarkdown(`${path}/index.${language}.md`).meta;
   const zh = readIndex('zh');
@@ -85,9 +78,9 @@ const examples = globSync('examples/*/*/demo/meta.json', { cwd: root }).map((fil
     category: path.split('/')[1],
     titles: { zh: zh.title ?? metadata.title.zh, en: en.title ?? metadata.title.en },
     order: zh.order ?? 0,
-    demos: metadata.demos.map(({ filename, title, screenshot }) => {
+    demos: metadata.demos.map(({ filename, title }) => {
       const source = `${path}/demo/${filename}`;
-      return { id: basename(filename, extname(filename)), source, title, screenshot: screenshot ?? mapThumbnails[source] };
+      return { id: basename(filename, extname(filename)), source, title };
     }),
   };
 }).sort((a, b) => categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category)
@@ -118,9 +111,43 @@ export function componentCatalog(language: Language) {
   ).map(({ group, path, meta }) => ({
     path,
     title: meta.title ?? path,
-    image: meta.cover ?? (group === 'maps' ? mapThumbnails['examples/maps/dot-map/demo/amap.js'] : undefined),
+    image: meta.cover ?? (group === 'maps' ? '/brand/map-amap.webp' : undefined),
     usage: meta.usage?.split(',').map((id) => id.trim()) ?? (group === 'maps' ? ['map'] : []),
   })).sort((a, b) => a.title.localeCompare(b.title));
+}
+
+function mergeComponentDemos(articles: Article[], language: Language) {
+  const byPath = new Map(articles.map((article) => [article.path, article]));
+  const galleryFragments: Record<string, string> = {};
+  const redirects: Record<string, Redirect> = { 'examples/': { href: 'components/overview/', fragments: galleryFragments } };
+  for (const { path, category, titles, demos } of examples) {
+    const name = path.split('/').at(-1)!;
+    const slug = docPath(name).slice(0, -1);
+    const group = category === 'relations' ? 'graphs' : 'plots';
+    const component = category === 'maps' ? 'components/maps/map/' : docPath(`components/${group}/${name}`);
+    let article = byPath.get(component);
+    if (!article) {
+      const target = docPath(`components/examples/${name}`);
+      article = {
+        id: target, path: target, source: `${path}/index.${language}.md`, title: titles[language],
+        kind: 'doc', section: 'components', group: sections.case[language], description: '',
+      };
+      articles.push(article);
+    }
+    const cards: ArticleDemo[] = demos.map(({ id, source, title }) => ({
+      anchor: `example-${slug}-${id}`,
+      source,
+      title: title[language],
+    }));
+    article.demos = [...(article.demos ?? []), ...cards];
+    const target = (anchor: string) => `${article.path}#${anchor}`;
+    const href = target(cards[0].anchor);
+    redirects[`${path}/`] = { href, fragments: Object.fromEntries(demos.map(({ id }, index) => [id, target(cards[index].anchor)])) };
+    galleryFragments[`${category}-${name}`] = href;
+    galleryFragments[category] ??= href;
+    if (path === 'examples/statistics/events') galleryFragments['interaction-event'] = href;
+  }
+  return redirects;
 }
 
 const logoUrl = '/brand/logo.png';
@@ -143,16 +170,16 @@ function locale(lang: Language): Locale {
   const navigation = [
     { label: sections.manual[lang], href: 'manual/introduction/', section: 'manual' },
     { label: sections.components[lang], href: 'components/overview/', section: 'components' },
-    { label: zh ? '图表示例' : 'Examples', href: 'examples/', section: 'examples' },
     { label: sections.options[lang], href: 'options/plots/axis/', section: 'options' },
   ];
+  const redirects = mergeComponentDemos(articles, lang);
   return {
     lang, prefix: zh ? '' : 'en', label: zh ? '中文' : 'English',
     labels: zh ? {
       home: '首页', skip: '跳到正文', navigation: '主导航', menu: '菜单', languages: '语言',
       source: 'Markdown 源文', onThisPage: '本页目录', browse: '浏览页面', copy: '复制',
       copied: '已复制', copyPage: '复制全文', previous: '上一篇', next: '下一篇',
-      all: '全部', categories: '示例分类', backToExamples: '全部示例',
+      all: '全部', categories: '示例分类', examples: '代码演示', demoSource: '查看代码',
       download: '下载源码', preview: '图表预览', editDemo: '编辑', runDemo: '运行', resetDemo: '重置', codeEditor: '代码编辑器', search: '搜索', close: '关闭',
     } : undefined,
     navigation,
@@ -164,7 +191,7 @@ function locale(lang: Language): Locale {
       artwork: { src: '/brand/hero-cover.webp', alt: '', width: 1440, height: 760 },
       actions: [
         { label: zh ? '开始使用' : 'Get started', href: 'manual/getting-started/' },
-        { label: zh ? '图表示例' : 'Examples', href: 'examples/' },
+        { label: sections.components[lang], href: 'components/overview/' },
       ],
       features: {
         title: zh ? '选择图表类型' : 'Explore chart types',
@@ -173,24 +200,13 @@ function locale(lang: Language): Locale {
           description: (zh
             ? ['折线图、柱状图与其他统计图表。', '流程图、思维导图与组织架构图。', '在底图上绘制经纬度数据和多图层。']
             : ['Line charts, bar charts, and other statistical plots.', 'Flow diagrams, mind maps, and organizational charts.', 'Plot coordinates and layer geographic data on a basemap.'])[index],
-          href: `examples/#${category}`,
+          href: ['components/plots/overview/', 'components/graphs/overview/', 'components/maps/map/'][index],
           image: { src: featureImages[index], alt: '', width: 700, height: 420 },
         })),
       },
     },
-    gallery: {
-      title: zh ? '图表示例' : 'Examples',
-      description: zh ? '浏览 Ant Design Charts 的 React 统计图表、关系图和地理可视化示例，查看和运行源码。' :
-        'Explore React examples for statistical charts, graphs, and maps in Ant Design Charts, with source code and live previews.',
-    },
-    articles: articles.concat(examples.map(({ path, category, titles, demos }) => ({
-      id: path, path: path + '/', source: `${path}/index.${lang}.md`, title: titles[lang],
-      kind: 'example', section: 'examples', group: sections[category][lang], category,
-      description: zh
-        ? `查看 ${titles[lang]}的 React 示例和源码，包括${demos.slice(0, 4).map((demo) => demo.title[lang]).join('、')}。`
-        : `React examples and source code for ${titles[lang]} in Ant Design Charts, featuring ${demos.slice(0, 4).map((demo) => demo.title[lang]).join(', ')}.`,
-      demos: demos.map((demo) => ({ ...demo, title: demo.title[lang] })),
-    }))),
+    articles,
+    redirects,
     footer: [
       { title: zh ? '文档' : 'Documentation', links: navigation },
       { title: zh ? '项目' : 'Project', links: [{ label: 'AntV', href: 'https://antv.antgroup.com/' }, { label: 'GitHub', href: repository }] },

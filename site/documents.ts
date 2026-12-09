@@ -1,6 +1,8 @@
 import { dirname, posix } from 'node:path';
+import type { Token } from 'marked';
+import { layoutDemoCards } from './demo-layout.ts';
 import { componentCatalog, demosByPath, docPath, readMarkdown, type Language } from './content/index.ts';
-import { graphDemoId, redirectPreview, renderDemo } from './demos.ts';
+import { graphDemoId, redirectPreview, renderDemo, type DemoInput, type DemoPage } from './demos.ts';
 import { GRAPH_USAGES } from './docs/components/demos/constants.ts';
 import { renderGallery } from './viste/gallery.ts';
 import { escapeHtml as h, localeRoot } from './viste/routes.ts';
@@ -16,6 +18,28 @@ export function prepareDocument(context: SiteContext, page: Extract<Page, { kind
   const language = locale.lang as Language;
   const index = new Map<string, string>();
   const embedded = new Map<string, string>();
+  const cards = new Map<string, (caption: string, hasHeading: boolean) => string>();
+  const available = new Map(article.demos?.map((demo) => [demo.source, demo]));
+  const isComponent = article.section === 'components';
+
+  const embed = (html: string) => {
+    const marker = `<div data-viste-demo="${embedded.size}"></div>`;
+    embedded.set(marker, html);
+    return marker;
+  };
+  const preview = (input: DemoInput, title: string, anchor?: string) => {
+    if (!isComponent) return embed(renderDemo(input, title, labels, { href: page.href, anchor }));
+    const matched = available.get(input.source);
+    if (matched) available.delete(input.source);
+    const location: DemoPage = {
+      href: page.href, anchor: matched?.anchor ?? anchor,
+      alias: matched && anchor !== matched.anchor ? anchor : undefined,
+      preferred: Boolean(matched), card: true,
+    };
+    const marker = `<div data-demo-card="${cards.size}"></div>`;
+    cards.set(marker, (caption, hasHeading) => renderDemo(input, title, labels, { ...location, caption, hasHeading }));
+    return marker;
+  };
 
   const read = (file: string): string => {
     const { text } = readMarkdown(file);
@@ -29,7 +53,7 @@ export function prepareDocument(context: SiteContext, page: Extract<Page, { kind
         const source = 'examples' + (path === '/statistics/violin/demo/violin.js' ? '/statistics/violin/demo/basic.js' : path);
         const demo = demosByPath.get(source);
         if (!demo) throw new Error(`Unknown example ${source} in ${file}`);
-        html = renderDemo({ source }, demo.title[language], labels, { href: page.href, anchor: attribute(tag, 'rid') });
+        return '\n\n' + preview({ source }, demo.title[language], attribute(tag, 'rid')) + '\n\n';
       } else if (tag.startsWith('<code')) {
         const source = resolveSource(file, attribute(tag, 'src')!);
         const title = tag.slice(tag.indexOf('>') + 1, -'</code>'.length);
@@ -43,17 +67,15 @@ export function prepareDocument(context: SiteContext, page: Extract<Page, { kind
           redirectPreview({ source, component: true, language }, page.href);
           html = renderGallery(labels, categories, cards, language === 'zh' ? '没有符合所选分类的图表。' : 'No charts match the selected categories.');
         } else {
-          html = renderDemo({ source, component: true }, title, labels, { href: page.href, anchor: graphDemoId(source) });
+          return '\n\n' + preview({ source, component: true }, title, graphDemoId(source)) + '\n\n';
         }
       } else {
         const opening = /^(?:`{3,}|~{3,})(\w+)\s+\|\s+ob\b[^\n]*\n/.exec(tag);
         if (!opening) return tag;
         const code = tag.slice(opening[0].length, tag.lastIndexOf('\n') + 1);
-        html = renderDemo({ source: `example.${opening[1]}`, code }, '', labels, { href: page.href });
+        return '\n\n' + preview({ source: `example.${opening[1]}`, code }, '') + '\n\n';
       }
-      const id = `<div data-viste-demo="${embedded.size}"></div>`;
-      embedded.set(id, html);
-      return `\n\n${id}\n\n`;
+      return '\n\n' + embed(html) + '\n\n';
     });
   };
 
@@ -80,8 +102,14 @@ export function prepareDocument(context: SiteContext, page: Extract<Page, { kind
           return chineseAnchor && localPrefix ? [path, localPrefix + path] : [localPrefix + path, path];
         });
         const existing = ordered.find((candidate) => context.pages.some((item) => item.href === candidate));
+        const legacyPath = ordered.find((path) => context.redirects.has(path));
         if (existing) result = existing + suffix;
-        else if (!pathname.startsWith('/')) result = target + suffix;
+        else if (legacyPath) {
+          const { href, fragments } = context.redirects.get(legacyPath)!;
+          const fragment = suffix.startsWith('#') ? decodeURIComponent(suffix.slice(1)) : '';
+          if (!fragment) result = href;
+          else result = Object.hasOwn(fragments ?? {}, fragment) ? fragments![fragment] : legacyPath + suffix;
+        } else if (!pathname.startsWith('/')) result = target + suffix;
       }
     }
     index.set(href, result);
@@ -96,7 +124,12 @@ export function prepareDocument(context: SiteContext, page: Extract<Page, { kind
       .replace(/(?:href|src)="([^"]+)"/g, (value, href: string) => value.replace(href, () => h(link(href))));
   };
 
-  const source = read(article.source);
+  const source = read(article.source).replace(/^更多示例详见\[[^\n\]]+\]\((\/examples#[^\n)]+)\)[ \t]*$/gm,
+    (line, href: string) => link(href).startsWith(`${page.href}#example-`) ? '' : line,
+  );
+  const extra = [...available.values()].map((demo) => preview({ source: demo.source }, demo.title));
+  const layout = cards.size ? (tokens: Token[]) => layoutDemoCards(tokens, cards, extra, labels.examples) : undefined;
+  const renderCard = (marker: string, caption: string, hasHeading: boolean) => cards.get(marker)!(caption, hasHeading);
   const expand = (html: string) => html.replace(/<div data-viste-demo="\d+"><\/div>/g, (marker) => embedded.get(marker) ?? marker);
-  return { source, link, html, expand };
+  return { source, link, html, expand, layout, renderCard };
 }

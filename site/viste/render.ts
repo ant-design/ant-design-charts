@@ -1,6 +1,4 @@
-import { renderDemo } from '../demos.ts';
 import { prepareDocument } from '../documents.ts';
-import { renderGallery } from './gallery.ts';
 import { renderMarkdown } from './markdown.ts';
 import { alternates, escapeHtml as h, linkHref, localeRoot, siteHref } from './routes.ts';
 import { renderSeo } from './seo.ts';
@@ -10,7 +8,7 @@ const english: Labels = {
   home: 'Home', skip: 'Skip to content', navigation: 'Main navigation', menu: 'Menu', languages: 'Languages',
   source: 'Markdown source', onThisPage: 'On this page', browse: 'Browse pages', copy: 'Copy', copied: 'Copied',
   copyPage: 'Copy page', previous: 'Previous', next: 'Next', all: 'All', categories: 'Example categories',
-  backToExamples: 'All examples', download: 'Download source', preview: 'Chart preview', editDemo: 'Edit', runDemo: 'Run', resetDemo: 'Reset', codeEditor: 'Code editor', search: 'Search', close: 'Close',
+  examples: 'Examples', demoSource: 'View code', download: 'Download source', preview: 'Chart preview', editDemo: 'Edit', runDemo: 'Run', resetDemo: 'Reset', codeEditor: 'Code editor', search: 'Search', close: 'Close',
 };
 const globe = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>';
 const github = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.36-1.18-3.36-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>';
@@ -30,7 +28,7 @@ export function renderPage(context: SiteContext, page: Page): string {
   const heading = (text: string, id: string) => `<h2 id="${id}" class="section-title">${h(text)}</h2>`;
   const brand = `<a class="brand" href="${h(root)}">${site.logo ? image(site.logo, false) : ''}${h(site.name)}</a>`;
   const nav = locale.navigation.map((item) => {
-    const section = page.kind === 'article' ? page.article.section : page.kind === 'gallery' ? 'examples' : '';
+    const section = page.kind === 'article' ? page.article.section : '';
     return link(item, '', item.section === section);
   }).join('');
   const translations = alternates(context, page).filter((item) => item !== page);
@@ -81,38 +79,10 @@ export function renderPage(context: SiteContext, page: Page): string {
     <div class="feature-grid">${home.features.cards.map(feature).join('')}</div>
   </section>` : ''}
 </main>`;
-  } else if (page.kind === 'gallery') {
-    const examples = locale.articles.filter((item) => item.kind === 'example');
-    const categories = new Map(examples.map((item) => [item.category, item.group]));
-    const firstInCategory = new Set<string | undefined>();
-    body = `<main id="main" class="container gallery">
-  <h1>${h(page.title)}</h1>
-  ${renderGallery(t, [...categories].map(([id, name]) => ({ id: id ?? '', label: name ?? '' })), examples.flatMap((item) => {
-    const startOfCategory = !firstInCategory.has(item.category);
-    firstInCategory.add(item.category);
-    const groupAnchor = item.path.split('/').slice(1, -1).join('-');
-    return (item.demos ?? []).map((demo, index) => ({
-      href: root + item.path + '#' + demo.id,
-      title: demo.title,
-      description: item.title,
-      image: demo.screenshot,
-      category: item.category ?? '',
-      anchor: startOfCategory && index === 0 ? item.category : undefined,
-      linkAnchor: index === 0 ? groupAnchor : undefined,
-    }));
-  }))}
-</main>`;
   } else {
     const { article } = page;
     const document = prepareDocument(context, page, t);
     const markdown = renderMarkdown(context, document.source, t, document);
-    const isExample = article.kind === 'example';
-    const gallery = context.pages.find((item) => item.kind === 'gallery' && item.locale === locale);
-    const stage = article.demos?.length ? `<div class="example-set" data-demo-set>
-      <nav class="gallery-filters demo-tabs" aria-label="${h(t.categories)}">${article.demos.map((demo) =>
-        `<a href="#${h(demo.id)}">${h(demo.title)}</a>`).join('')}</nav>
-      ${article.demos.map((demo) => renderDemo({ source: demo.source }, demo.title, t, { href: page.href, anchor: demo.id, workbench: true })).join('')}
-    </div>` : '';
     const groups = new Map<string, Page[]>();
     const siblings: Page[] = [];
     for (const item of context.pages) {
@@ -126,35 +96,32 @@ export function renderPage(context: SiteContext, page: Page): string {
     const position = siblings.indexOf(page);
     const pagination = [[siblings[position - 1], t.previous], [siblings[position + 1], t.next]] as const;
     const chapterHome = locale.navigation.find((item) => item.section === article.section);
-    body = `<div class="container docs-layout${isExample ? ' example-layout' : ''}">
+    body = `<div class="container docs-layout">
   <aside class="chapter-sidebar">
-    ${isExample && gallery ? `<a class="chapter-home" href="${h(gallery.href)}"><span aria-hidden="true">←</span> ${h(t.backToExamples)}</a>` : ''}
-    ${!isExample && chapterHome ? `<a class="chapter-home" href="${href(chapterHome)}"><span class="chapter-icon" aria-hidden="true"></span> ${h(chapterHome.label)}</a>` : ''}
+    ${chapterHome ? `<a class="chapter-home" href="${href(chapterHome)}"><span class="chapter-icon" aria-hidden="true"></span> ${h(chapterHome.label)}</a>` : ''}
     <details open data-chapters><summary>${h(t.browse)}</summary>
       <nav aria-label="${h(t.browse)}">${[...groups.entries()].map(([group, items]) => {
         const chapterLinks = items.map((item) => `<a href="${h(item.href)}"${item === page ? ' aria-current="page"' : ''}>${h(item.title)}</a>`);
         return `<div class="chapter-group">
           ${group ? `<p>${h(group)}</p>` : ''}
-          ${isExample ? `<ul>${chapterLinks.map((item) => `<li>${item}</li>`).join('')}</ul>` : chapterLinks.join('')}
+          ${chapterLinks.join('')}
         </div>`;
       }).join('')}</nav>
     </details>
   </aside>
   <main class="doc-main" id="main">
-    ${stage ? '<div class="example-screen">' : ''}
     <div class="doc-toolbar">
       ${article.group ? `<span class="doc-group">${h(article.group)}</span>` : ''}
       <div class="doc-actions"><a href="index.md">${h(t.source)}</a><button type="button" data-copy-markdown data-copied="${h(t.copied)}" hidden>${h(t.copyPage)}</button></div>
     </div>
     <h1>${h(page.title)}</h1>
-    ${page.description && !isExample ? `<p class="doc-description">${h(page.description)}</p>` : ''}
-    ${!isExample && contents ? `<details class="inline-toc"><summary>${h(t.onThisPage)}</summary><nav aria-label="${h(t.onThisPage)}">${contents}</nav></details>` : ''}
-    ${stage}${stage ? '</div>' : ''}
+    ${page.description ? `<p class="doc-description">${h(page.description)}</p>` : ''}
+    ${contents ? `<details class="inline-toc"><summary>${h(t.onThisPage)}</summary><nav aria-label="${h(t.onThisPage)}">${contents}</nav></details>` : ''}
     ${markdown.html.trim() ? `<article class="prose">${markdown.html}</article>` : ''}
     ${siblings.length > 1 ? `<nav class="doc-pagination" aria-label="${h(t.browse)}">${pagination.map(([item, label]) =>
       item ? `<a href="${h(item.href)}"><span>${h(label)}</span><strong>${h(item.title)}</strong></a>` : '<span></span>').join('')}</nav>` : ''}
   </main>
-  ${!isExample && contents ? `<aside class="page-toc"><nav aria-label="${h(t.onThisPage)}"><p>${h(t.onThisPage)}</p>${contents}</nav></aside>` : ''}
+  ${contents ? `<aside class="page-toc"><nav aria-label="${h(t.onThisPage)}"><p>${h(t.onThisPage)}</p>${contents}</nav></aside>` : ''}
 </div>`;
   }
 
@@ -164,7 +131,7 @@ export function renderPage(context: SiteContext, page: Page): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ${renderSeo(context, page)}
-${page.kind !== 'gallery' ? '<link rel="alternate" type="text/markdown" href="index.md">' : ''}
+<link rel="alternate" type="text/markdown" href="index.md">
 <link rel="stylesheet" href="${publicHref('/theme.css')}">
 <link rel="stylesheet" href="${publicHref('/site.css')}">
 <link rel="stylesheet" href="${publicHref('/charts.css')}">

@@ -6,17 +6,21 @@ import { checkLinks } from './viste/check.ts';
 import { renderHomeMarkdown } from './viste/markdown.ts';
 import { renderPage } from './viste/render.ts';
 import { createSite, escapeHtml as h } from './viste/routes.ts';
+import type { Redirect } from './viste/types.ts';
 import { discoveryFiles } from './viste/seo.ts';
 
 const context = createSite(site);
 const files = discoveryFiles(context);
 const output = resolve(root, 'dist');
 const publicDir = resolve(root, 'static');
-const alias = (href: string) => `<!doctype html><html lang="zh"><head><meta charset="utf-8">
+const alias = (href: string, fragments?: Redirect['fragments']) => `<!doctype html><html lang="zh"><head><meta charset="utf-8">
   <meta name="robots" content="noindex"><link rel="canonical" href="${h(site.siteUrl + href)}">
-  <script>const destination = new URL(${JSON.stringify(href)}, location.href);
+  <script>const fragments = ${JSON.stringify(fragments ?? null).replaceAll('<', '\\u003c')};
+  const fragment = location.hash.slice(1);
+  const match = fragments && Object.hasOwn(fragments, fragment) ? fragments[fragment] : undefined;
+  const destination = new URL(match ?? ${JSON.stringify(href).replaceAll('<', '\\u003c')}, location.href);
   destination.search = location.search;
-  if (!destination.hash) destination.hash = location.hash;
+  if (!fragments && !destination.hash) destination.hash = location.hash;
   location.replace(destination);</script>
   <meta http-equiv="refresh" content="0;url=${h(href)}">
   <title>Ant Design Charts</title></head><body><a href="${h(href)}">Ant Design Charts</a></body></html>\n`;
@@ -27,16 +31,19 @@ for (const page of context.pages) {
   if (page.kind === 'article') {
     const { text } = readMarkdown(page.article.source);
     files.set(folder + 'index.md', `# ${page.title}\n\n${text.trim()}\n`);
-    if (!page.locale.prefix && page.article.kind === 'example') files.set('zh/' + folder + 'index.html', alias(page.href));
   }
   files.set(folder + 'index.html', renderPage(context, page));
+}
+
+for (const [path, { href, fragments }] of context.redirects) {
+  files.set(path.slice(context.base.length) + 'index.html', alias(href, fragments));
 }
 
 for (const locale of site.locales) {
   const entries = context.pages.filter((page) => page.locale === locale).flatMap((page) => [
     { title: page.title, href: page.href, detail: page.kind === 'article' ? page.article.group : undefined },
     ...(page.kind === 'article' ? (page.article.demos ?? []).map((demo) => ({
-      title: demo.title, href: page.href + '#' + demo.id, detail: page.title,
+      title: demo.title, href: page.href + '#' + demo.anchor, detail: page.title,
     })) : []),
   ]);
   files.set((locale.prefix ? locale.prefix + '/' : '') + 'search.json', JSON.stringify(entries));

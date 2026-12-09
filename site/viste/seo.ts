@@ -52,7 +52,7 @@ export function discoveryFiles(context: SiteContext): Map<string, string> {
     ...site.locales.map((locale) => [
       `## ${text(locale.label)}`,
       ...pages.filter((page) => page.locale === locale).map((page) =>
-        entry(page.title, page.href + (page.kind === 'gallery' ? '' : 'index.md'), page.description)),
+        entry(page.title, page.href + 'index.md', page.description)),
     ].join('\n\n')),
   ].join('\n\n') + '\n';
   const robots = `User-agent: *\nAllow: /\n${url ? `\nSitemap: ${absoluteHref(context, base + 'sitemap.xml')}\n` : ''}`;

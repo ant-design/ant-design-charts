@@ -19,7 +19,7 @@ export function mountEditor(panel, mount, pre, original) {
       ]);
       // Only editor content submitted through Run is evaluated.
       const evaluate = new Function('require', 'exports', 'module', 'document', compileDemo(source));
-      if (request === revision) await runPreview(mount, (session) => session.execute(libraries, evaluate));
+      if (request === revision) await runPreview(mount, (session) => session.execute(libraries, evaluate, panel.hasAttribute('data-demo-component')));
     } catch (error) {
       if (request === revision) showDemoError(mount, error);
     } finally {

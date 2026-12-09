@@ -8,20 +8,24 @@ import { escapeHtml as h } from './viste/routes.ts';
 import type { Labels } from './viste/types.ts';
 import { compileDemo, demoImports } from './workbench/compile.ts';
 
-interface DemoInput {
+export interface DemoInput {
   source: string;
   code?: string;
   component?: boolean;
   language?: Language;
 }
 
-interface DemoPage {
+export interface DemoPage {
   href: string;
   anchor?: string;
-  workbench?: boolean;
+  alias?: string;
+  card?: boolean;
+  preferred?: boolean;
+  caption?: string;
+  hasHeading?: boolean;
 }
 
-const previews = new Map<string, DemoInput & { code: string; destination: string; workbench?: boolean; redirectOnly: boolean }>();
+const previews = new Map<string, DemoInput & { code: string; destination: string; editable?: boolean; preferred?: boolean; redirectOnly: boolean }>();
 const legacyPreviews = new Map<string, string>();
 
 export function graphDemoId(source: string) {
@@ -32,15 +36,15 @@ export function redirectPreview(input: DemoInput, href: string) {
   registerPreview(input, { href }, true);
 }
 
-function registerPreview(input: DemoInput, { href, anchor, workbench }: DemoPage, redirectOnly = false) {
+function registerPreview(input: DemoInput, { href, anchor, card, preferred }: DemoPage, redirectOnly = false) {
   const code = input.code ?? readFileSync(resolve(root, input.source), 'utf8');
   const key = JSON.stringify([input.code === undefined ? input.source : code, input.language, input.component]);
   const id = createHash('sha256').update(key).digest('hex').slice(0, 16);
   const destination = href + (anchor ? '#' + anchor : '');
   const previous = previews.get(id);
-  if (!previous || (workbench && !previous.workbench)) {
-    previews.set(id, { ...input, code, destination, workbench, redirectOnly });
-  }
+  if (!previous || (preferred && !previous.preferred)) {
+    previews.set(id, { ...input, code, destination, editable: card, preferred, redirectOnly });
+  } else if (card) previous.editable = true;
   if (input.source.startsWith('docs/components/graphs-demos/')) {
     const legacyId = graphDemoId(input.source);
     if (!legacyPreviews.has(legacyId)) legacyPreviews.set(legacyId, destination);
@@ -50,33 +54,35 @@ function registerPreview(input: DemoInput, { href, anchor, workbench }: DemoPage
 }
 
 export function renderDemo(input: DemoInput, title: string, labels: Labels, page: DemoPage) {
-  const { anchor, workbench } = page;
+  const { anchor, alias, card, caption, hasHeading } = page;
   const { id, code, download } = registerPreview(input, page);
   const extension = extname(input.source).slice(1);
-  const downloadLink = `<a${workbench ? '' : ' class="text-link"'} href="${h(download)}" download>${h(labels.download)}</a>`;
-  const media = `<div class="demo-stage">
-      <div class="demo-preview" data-demo-mount data-demo-module="/assets/${id}.js" aria-label="${h(title || labels.preview)}"></div>
-      <pre class="demo-error" data-demo-error role="alert" hidden></pre>
-    </div>
-    ${workbench ? '' : `<div class="demo-actions">${downloadLink}</div>`}`;
-  const editor = workbench ? `<button type="button" data-demo-edit hidden>${h(labels.editDemo)}</button>
+  const downloadLink = `<a${card ? '' : ' class="text-link"'} href="${h(download)}" download>${h(labels.download)}</a>`;
+  const editor = card ? `<button type="button" data-demo-edit hidden>${h(labels.editDemo)}</button>
       <button type="button" data-demo-reset hidden>${h(labels.resetDemo)}</button>
       <button type="button" data-demo-run title="Ctrl / ⌘ + Enter" hidden>${h(labels.runDemo)}</button>` : '';
-  const source = `<div class="docs-code demo-source"${workbench ? ` data-demo-editor data-editor-label="${h(labels.codeEditor)}"` : ''}>
+  const editorAttributes = card ? ` data-demo-editor data-editor-label="${h(labels.codeEditor)}"${input.component ? ' data-demo-component' : ''}` : '';
+  const source = `<div class="docs-code demo-source"${editorAttributes}>
     <div class="docs-code-toolbar"><span>${h(extension)}</span>
       <div class="demo-editor-actions">
-        ${workbench ? downloadLink : ''}
-        <button type="button" ${workbench ? 'data-demo-copy' : `data-copy-url="${h(download)}"`} data-copied="${h(labels.copied)}" hidden>${h(labels.copy)}</button>
+        ${card ? downloadLink : ''}
+        <button type="button" ${card ? 'data-demo-copy' : `data-copy-url="${h(download)}"`} data-copied="${h(labels.copied)}" hidden>${h(labels.copy)}</button>
         ${editor}
       </div>
     </div>
     <pre tabindex="0"><code class="language-${h(extension)}">${h(code)}</code></pre>
   </div>`;
-  return `<section class="live-demo"${anchor ? ` id="${h(anchor)}"` : ''}>
-    ${title ? `<h2>${h(title)}</h2>` : ''}
-    ${workbench
-      ? `<div class="example-workbench"><div class="example-media">${media}</div><div class="prose">${source}</div></div>`
-      : `${media}<details class="demo-code"><summary>${h(labels.source)}</summary>${source}</details>`}
+  const stage = `<div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/${id}.js" aria-label="${h(title || labels.preview)}"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div>`;
+  const heading = title && !hasHeading ? (card ? `<h3>${h(title)}</h3>` : `<h2>${h(title)}</h2>`) : '';
+  const details = `<details class="demo-code"><summary>${h(labels.demoSource)}</summary>${source}</details>`;
+  return `<section class="live-demo${card ? ' demo-card' : ''}"${anchor ? ` id="${h(anchor)}"` : ''}>
+    ${alias ? `<span class="demo-anchor" id="${h(alias)}"></span>` : ''}
+    ${card
+      ? `${stage}${heading || caption ? `<div class="demo-caption">${heading}${caption ?? ''}</div>` : ''}${details}`
+      : `${heading}${stage}<div class="demo-actions">${downloadLink}</div>${details}`}
   </section>`;
 }
 
@@ -96,7 +102,7 @@ export async function buildPreviews(files: Map<string, string>, redirect: (href:
       imports.add('react');
       imports.add('react-dom/client');
     }
-    if (demo.workbench) for (const item of imports) editableImports.add(item);
+    if (demo.editable) for (const item of imports) editableImports.add(item);
     return [id, { code, imports }];
   }));
   const result = await build({
