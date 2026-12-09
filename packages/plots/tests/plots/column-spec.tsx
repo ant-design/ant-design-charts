@@ -1,5 +1,6 @@
 import { render } from '@ant-design/charts-util';
 import React, { act } from 'react';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { Column } from '../../src';
 
 const ref = React.createRef();

@@ -30,7 +30,7 @@ pnpm install
 
 ### 测试
 
-从仓库根目录运行 `pnpm test` 执行各工作区包的单测。也可用 `pnpm --filter @ant-design/plots test` 单独测试某个包。改动公共工具包时，请运行全部单测。
+从仓库根目录运行 `pnpm test`，通过 Vitest 执行各包 `tests/` 目录下的单测。也可用 `pnpm test packages/plots` 单独测试某个包。改动公共工具包时，请运行全部单测。
 
 涉及关系图渲染或交互时，先用 `pnpm exec playwright install chromium` 安装浏览器，再运行 `pnpm test:e2e`。涉及文档站时，运行 `pnpm --filter @ant-design/charts-site check` 和 `pnpm build:site`。
 

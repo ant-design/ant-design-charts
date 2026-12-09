@@ -1,7 +1,9 @@
-/** @jest-environment jsdom */
+/** @vitest-environment jsdom */
+
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
 beforeEach(() => {
-  jest.resetModules();
+  vi.resetModules();
 });
 
 afterEach(() => {
@@ -32,8 +34,10 @@ test('waits for the AMap ready callback and retries failed initialization', asyn
   const first = defaultBasemap.create(container);
   const ready = callbackName();
   scripts()[0].dispatchEvent(new Event('load'));
-  const destroy = jest.fn();
-  const Map = jest.fn(() => ({ destroy }));
+  const destroy = vi.fn();
+  const Map = vi.fn(function (container: HTMLElement) {
+    return { container, destroy };
+  });
   Object.assign(window, { AMap: { Map } });
   const second = defaultBasemap.create(container);
   await Promise.resolve();
@@ -52,10 +56,12 @@ test('waits for the AMap ready callback and retries failed initialization', asyn
 test('uses the AMD export when Monaco defines an AMD loader', async () => {
   const { defaultBasemap } = await import('../src/amap');
   const container = document.createElement('div');
-  const destroy = jest.fn();
-  const Map = jest.fn(() => ({ destroy }));
-  const define = Object.assign(jest.fn(), { amd: {} });
-  const requireModule = jest.fn((_modules, ready) => ready({ Map }));
+  const destroy = vi.fn();
+  const Map = vi.fn(function (container: HTMLElement) {
+    return { container, destroy };
+  });
+  const define = Object.assign(vi.fn(), { amd: {} });
+  const requireModule = vi.fn((_modules, ready) => ready({ Map }));
   Object.assign(window, { define, require: requireModule });
 
   const basemap = await defaultBasemap.create(container);

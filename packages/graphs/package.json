@@ -40,8 +40,7 @@
     "lint": "eslint --cache --ext .js,.jsx,.ts,.tsx  --fix --format=pretty ./src && npm run lint:prettier",
     "lint:prettier": "npm run prettier && git diff && prettier --version && prettier --check \"src/**/**.{js,jsx,tsx,ts,less,md,json}\" --end-of-line auto",
     "prepublishOnly": "pnpm run build",
-    "prettier": "prettier --write \"**/**.{js,jsx,tsx,ts,less,md,json}\"",
-    "test": "jest"
+    "prettier": "prettier --write \"**/**.{js,jsx,tsx,ts,less,md,json}\""
   },
   "dependencies": {
     "@ant-design/charts-util": "0.0.1-alpha.7",
@@ -53,7 +52,6 @@
   },
   "devDependencies": {
     "@antv/algorithm": "^0.1.26",
-    "@types/jest": "^26.0.24",
     "@types/lodash": "^4.17.16",
     "antd": "^5.24.3",
     "react-router-dom": "^6.30.0",

@@ -1,3 +1,4 @@
+import { expect, test, vi } from 'vitest';
 import { syncLayers } from '../src/layers';
 import type { MapLayerConfig } from '../src/types';
 
@@ -11,9 +12,9 @@ const point: MapLayerConfig = {
 
 function createLayerFixture() {
   const map = {
-    addLayer: jest.fn().mockResolvedValue(undefined),
-    removeLayer: jest.fn(),
-    updateLayer: jest.fn().mockResolvedValue(undefined),
+    addLayer: vi.fn().mockResolvedValue(undefined),
+    removeLayer: vi.fn(),
+    updateLayer: vi.fn().mockResolvedValue(undefined),
   };
   const applied = new Map();
   return { map, sync: (layers: readonly MapLayerConfig[]) => syncLayers(map, applied, layers, () => false) };
@@ -48,8 +49,8 @@ test('converts table rows to point features, updates styles by ID, and clears an
 
 test('keeps the current picking callback without rebuilding the layer', async () => {
   const { map, sync } = createLayerFixture();
-  const previous = jest.fn();
-  const current = jest.fn();
+  const previous = vi.fn();
+  const current = vi.fn();
   await sync([{ ...point, onClick: previous }]);
   await sync([{ ...point, onClick: current }]);
 

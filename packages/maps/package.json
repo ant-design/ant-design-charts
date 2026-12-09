@@ -15,7 +15,6 @@
     "lib:cjs": "rimraf lib && tsc -p tsconfig.json --module commonjs --outDir lib",
     "lib:es": "rimraf es && tsc -p tsconfig.json --module ESNext --outDir es",
     "lint": "eslint --ext .ts,.tsx ./src",
-    "test": "jest",
     "prepublishOnly": "pnpm run build"
   },
   "dependencies": {
@@ -28,7 +27,6 @@
     "react-dom": ">=16.8.4"
   },
   "devDependencies": {
-    "@types/jest": "^26.0.24",
     "@types/lodash": "^4.17.16",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1"

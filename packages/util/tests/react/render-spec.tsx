@@ -1,4 +1,5 @@
 import React, { act } from 'react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render } from '../../src';
 import { sleep } from '../util';
 
@@ -15,12 +16,12 @@ describe('React 18', () => {
   });
 
   it('render', async () => {
-    const spyWarn = jest.spyOn(console, 'warn');
+    const spyWarn = vi.spyOn(console, 'warn');
     act(() => {
       render(<div className="test-render">hello</div>, container);
     });
     await sleep(500);
-    expect(spyWarn).toBeCalledTimes(0);
+    expect(spyWarn).not.toHaveBeenCalled();
     expect(document.querySelector('.test-render').innerHTML).toBe('hello');
   });
 });

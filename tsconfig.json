@@ -22,6 +22,6 @@
     "noFallthroughCasesInSwitch": true,
     "preserveSymlinks": true
   },
-  "exclude": ["node_modules", "build", "dist", "lib", "es", "config", "webpack", "jest", "example", "_test_", "tests"],
+  "exclude": ["node_modules", "build", "dist", "lib", "es", "config", "webpack", "example", "_test_", "tests"],
   "include": ["**/src/**/*", "**/docs/**/*", "**/demos", ".eslintrc.js", "**/fixtures"]
 }

@@ -30,7 +30,6 @@
     "lint": "eslint --cache --ext .js,.jsx,.ts,.tsx  --fix --format=pretty ./src && pnpm run lint:prettier",
     "lint:prettier": "pnpm run prettier &&  git diff && prettier --version && prettier --check \"src/**/**.{js,jsx,tsx,ts,less,md,json}\" --end-of-line auto",
     "prettier": "prettier --write \"**/**.{js,jsx,tsx,ts,less,md,json}\"",
-    "test": "jest",
     "prepublishOnly": "pnpm run build"
   },
   "peerDependencies": {
@@ -39,7 +38,6 @@
   },
   "license": "MIT",
   "devDependencies": {
-    "@types/jest": "^26.0.24",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1"
   },

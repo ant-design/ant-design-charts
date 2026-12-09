@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { mergeOptions } from '../../src/core/utils/options';
 
 describe('mergeOptions', () => {
