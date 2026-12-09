@@ -137,8 +137,11 @@
 .demo-card-toolbar [data-demo-run] { color: var(--accent); }
 .demo-card-toolbar [data-demo-run]:disabled { cursor: wait; opacity: .65; }
 .demo-card .demo-code { margin: 0; }
-.demo-card .demo-code summary { padding: 8px 16px; color: var(--muted); }
-.demo-card .demo-code summary { padding: 8px 16px; color: var(--muted); }
+.demo-card :is(.demo-code, .demo-notes) summary { padding: 8px 16px; color: var(--muted); }
+.demo-card :is(.demo-code, .demo-notes) summary:hover { color: var(--accent); }
+.demo-notes { border-top: 1px solid var(--border); }
+.demo-notes summary { font-size: 13px; cursor: pointer; }
+.demo-notes > div { padding: 0 16px 14px; overflow-wrap: anywhere; }
 .demo-card .demo-source { margin: 0; border-top: 1px solid var(--border); border-radius: 0; }
 .demo-card .cm-editor { height: 280px; }
 

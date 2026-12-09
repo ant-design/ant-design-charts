@@ -7,16 +7,24 @@
     {
       "filename": "basic.js",
       "title": {
-        "zh": "基础小提琴图",
-        "en": "Basic violin plot"
+        "zh": "分布小提琴图",
+        "en": "Violin distribution"
+      },
+      "description": {
+        "zh": "用图形宽度展示各物种数据的密度。",
+        "en": "Compare species distributions by width."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*lU62ToCw4_AAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "density.js",
       "title": {
-        "zh": "核密度图",
-        "en": "Density plot"
+        "zh": "小提琴图叠加箱线",
+        "en": "Violin with box plot"
+      },
+      "description": {
+        "zh": "同时展示分布形状、分位数和中位数。",
+        "en": "See distribution shape alongside quartiles and median."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*LKFOT6UA11QAAAAAAAAAAAAADmJ7AQ/original"
     },
@@ -25,6 +33,10 @@
       "title": {
         "zh": "极坐标小提琴图",
         "en": "Polar violin plot"
+      },
+      "description": {
+        "zh": "沿圆周排布小提琴图，比较各组分布。",
+        "en": "Arrange violin plots around a circle to compare groups."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*5-6LTohbpFsAAAAAAAAAAAAADmJ7AQ/original"
     }

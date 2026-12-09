@@ -23,6 +23,7 @@ export interface Section {
 }
 
 export interface Home extends Section {
+  tagline?: string;
   headline: string;
   actions: [Link, Link?];
   artwork?: Image;
@@ -70,6 +71,7 @@ export interface Labels {
   categories: string;
   examples: string;
   demoSource: string;
+  demoNotes: string;
   hideDemoSource: string;
   preview: string;
   runDemo: string;
@@ -95,7 +97,6 @@ export interface Site {
   name: string;
   siteUrl?: string;
   repository?: Link;
-  versionLink?: Link;
   logo?: Image;
   socialImage?: Image;
   locales: [Locale, ...Locale[]];

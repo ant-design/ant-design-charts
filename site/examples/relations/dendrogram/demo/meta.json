@@ -7,48 +7,72 @@
     {
       "filename": "horizontal-dendrogram.js",
       "title": {
-        "zh": "水平生态树",
-        "en": "Horizontal Dendrogram"
+        "zh": "横向谱系树",
+        "en": "Horizontal dendrogram"
+      },
+      "description": {
+        "zh": "从左到右展开分类，让叶节点对齐。",
+        "en": "Show categories left to right with aligned leaves."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*rRlBRIOnCjoAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "vertical-dendrogram.js",
       "title": {
-        "zh": "垂直生态树",
-        "en": "Vertical Dendrogram"
+        "zh": "纵向谱系树",
+        "en": "Vertical dendrogram"
+      },
+      "description": {
+        "zh": "从上到下展开分类，让叶节点对齐。",
+        "en": "Show categories top to bottom with aligned leaves."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*Xzf1SKVmNxIAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "radial-dendrogram.js",
       "title": {
-        "zh": "径向生态树",
-        "en": "Radial Dendrogram"
+        "zh": "放射谱系树",
+        "en": "Radial dendrogram"
+      },
+      "description": {
+        "zh": "从中心向外展开分类，叶节点沿外圈排列。",
+        "en": "Lay out categories from the center to a ring of leaves."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*mvnUTaA91H0AAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "horizontal-tidy-tree.js",
       "title": {
-        "zh": "水平紧凑树",
-        "en": "Horizontal Tidy Tree"
+        "zh": "横向紧凑树",
+        "en": "Horizontal tidy tree"
+      },
+      "description": {
+        "zh": "从左到右排列节点，突出分类深度。",
+        "en": "Arrange nodes left to right to show category depth."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*3u63Q4dYzMQAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "vertical-tidy-tree.js",
       "title": {
-        "zh": "垂直紧凑树",
-        "en": "Vertical Tidy Tree"
+        "zh": "纵向紧凑树",
+        "en": "Vertical tidy tree"
+      },
+      "description": {
+        "zh": "按层级纵向排列节点，节省横向空间。",
+        "en": "Arrange nodes in vertical levels to save horizontal space."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*GbheQoWEWREAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "radial-tidy-tree.js",
       "title": {
-        "zh": "径向紧凑树",
-        "en": "Radial Tidy Tree"
+        "zh": "放射紧凑树",
+        "en": "Radial tidy tree"
+      },
+      "description": {
+        "zh": "按层级将节点排在不同半径上。",
+        "en": "Place each tree depth on a different radius."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*6xYwTbcLp20AAAAAAAAAAAAADmJ7AQ/original"
     }

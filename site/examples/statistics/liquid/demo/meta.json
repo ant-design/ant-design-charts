@@ -7,32 +7,48 @@
     {
       "filename": "liquid.js",
       "title": {
-        "zh": "水波图",
-        "en": "Liquid Chart"
+        "zh": "圆形水波图",
+        "en": "Round liquid gauge"
+      },
+      "description": {
+        "zh": "用圆内水位表示完成比例。",
+        "en": "Use the water level in a circle to show progress."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_za7we3/afts/img/A*cHArRaizyBsAAAAAAAAAAAAADo2bAQ/original"
     },
     {
       "filename": "liquid-pin.js",
       "title": {
-        "zh": "水滴形状水波图",
-        "en": "Pin Liquid Chart"
+        "zh": "水滴形水波图",
+        "en": "Droplet liquid gauge"
+      },
+      "description": {
+        "zh": "将水波装入水滴轮廓。",
+        "en": "Show progress inside a droplet outline."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_za7we3/afts/img/A*G5TyT4PNLK0AAAAAAAAAAAAADo2bAQ/original"
     },
     {
       "filename": "liquid-background.js",
       "title": {
-        "zh": "带背景的水波图",
-        "en": "Background Liquid Chart"
+        "zh": "水波图背景色",
+        "en": "Liquid gauge background"
+      },
+      "description": {
+        "zh": "为水波上方未填充区域设置底色。",
+        "en": "Color the unfilled space above the liquid."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_za7we3/afts/img/A*QgkTSq1OdvoAAAAAAAAAAAAADo2bAQ/original"
     },
     {
       "filename": "liquid-custom-shape.js",
       "title": {
-        "zh": "自定义形状水波图",
-        "en": "Custom Shape Liquid Chart"
+        "zh": "星形水波图",
+        "en": "Star-shaped liquid gauge"
+      },
+      "description": {
+        "zh": "用自定义路径绘制星形水波容器。",
+        "en": "Use a custom path for a star-shaped container."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_za7we3/afts/img/A*LYOpQLfrlqMAAAAAAAAAAAAADo2bAQ/original"
     }

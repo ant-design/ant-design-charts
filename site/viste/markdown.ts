@@ -1,5 +1,5 @@
 import GithubSlugger from 'github-slugger';
-import { Marked, TextRenderer, type Token } from 'marked';
+import { Marked, TextRenderer, type Parser, type Token, type Tokens } from 'marked';
 import type { DemoCaption, DemoCardToken } from '../demo-layout.ts';
 import { createHighlighter } from 'shiki';
 import { absoluteHref, escapeHtml, linkHref, localeRoot, siteHref } from './routes.ts';
@@ -23,21 +23,22 @@ export function renderCode(code: string, language: string, theme: 'github-light'
   });
 }
 
+export const markdownText = (value: string) => value.trim().replace(/\s+/g, ' ').replace(/[\\`*_\[\]<>]/g, '\\$&');
+
 export function renderHomeMarkdown(context: SiteContext, locale: Locale): string {
   const { home } = locale;
   const { features } = home;
-  const text = (value: string) => value.trim().replace(/\s+/g, ' ').replace(/[\\`*_\[\]<>]/g, '\\$&');
   const link = (item: Link) => {
     const href = linkHref(context, locale, item);
     const target = href.startsWith('#') ? context.base + localeRoot(locale) + href : href;
-    return `[${text(item.label)}](<${absoluteHref(context, target)}>)`;
+    return `[${markdownText(item.label)}](<${absoluteHref(context, target)}>)`;
   };
-  const parts = [`# ${text(context.site.name)} · ${text(home.headline)}`, text(home.description)];
+  const parts = [`# ${markdownText(context.site.name)} · ${markdownText(home.headline)}`, markdownText(home.description)];
   const destinations = [...home.actions, context.site.repository].flatMap((item) => item ? [`- ${link(item)}`] : []);
   parts.push(destinations.join('\n'));
   if (features?.cards.length) {
-    parts.push(`## ${text(features.title)}`, features.cards.map((item) =>
-      `- ${item.href ? link({ label: item.title, href: item.href }) : text(item.title)} — ${text(item.description)}`).join('\n'));
+    parts.push(`## ${markdownText(features.title)}`, features.cards.map((item) =>
+      `- ${item.href ? link({ label: item.title, href: item.href }) : markdownText(item.title)} — ${markdownText(item.description)}`).join('\n'));
   }
   return parts.join('\n\n') + '\n';
 }
@@ -52,6 +53,15 @@ export function renderMarkdown(context: SiteContext, source: string, labels: Lab
   const headings: { id: string; text: string; depth: number }[] = [];
   const slugger = new GithubSlugger();
   const textRenderer = new TextRenderer();
+  const renderHeading = (parser: Parser, { depth, tokens }: Tokens.Heading, title?: string) => {
+    const original = parser.parseInline(tokens, textRenderer);
+    // Keep incoming links to the original Markdown heading working.
+    const id = escapeHtml(slugger.slug(original));
+    const level = Math.max(2, depth);
+    const text = title ?? original;
+    if (level <= 3) headings.push({ id, text, depth: level });
+    return `<h${level} id="${id}">${title ? escapeHtml(title) : parser.parseInline(tokens)}<a class="heading-anchor" href="#${id}" aria-label="${escapeHtml(text)}">#</a></h${level}>\n`;
+  };
   const markdown = new Marked({
     hooks: transforms.layout ? { processAllTokens: transforms.layout } : null,
     extensions: [{
@@ -60,10 +70,10 @@ export function renderMarkdown(context: SiteContext, source: string, labels: Lab
       childTokens: ['tokens'],
       renderer(token) {
         const { marker, tokens } = token as DemoCardToken;
-        const heading = tokens[0]?.type === 'heading' ? tokens.slice(0, 1) : [];
+        const [heading] = tokens;
         return transforms.renderCard!(marker, {
-          heading: this.parser.parse(heading),
-          description: this.parser.parse(tokens.slice(heading.length)),
+          heading: heading?.type === 'heading' ? (title) => renderHeading(this.parser, heading as Tokens.Heading, title) : undefined,
+          notes: this.parser.parse(heading?.type === 'heading' ? tokens.slice(1) : tokens).trim(),
         });
       },
     }],
@@ -73,12 +83,8 @@ export function renderMarkdown(context: SiteContext, source: string, labels: Lab
     renderer: {
       html: ({ text }) => transforms.html(text).replace(/<h([1-6])([^>]*)>([^<]+)<\/h\1>/g, (heading, level: string, attributes: string, title: string) =>
         /\bid=/.test(attributes) ? heading : `<h${level}${attributes} id="${escapeHtml(slugger.slug(title))}">${title}</h${level}>`),
-      heading({ depth, tokens }) {
-        const text = this.parser.parseInline(tokens, textRenderer);
-        const id = escapeHtml(slugger.slug(text));
-        const level = Math.max(2, depth);
-        if (level <= 3) headings.push({ id, text, depth: level });
-        return `<h${level} id="${id}">${this.parser.parseInline(tokens)}<a class="heading-anchor" href="#${id}" aria-label="${escapeHtml(text)}">#</a></h${level}>\n`;
+      heading(token) {
+        return renderHeading(this.parser, token);
       },
       code({ text, lang }) {
         const language = lang?.split(/\s+/)[0] ?? 'text';

@@ -21,15 +21,18 @@ order: 10
 
 ### 基础用法
 
-<Playground path="/statistics/circle-packing/demo/circlePacking.js" rid="circle-packing-basic"></playground>
+```playground path="/statistics/circle-packing/demo/circlePacking.js" rid="circle-packing-basic"
+```
 
 ### 数据标签
 
-<Playground path="/statistics/circle-packing/demo/circlePackingLabel.js" rid="circle-packing-label"></playground>
+```playground path="/statistics/circle-packing/demo/circlePackingLabel.js" rid="circle-packing-label"
+```
 
 ### 自定义padding距离
 
-<Playground path="/statistics/circle-packing/demo/circlePackingPadding.js" rid="circle-packing-padding"></playground>
+```playground path="/statistics/circle-packing/demo/circlePackingPadding.js" rid="circle-packing-padding"
+```
 
 ## 配置项
 

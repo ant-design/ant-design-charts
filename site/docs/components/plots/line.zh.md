@@ -18,41 +18,48 @@ order: 1
 
 ### 基础用法
 
-<Playground path="/statistics/line/demo/basic.js" rid="line-basic"></playground>
+```playground path="/statistics/line/demo/basic.js" rid="line-basic"
+```
 
 ### 平滑曲线
 
-<Playground path="/statistics/line/demo/smooth.js" rid="line-smooth"></playground>
+```playground path="/statistics/line/demo/smooth.js" rid="line-smooth"
+```
 
 ### 添加填充
 
 通过配置 `area` 添加填充属性，同理 `Area` 也可以配置 `line` 属性。
 
-<Playground path="/statistics/line/demo/area.js" rid="line-area"></playground>
+```playground path="/statistics/line/demo/area.js" rid="line-area"
+```
 
 ### 多折线图
 
 通过颜色通道 `colorField` 进行分组。
 
-<Playground path="/statistics/line/demo/line-var-size.js" rid="line-series"></playground>
+```playground path="/statistics/line/demo/line-var-size.js" rid="line-series"
+```
 
 ### 自定义颜色
 
 可通过 `scale: { color: { range: ['#30BF78', '#F4664A', '#FAAD14'] } },` 配置颜色映射关系，也可以通过 `style.stroke: callback` 进行精准匹配。
 
-<Playground path="/statistics/line/demo/style-callback.js" rid="style-callback"></playground>
+```playground path="/statistics/line/demo/style-callback.js" rid="style-callback"
+```
 
 ### 添加交互
 
 以 `brushXFilter` 为例，可以通过鼠标刷选进行数据过滤，双击图表区域时候还原到初态，也可参考[监听交互](/options/plots/interaction/overview#监听交互事件)添加 reset 功能，详细交互见[interaction](/options/plots/interaction/overview)。
 
-<Playground path="/statistics/interaction/demo/brush-filter.js" rid="line-filter"></playground>
+```playground path="/statistics/interaction/demo/brush-filter.js" rid="line-filter"
+```
 
 ### 添加事件
 
 获取点击图表时映射的 X 数据，更多详见[事件](/options/plots/event)。
 
-<Playground path="/statistics/events/demo/get-data-by-xy.js" rid="get-data-by-xy"></playground>
+```playground path="/statistics/events/demo/get-data-by-xy.js" rid="get-data-by-xy"
+```
 
 
 ## 配置项

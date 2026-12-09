@@ -21,29 +21,35 @@ order: 5
 
 ### 基础用法
 
-<Playground path="/statistics/dual-axes/demo/basic.js" rid="dual-axes-basic"></playground>
+```playground path="/statistics/dual-axes/demo/basic.js" rid="dual-axes-basic"
+```
 
 ### 单柱子-多折线
 
-<Playground path="/statistics/dual-axes/demo/column-multi-line.js" rid="dual-axes-column-multi-line"></playground>
+```playground path="/statistics/dual-axes/demo/column-multi-line.js" rid="dual-axes-column-multi-line"
+```
 
 ### 多柱子-单折线
 
-<Playground path="/statistics/dual-axes/demo/grouped-column-line.js" rid="dual-axes-grouped-column-line"></playground>
+```playground path="/statistics/dual-axes/demo/grouped-column-line.js" rid="dual-axes-grouped-column-line"
+```
 
 ### 多柱子-多折线
 
-<Playground path="/statistics/dual-axes/demo/grouped-column-multi-line.js" rid="dual-axes-grouped-column-multi-line"></playground>
+```playground path="/statistics/dual-axes/demo/grouped-column-multi-line.js" rid="dual-axes-grouped-column-multi-line"
+```
 
 ### 多轴图
 
 `childern` 支持任意拓展，理论上可以绘制任意图表。
 
-<Playground path="/statistics/dual-axes/demo/multi-line.js" rid="dual-axes-multi-line"></playground>
+```playground path="/statistics/dual-axes/demo/multi-line.js" rid="dual-axes-multi-line"
+```
 
 ### 文本标记
 
-<Playground path="/statistics/dual-axes/demo/custom-column-line.js" rid="dual-axes-custom-column-line"></playground>
+```playground path="/statistics/dual-axes/demo/custom-column-line.js" rid="dual-axes-custom-column-line"
+```
 
 ## 配置项
 

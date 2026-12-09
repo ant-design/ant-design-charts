@@ -7,32 +7,48 @@
     {
       "filename": "default.js",
       "title": {
-        "zh": "组织结构图",
-        "en": "Default Organization Chart"
+        "zh": "组织汇报关系",
+        "en": "Reporting structure"
+      },
+      "description": {
+        "zh": "用树状层级展示组织的汇报关系。",
+        "en": "Show reporting lines in a hierarchy."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*DrXgSICG9EsAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "complex-node.js",
       "title": {
-        "zh": "复杂节点的组织结构图",
-        "en": "Organization Chart with Complex Nodes"
+        "zh": "组织成员信息卡",
+        "en": "Profile cards"
+      },
+      "description": {
+        "zh": "在节点卡片中展示成员信息。",
+        "en": "Show team member details in node cards."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*jgGCT7cMxg8AAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "horizontal.js",
       "title": {
-        "zh": "至左向右的组织结构图",
-        "en": "Organization Chart from Left to Right"
+        "zh": "横向组织架构图",
+        "en": "Horizontal org chart"
+      },
+      "description": {
+        "zh": "从左到右展示组织层级。",
+        "en": "Lay out reporting levels from left to right."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*9b1CQbVAYgMAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "custom-icon.js",
       "title": {
-        "zh": "自定义收起图标",
-        "en": "Custom Collapse Icon"
+        "zh": "带计数的折叠图标",
+        "en": "Collapse icon with counts"
+      },
+      "description": {
+        "zh": "用带计数的箭头自定义团队折叠按钮。",
+        "en": "Use an arrow with a count to toggle a team."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*N_DyQYva2YwAAAAAAAAAAAAADmJ7AQ/original"
     }

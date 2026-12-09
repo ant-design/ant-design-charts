@@ -7,80 +7,120 @@
     {
       "filename": "basic.js",
       "title": {
-        "zh": "基础饼图",
-        "en": "Basic pie plot"
+        "zh": "分类占比饼图",
+        "en": "Category share pie"
+      },
+      "description": {
+        "zh": "用扇区大小展示各类别占比。",
+        "en": "Show each category's share by slice size."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*DSItR6amdjMAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "outer-label.js",
       "title": {
-        "zh": "饼图 - 外部图形标签",
-        "en": "Pie plot - outer label"
+        "zh": "饼图外侧标签",
+        "en": "Pie labels outside"
+      },
+      "description": {
+        "zh": "把标签移到饼图外侧。",
+        "en": "Place labels outside the pie."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*00hCQp7bMgsAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "spider-label.js",
       "title": {
-        "zh": "饼图 - 蜘蛛布局标签",
-        "en": "Pie plot - spider label"
+        "zh": "饼图蜘蛛标签",
+        "en": "Aligned pie callouts"
+      },
+      "description": {
+        "zh": "用引导线连接扇区与对齐的外侧标签。",
+        "en": "Connect slices to aligned outer labels with leader lines."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*Nln-QqYVb80AAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "custom-label.js",
       "title": {
-        "zh": "饼图 - 自定义标签",
-        "en": "Pie plot - custom label"
+        "zh": "自定义饼图标签",
+        "en": "Custom pie labels"
+      },
+      "description": {
+        "zh": "自定义外侧标签的内容和排版。",
+        "en": "Customize the content and layout of outside labels."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*ZAK6RoTfHsAAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "quarter-circle.js",
       "title": {
-        "zh": "饼图 - 四分之一圆",
-        "en": "Pie plot - Quarter circle pie"
+        "zh": "四分之一圆饼图",
+        "en": "Quarter-circle pie"
+      },
+      "description": {
+        "zh": "把所有扇区绘在 90° 范围内。",
+        "en": "Fit all slices into a 90-degree arc."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*HtmQSoTfo0gAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "pie-texture.js",
       "title": {
-        "zh": "饼图 - 带纹理的饼图",
-        "en": "Pie plot - Pie plot fill with texture"
+        "zh": "纹理填充饼图",
+        "en": "Textured pie slices"
+      },
+      "description": {
+        "zh": "用图片纹理区分扇区。",
+        "en": "Distinguish slices with image patterns."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*340IRYjd26IAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "basic-donut.js",
       "title": {
-        "zh": "基础环图",
-        "en": "Basic donut plot"
+        "zh": "环图中心文字",
+        "en": "Donut with center text"
+      },
+      "description": {
+        "zh": "在环图中心添加说明文字。",
+        "en": "Add a text annotation to the center of the donut."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*Fl1OT6t5avcAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "doughnut.js",
       "title": {
-        "zh": "甜甜圈图",
-        "en": "Pie plot - Donut Chart"
+        "zh": "带标签的圆角环图",
+        "en": "Rounded donut with labels"
+      },
+      "description": {
+        "zh": "为扇区加圆角，并按空间显示名称和数值。",
+        "en": "Round the slices and show names and values where they fit."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*_OHoQb0Xho8AAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "custom-tooltip.js",
       "title": {
-        "zh": "饼图 - 自定义提示",
-        "en": "Pie Chart - Custom Tooltip"
+        "zh": "自定义饼图提示框",
+        "en": "Custom pie tooltip"
+      },
+      "description": {
+        "zh": "悬停扇区，查看自定义的分类和数值。",
+        "en": "Hover over a slice for a custom category and value display."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*DSItR6amdjMAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "association-pie.js",
       "title": {
-        "zh": "饼图联动",
-        "en": "Association Pie"
+        "zh": "双饼图联动",
+        "en": "Linked pie charts"
+      },
+      "description": {
+        "zh": "悬停一个扇区，联动突出另一图的同类数据。",
+        "en": "Hover over a slice to highlight the matching category."
       },
       "screenshot": "https://gw.alipayobjects.com/zos/antfincdn/8hTlCI2Fbn/association-pie.gif"
     }

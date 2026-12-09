@@ -15,10 +15,21 @@
   --accent: #afa4ff;
   --accent-hover: #c3baff;
   --on-accent: #171326;
-  --hero-background: #09090a;
-  --hero-glow: #352361;
-  --hero-min-height: clamp(395px, 65svh, 680px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-page {
+  --background: #fff;
+  --surface: #f7f9fc;
+  --raised: #eaf0f9;
+  --raised-hover: #dfebfb;
+  --text: #162135;
+  --muted: #4d5b70;
+  --border: #dfe6ef;
+  --accent: #234fbe;
+  --accent-hover: #193e9d;
+  --on-accent: #fff;
+  --hero-background: #f8fbff;
 }
 
 .inner-page {

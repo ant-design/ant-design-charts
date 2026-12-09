@@ -22,23 +22,28 @@ order: 21
 
 ### 基础用法
 
-<Playground path="/statistics/radial-bar/demo/basic.js" rid="radial-bar-basic"></playground>
+```playground path="/statistics/radial-bar/demo/basic.js" rid="radial-bar-basic"
+```
 
 ### 带圆角
 
-<Playground path="/statistics/radial-bar/demo/round-corner.js" rid="radial-bar-round-corner"></playground>
+```playground path="/statistics/radial-bar/demo/round-corner.js" rid="radial-bar-round-corner"
+```
 
 ### 自定义颜色
 
-<Playground path="/statistics/radial-bar/demo/color.js" rid="radial-bar-color"></playground>
+```playground path="/statistics/radial-bar/demo/color.js" rid="radial-bar-color"
+```
 
 ### 堆叠
 
-<Playground path="/statistics/radial-bar/demo/stacked.js" rid="radial-bar-stacked"></playground>
+```playground path="/statistics/radial-bar/demo/stacked.js" rid="radial-bar-stacked"
+```
 
 ### 带背景
 
-<Playground path="/statistics/radial-bar/demo/background.js" rid="radial-bar-background"></playground>
+```playground path="/statistics/radial-bar/demo/background.js" rid="radial-bar-background"
+```
 
 
 ## 配置项

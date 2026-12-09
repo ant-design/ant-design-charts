@@ -7,8 +7,12 @@
     {
       "filename": "default.js",
       "title": {
-        "zh": "网络图",
-        "en": "Default Network Graph"
+        "zh": "力导向关系网络",
+        "en": "Force-directed network"
+      },
+      "description": {
+        "zh": "用力导向布局展示节点之间的连接。",
+        "en": "Use a force layout to show connections between nodes."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*q9AkRIF8fF4AAAAAAAAAAAAADmJ7AQ/original"
     }

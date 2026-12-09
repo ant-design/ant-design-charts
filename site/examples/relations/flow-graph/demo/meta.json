@@ -7,32 +7,48 @@
     {
       "filename": "default.js",
       "title": {
-        "zh": "流程图",
-        "en": "Default Flow Graph"
+        "zh": "页面流转流程图",
+        "en": "Page transition graph"
+      },
+      "description": {
+        "zh": "用节点和有向连线展示页面间的流转。",
+        "en": "Use nodes and arrows to show transitions between pages."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*xldIRYgq6mAAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "hover-activate-chain.js",
       "title": {
-        "zh": "高亮元素及其所在链路",
-        "en": "Highlight Element and Its Chain"
+        "zh": "悬停高亮流程链路",
+        "en": "Highlight a flow path"
+      },
+      "description": {
+        "zh": "悬停节点或连线，突出它所在的链路。",
+        "en": "Hover over a node or link to highlight its path."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*yGZwTKZwNaAAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "task-scheduling-flow-graph.js",
       "title": {
-        "zh": "任务调度流程图",
-        "en": "Task Scheduling Flow Graph"
+        "zh": "任务调度流程",
+        "en": "Task scheduling flow"
+      },
+      "description": {
+        "zh": "展示任务的执行顺序和依赖关系。",
+        "en": "Show task order and dependencies."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*yd-WSLmyxAkAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "product-launch-flow-graph.js",
       "title": {
-        "zh": "产品开通动线图",
-        "en": "Product Launch Flow Graph"
+        "zh": "产品上线流程",
+        "en": "Product launch flow"
+      },
+      "description": {
+        "zh": "展示产品上线的各阶段及依赖关系。",
+        "en": "Show the stages and dependencies of a product launch."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*n9JgQIGi9BQAAAAAAAAAAAAADmJ7AQ/original"
     }

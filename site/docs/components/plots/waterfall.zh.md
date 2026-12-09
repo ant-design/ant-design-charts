@@ -23,15 +23,18 @@ order: 14
 
 ### 基础用法
 
-<Playground path="/statistics/waterfall/demo/basic.js" rid="waterfall-basic"></playground>
+```playground path="/statistics/waterfall/demo/basic.js" rid="waterfall-basic"
+```
 
 ### 连接线标记
 
-<Playground path="/statistics/waterfall/demo/connector.js" rid="waterfall-connector"></playground>
+```playground path="/statistics/waterfall/demo/connector.js" rid="waterfall-connector"
+```
 
 ### 反向链接线标记
 
-<Playground path="/statistics/waterfall/demo/reverse.js" rid="waterfall-reverse"></playground>
+```playground path="/statistics/waterfall/demo/reverse.js" rid="waterfall-reverse"
+```
 
 ## 配置项
 

@@ -18,17 +18,20 @@ For more examples, see [Bar Chart](/examples#statistics-bar)
 
 ### Basic Usage
 
-<Playground path="/statistics/bar/demo/bar.js" rid="bar-basic"></playground>
+```playground path="/statistics/bar/demo/bar.js" rid="bar-basic"
+```
 
 ### Background Color
 
-<Playground path="/statistics/bar/demo/background.js" rid="bar-background"></playground>
+```playground path="/statistics/bar/demo/background.js" rid="bar-background"
+```
 
 ### Grouped Bar Chart
 
 Implemented through `group: true`, can be configured as an object to adjust group spacing.
 
-<Playground path="/statistics/bar/demo/group.js" rid="bar-group"></playground>
+```playground path="/statistics/bar/demo/group.js" rid="bar-group"
+```
 
 ### Conversion Rate Bar Chart
 
@@ -44,17 +47,20 @@ conversionTag: {
 },
 ```
 
-<Playground path="/statistics/bar/demo/conversion-tag.js" rid="bar-conversion-tag"></playground>
+```playground path="/statistics/bar/demo/conversion-tag.js" rid="bar-conversion-tag"
+```
 
 ### Reflected Bar Chart
 
-<Playground path="/statistics/bar/demo/reflect.js" rid="bar-reflect"></playground>
+```playground path="/statistics/bar/demo/reflect.js" rid="bar-reflect"
+```
 
 ### Gantt Chart
 
 Implemented through `group: true`, can be configured as an object to adjust group spacing.
 
-<Playground path="/statistics/bar/demo/gantt.js" rid="bar-gantt"></playground>
+```playground path="/statistics/bar/demo/gantt.js" rid="bar-gantt"
+```
 
 ## Configuration
 

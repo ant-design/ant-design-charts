@@ -7,64 +7,96 @@
     {
       "filename": "column.js",
       "title": {
-        "zh": "柱形图",
-        "en": "Column Chart"
+        "zh": "字母频率柱状图",
+        "en": "Letter frequency columns"
+      },
+      "description": {
+        "zh": "用柱高比较不同字母的出现频率。",
+        "en": "Compare letter frequencies by column height."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*5u8UTb6iifcAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "background.js",
       "title": {
-        "zh": "柱形图背景色",
-        "en": "Column plot background color"
+        "zh": "带背景的柱状图",
+        "en": "Columns with tracks"
+      },
+      "description": {
+        "zh": "用背景柱衬托各个时长区间的实际值。",
+        "en": "Show actual values against tracks for each duration band."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*JmidTopluAYAAAAAQmAAAAgAemJ7AQ/fmt.avif"
     },
     {
       "filename": "color.js",
       "title": {
-        "zh": "自定义柱状图颜色",
-        "en": "Column plot color"
+        "zh": "按数值着色柱状图",
+        "en": "Column colors by value"
+      },
+      "description": {
+        "zh": "按数值条件改变各柱的填充色。",
+        "en": "Change column fill according to the value."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*yrKvQZUMaVoAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "column-maxwidth.js",
       "title": {
-        "zh": "限制宽度的柱形图",
-        "en": "Column with maxWidth"
+        "zh": "柱宽上限",
+        "en": "Maximum column width"
+      },
+      "description": {
+        "zh": "限制柱宽，避免类别较少时柱子过宽。",
+        "en": "Cap column width so sparse categories stay readable."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*j1LdS6KxxsAAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "slider.js",
       "title": {
-        "zh": "带缩略轴柱状图",
-        "en": "Column plot with slider"
+        "zh": "柱状图范围滑块",
+        "en": "Column range slider"
+      },
+      "description": {
+        "zh": "拖动滑块，筛选要查看的城市区间。",
+        "en": "Drag the slider to choose a range of cities."
       },
       "screenshot": "https://gw.alipayobjects.com/mdn/rms_d314dd/afts/img/A*QhoHQ4QIts0AAAAAAAAAAAAAARQnAQ"
     },
     {
       "filename": "scrollbar.js",
       "title": {
-        "zh": "带滚动条柱状图",
-        "en": "Column plot with scrollbar"
+        "zh": "柱状图横向滚动",
+        "en": "Scrollable columns"
+      },
+      "description": {
+        "zh": "滚动查看未显示的城市销售额。",
+        "en": "Scroll to see sales for cities outside the current view."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*9TgiRbYJBUsAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "region-annotation.js",
       "title": {
-        "zh": "带辅助框标注的基础柱状图",
-        "en": "Basic column plot with region annotation"
+        "zh": "柱状图区间标注",
+        "en": "Shaded column range"
+      },
+      "description": {
+        "zh": "用背景色标出一段月份范围。",
+        "en": "Shade a range of months behind the columns."
       },
       "screenshot": "https://gw.alipayobjects.com/zos/antfincdn/ceFSs9FuNn/2922d5e4-df5f-4512-8f8f-6f2ec258c7b8.png"
     },
     {
       "filename": "range.js",
       "title": {
-        "zh": "区间柱形图",
-        "en": "Range Column Chart"
+        "zh": "区间柱状图",
+        "en": "Range columns"
+      },
+      "description": {
+        "zh": "从起始值画到结束值，表示每月盈亏变化。",
+        "en": "Draw from start to end values to show monthly profit changes."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*OAr7RpZGGtwAAAAAAAAAAAAADmJ7AQ/original"
     },
@@ -72,103 +104,155 @@
       "filename": "group-and-stack.js",
       "title": {
         "zh": "分组堆叠柱状图",
-        "en": "Group and stack Column Chart"
+        "en": "Grouped stacked columns"
+      },
+      "description": {
+        "zh": "按组并排对比订单金额，并展示子类构成。",
+        "en": "Compare order totals by group and see their subcategory mix."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*PflbQJXr-WQAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "stacked.js",
       "title": {
-        "zh": "堆叠柱形图",
-        "en": "Stacked Column Chart"
+        "zh": "堆叠人口柱状图",
+        "en": "Stacked population columns"
+      },
+      "description": {
+        "zh": "按年龄组堆叠，比较各州人口总量与构成。",
+        "en": "Stack age groups to compare state populations and their mix."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*MMRnQbTjazcAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "connect-area.js",
       "title": {
-        "zh": "自定义联通区域样式柱状图",
-        "en": "Stacked column plot with connectedArea"
+        "zh": "堆叠柱连接带",
+        "en": "Bands between stacks"
+      },
+      "description": {
+        "zh": "连接相邻柱的同类分段，追踪分类变化。",
+        "en": "Connect matching segments across adjacent stacks."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*_f0VT6nfCE4AAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "annotation-label.js",
       "title": {
-        "zh": "借助图形标注展示总计 label",
-        "en": "Show total label with annotations"
+        "zh": "堆叠柱总量标注",
+        "en": "Stack totals"
+      },
+      "description": {
+        "zh": "在堆叠柱顶显示各组总量。",
+        "en": "Label each stack with its total at the top."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*ZdrbR4mdg9sAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "group-padding.js",
       "title": {
-        "zh": "分组柱状图",
-        "en": "Grouped Column plot"
+        "zh": "分组柱间距",
+        "en": "Column group spacing"
+      },
+      "description": {
+        "zh": "调整降雨量分组内、组间的柱子间距。",
+        "en": "Adjust spacing within and between rainfall groups."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*N3Q6TYd410QAAAAAQoAAAAgAemJ7AQ/fmt.avif"
     },
     {
       "filename": "dodge-padding.js",
       "title": {
-        "zh": "分组柱状图像素级组内柱子间距",
-        "en": "DodgePadding of grouped column plot"
+        "zh": "并排柱留白",
+        "en": "Space between paired columns"
+      },
+      "description": {
+        "zh": "给并排的降雨量柱留出间隙。",
+        "en": "Add gaps between side-by-side rainfall columns."
       },
       "screenshot": "https://gw.alipayobjects.com/zos/antfincdn/VL8xZlzwm5/2d96f1be-83c6-47c8-8a02-6023ecdbe035.png"
     },
     {
       "filename": "change-data.js",
       "title": {
-        "zh": "数据更新",
-        "en": "Change Data"
+        "zh": "柱状图实时更新",
+        "en": "Live column updates"
+      },
+      "description": {
+        "zh": "定时更新数据，观察柱高随之变化。",
+        "en": "Watch columns change as data updates on a timer."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*b5Q8R6DHJZMAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "conversion-tag.js",
       "title": {
-        "zh": "带转化率柱状图",
-        "en": "Column plot with conversion tag"
+        "zh": "柱状图转化率",
+        "en": "Column conversion labels"
+      },
+      "description": {
+        "zh": "在相邻步骤之间标出转化比例。",
+        "en": "Label conversion rates between consecutive steps."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*YHpIRrooM4AAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "percent.js",
       "title": {
-        "zh": "百分比柱状图",
-        "en": "Percent Column plot"
+        "zh": "百分比堆叠柱状图",
+        "en": "100% stacked columns"
+      },
+      "description": {
+        "zh": "比较每一年各国家在总量中的占比。",
+        "en": "Compare each country's share of the yearly total."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*3FTARIxIDHMAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "label-text.js",
       "title": {
-        "zh": "自定义坐标轴标签",
-        "en": "Customize axis labels"
+        "zh": "带图标的轴标签",
+        "en": "Axis labels with icons"
+      },
+      "description": {
+        "zh": "为排名靠前的分类添加图标。",
+        "en": "Add icons to the highest-ranked categories."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*X_B0Q7Co9xEAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "tooltip.js",
       "title": {
-        "zh": "自定义提示",
-        "en": "Customize tooltip"
+        "zh": "堆叠柱自定义提示",
+        "en": "Stacked column tooltip"
+      },
+      "description": {
+        "zh": "悬停柱子，查看自定义的分组数据。",
+        "en": "Hover over a stack for a custom breakdown."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*lZu1Q5vMEewAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "legend.js",
       "title": {
-        "zh": "自定义Legend",
-        "en": "Customize legend"
+        "zh": "图片图例",
+        "en": "Image legend markers"
+      },
+      "description": {
+        "zh": "用品牌图片替换默认图例标记。",
+        "en": "Replace default legend marks with brand images."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*FFVDR4pgMPgAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "25d.js",
       "title": {
-        "zh": "2.5D 柱状图",
-        "en": "2.5D Column Chart"
+        "zh": "立体柱状图",
+        "en": "2.5D columns"
+      },
+      "description": {
+        "zh": "用带透视的柱形呈现各时长区间。",
+        "en": "Use perspective columns for the duration bands."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*wXEWRIbUJ7cAAAAAAAAAAAAADmJ7AQ/original"
     }

@@ -21,19 +21,23 @@ order: 10
 
 ### 基础用法
 
-<Playground path="/statistics/sankey/demo/alipay.js" rid="sankey-alipay"></playground>
+```playground path="/statistics/sankey/demo/alipay.js" rid="sankey-alipay"
+```
 
 ### 节点排序
 
-<Playground path="/statistics/sankey/demo/node-sort-sankey.js" rid="sankey-node-sort"></playground>
+```playground path="/statistics/sankey/demo/node-sort-sankey.js" rid="sankey-node-sort"
+```
 
 ### 自定义节点颜色
 
-<Playground path="/statistics/sankey/demo/color.js" rid="sankey-color"></playground>
+```playground path="/statistics/sankey/demo/color.js" rid="sankey-color"
+```
 
 ### 自定边颜色
 
-<Playground path="/statistics/sankey/demo/edge.js" rid="sankey-edge"></playground>
+```playground path="/statistics/sankey/demo/edge.js" rid="sankey-edge"
+```
 
 
 ## 配置项

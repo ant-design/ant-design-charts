@@ -22,19 +22,23 @@ order: 6
 
 ### 基础用法
 
-<Playground path="/statistics/funnel/demo/funnel.js" rid="funnel-basic"></playground>
+```playground path="/statistics/funnel/demo/funnel.js" rid="funnel-basic"
+```
 
 ### 不同形状
 
-<Playground path="/statistics/funnel/demo/pyramid.js" rid="funnel-pyramid"></playground>
+```playground path="/statistics/funnel/demo/pyramid.js" rid="funnel-pyramid"
+```
 
 ### 转置
 
-<Playground path="/statistics/funnel/demo/transpose.js" rid="funnel-transpose"></playground>
+```playground path="/statistics/funnel/demo/transpose.js" rid="funnel-transpose"
+```
 
 ### 镜像对比
 
-<Playground path="/statistics/funnel/demo/mirror-funnel.js" rid="funnel-mirror"></playground>
+```playground path="/statistics/funnel/demo/mirror-funnel.js" rid="funnel-mirror"
+```
 
 
 ## 配置项

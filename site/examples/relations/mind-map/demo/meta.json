@@ -7,56 +7,84 @@
     {
       "filename": "auto-children.js",
       "title": {
-        "zh": "思维导图",
-        "en": "Mind Map with Auto Children"
+        "zh": "双向思维导图",
+        "en": "Two-sided mind map"
+      },
+      "description": {
+        "zh": "自动将主题分支排在中心两侧。",
+        "en": "Automatically place topic branches on both sides."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*1oVLTJtANRoAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "right-children.js",
       "title": {
-        "zh": "思维导图-子节点右侧分布",
-        "en": "Mind Map with Right Children"
+        "zh": "向右展开导图",
+        "en": "Right-facing mind map"
+      },
+      "description": {
+        "zh": "将所有主题分支排在中心的右侧。",
+        "en": "Place all topic branches to the right of the root."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*KUJCT78B2p4AAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "left-children.js",
       "title": {
-        "zh": "思维导图-子节点左侧分布",
-        "en": "Mind Map with Left Children"
+        "zh": "向左展开导图",
+        "en": "Left-facing mind map"
+      },
+      "description": {
+        "zh": "将所有主题分支排在中心的左侧。",
+        "en": "Place all topic branches to the left of the root."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*dXyvTJ2dh4wAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "linear-type.js",
       "title": {
-        "zh": "线条风格思维导图",
-        "en": "Mind Map with Outlined Nodes"
+        "zh": "线条思维导图",
+        "en": "Linear mind map"
+      },
+      "description": {
+        "zh": "用线条串联主题和子主题。",
+        "en": "Connect topics and subtopics with simple lines."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*K1f6T7pMh2AAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "boxed-type.js",
       "title": {
-        "zh": "方框风格思维导图",
-        "en": "Mind Map with Boxed Nodes"
+        "zh": "方框思维导图",
+        "en": "Boxed mind map"
+      },
+      "description": {
+        "zh": "为节点加方框，让主题更易辨认。",
+        "en": "Box each topic so it stands out from its branch."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*cce0Sa7DR3cAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "custom-node.js",
       "title": {
-        "zh": "自定义节点样式",
-        "en": "Mind Map with Custom Nodes"
+        "zh": "自定义导图节点",
+        "en": "Custom mind map nodes"
+      },
+      "description": {
+        "zh": "替换默认节点，定制主题的显示样式。",
+        "en": "Replace the default node with a custom topic design."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*sB8PT7k8NmIAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "collapse-expand.js",
       "title": {
-        "zh": "动态展开/收起子节点",
-        "en": "Expand/Collapse Children"
+        "zh": "导图折叠分支",
+        "en": "Collapsible mind map"
+      },
+      "description": {
+        "zh": "收起或展开子主题，聚焦部分分支。",
+        "en": "Collapse or expand subtopics to focus on a branch."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*5TNBR5YBjlYAAAAAAAAAAAAADmJ7AQ/original"
     }

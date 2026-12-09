@@ -18,19 +18,23 @@ order: 10
 
 ### 基础用法
 
-<Playground path="/statistics/venn/demo/basic.js" rid="venn-basic"></playground>
+```playground path="/statistics/venn/demo/basic.js" rid="venn-basic"
+```
 
 ### 自定义颜色
 
-<Playground path="/statistics/venn/demo/custom-color.js" rid="venn-custom-color"></playground>
+```playground path="/statistics/venn/demo/custom-color.js" rid="venn-custom-color"
+```
 
 ### 添加标签
 
-<Playground path="/statistics/venn/demo/label.js" rid="venn-label"></playground>
+```playground path="/statistics/venn/demo/label.js" rid="venn-label"
+```
 
 ### 元素交互
 
-<Playground path="/statistics/venn/demo/interaction.js" rid="venn-interaction"></playground>
+```playground path="/statistics/venn/demo/interaction.js" rid="venn-interaction"
+```
 
 
 ## 配置项

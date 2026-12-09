@@ -7,16 +7,24 @@
     {
       "filename": "treemap.js",
       "title": {
-        "zh": "矩阵树图",
-        "en": "Treemap Chart"
+        "zh": "层级矩形树图",
+        "en": "Hierarchy treemap"
+      },
+      "description": {
+        "zh": "用嵌套矩形显示层级，面积表示数值。",
+        "en": "Use nested rectangles for hierarchy and area for value."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*T2zHS6J1cGMAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "drill-down.js",
       "title": {
-        "zh": "钻取",
-        "en": "Drill Down"
+        "zh": "商品分类下钻",
+        "en": "Treemap drill-down"
+      },
+      "description": {
+        "zh": "点击商品分类，展开下一级的明细。",
+        "en": "Click a product category to see the next level."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*FwWXQqqpc_UAAAAAAAAAAAAADmJ7AQ/original"
     }

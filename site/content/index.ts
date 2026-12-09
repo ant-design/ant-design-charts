@@ -1,7 +1,6 @@
 import { globSync, readFileSync } from 'node:fs';
 import { basename, dirname, extname, resolve } from 'node:path';
 import { load } from 'js-yaml';
-import manifest from '../package.json' with { type: 'json' };
 import type { Article, ArticleDemo, Locale, Redirect, Site } from '../viste/types.ts';
 
 export const root = resolve(import.meta.dirname, '..');
@@ -50,11 +49,18 @@ const sections: Record<string, Localized> = {
 const categoryOrder = ['case', 'statistics', 'relations', 'maps'];
 const groupOrder = ['plots', 'graphs', 'maps', 'graphs-common', 'graphs-demos', 'interaction', 'scale', 'animate', 'theme', 'data'];
 
-export interface Demo {
+interface DemoCopy {
+  title: Localized;
+  description: Localized;
+}
+
+interface DemoEntry extends DemoCopy {
+  filename: string;
+}
+
+interface Demo extends DemoCopy {
   id: string;
   source: string;
-  title: Localized;
-  description?: Partial<Localized>;
 }
 
 interface Example {
@@ -69,7 +75,7 @@ const examples = globSync('examples/*/*/demo/meta.json', { cwd: root }).map((fil
   const path = dirname(dirname(file));
   const metadata = JSON.parse(readFileSync(resolve(root, file), 'utf8')) as {
     title: Localized;
-    demos: { filename: string; title: Localized; description?: Partial<Localized> }[];
+    demos: DemoEntry[];
   };
   const readIndex = (language: Language) => readMarkdown(`${path}/index.${language}.md`).meta;
   const zh = readIndex('zh');
@@ -88,6 +94,9 @@ const examples = globSync('examples/*/*/demo/meta.json', { cwd: root }).map((fil
   || a.order - b.order || a.path.localeCompare(b.path));
 
 export const demosByPath = new Map(examples.flatMap(({ demos }) => demos.map((demo) => [demo.source, demo] as const)));
+const graphDemosDir = 'docs/components/graphs-demos';
+const graphDemos = JSON.parse(readFileSync(resolve(root, graphDemosDir, 'meta.json'), 'utf8')) as { demos: DemoEntry[] };
+export const graphDemosByPath = new Map(graphDemos.demos.map(({ filename, ...copy }) => [`${graphDemosDir}/${filename}`, copy]));
 
 export function docPath(file: string) {
   return file.replace(/^docs\//, '').replace(/(?:\.(?:zh|en))?\.md$/, '')
@@ -152,7 +161,10 @@ function mergeComponentDemos(articles: Article[], language: Language) {
 }
 
 const logoUrl = '/brand/logo.png';
-const heroUrl = '/brand/hero.png';
+const heroArtwork = {
+  src: 'https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*wi05Q7Za5ZIAAAAAAAAAAAAADmJ7AQ/original',
+  alt: '', width: 1756, height: 1734,
+};
 const featureImages = ['/brand/statistics.webp', '/brand/relations.webp', '/brand/map-layers.webp'];
 const repository = 'https://github.com/ant-design/ant-design-charts';
 
@@ -180,19 +192,20 @@ function locale(lang: Language): Locale {
       home: '首页', skip: '跳到正文', navigation: '主导航', menu: '菜单', languages: '语言',
       source: 'Markdown 源文', onThisPage: '本页目录', browse: '浏览页面', copy: '复制',
       copied: '已复制', copyPage: '复制全文', previous: '上一篇', next: '下一篇',
-      all: '全部', categories: '示例分类', examples: '代码演示', demoSource: '查看代码', hideDemoSource: '收起代码',
+      all: '全部', categories: '示例分类', examples: '代码演示', demoSource: '查看代码', demoNotes: '示例说明', hideDemoSource: '收起代码',
       preview: '图表预览', runDemo: '运行', demoWide: '宽屏', codeEditor: '代码编辑器', search: '搜索', close: '关闭',
     } : undefined,
     navigation,
     home: {
-      title: zh ? 'React 可视化组件库' : 'React Visualization Library',
-      headline: zh ? 'React 可视化组件库' : 'React Visualization Library',
-      description: zh ? '用简洁的 React API 创建统计图表、关系图和地图。' :
-        'Build statistical charts, graphs, and maps with a straightforward React API.',
-      artwork: { src: '/brand/hero-cover.webp', alt: '', width: 1440, height: 760 },
+      title: zh ? 'React 数据可视化组件库' : 'Data Visualization for React',
+      tagline: zh ? '看见数据的全貌' : 'See the whole picture',
+      headline: zh ? 'React 数据可视化组件库' : 'Data Visualization for React',
+      description: zh ? '用统计图表发现趋势，用关系图理清联系，用地图探索空间分布。' :
+        'Spot trends in charts, trace connections in graphs, and explore spatial patterns on maps.',
+      artwork: heroArtwork,
       actions: [
-        { label: zh ? '开始使用' : 'Get started', href: 'manual/getting-started/' },
-        { label: sections.components[lang], href: 'components/overview/' },
+        { label: zh ? '快速开始' : 'Quick start', href: 'manual/getting-started/' },
+        { label: zh ? '探索组件' : 'Components', href: 'components/overview/' },
       ],
       features: {
         title: zh ? '选择图表类型' : 'Explore chart types',
@@ -223,8 +236,7 @@ export const site: Site = {
   name: 'Ant Design Charts',
   siteUrl: 'https://ant-design-charts.antgroup.com',
   repository: { label: 'GitHub', href: repository },
-  versionLink: { label: manifest.version, href: repository + '/releases' },
   logo: { src: logoUrl, alt: '', width: 32, height: 32 },
-  socialImage: { src: heroUrl, alt: 'Ant Design Charts', width: 640, height: 640 },
+  socialImage: { src: '/brand/hero.png', alt: 'Ant Design Charts', width: 640, height: 640 },
   locales: [locale('zh'), locale('en')],
 };

@@ -7,40 +7,60 @@
     {
       "filename": "basic-area.js",
       "title": {
-        "zh": "迷你面积",
-        "en": "tiny area plot"
+        "zh": "迷你面积图",
+        "en": "Mini area chart"
+      },
+      "description": {
+        "zh": "在小空间内用填充曲线展示走势。",
+        "en": "Show a trend in a small space with a filled curve."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*e7gFTKK4RXwAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "area-annotation.js",
       "title": {
-        "zh": "带辅助信息的迷你面积图",
-        "en": "Tiny area plot with annotations"
+        "zh": "迷你面积图参考线",
+        "en": "Mini area reference lines"
+      },
+      "description": {
+        "zh": "用两条水平线标出面积图的参考值。",
+        "en": "Add two horizontal benchmarks to a mini area chart."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*4DlNQrsCYZAAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "filled-area.js",
       "title": {
-        "zh": "平铺填充迷你面积图",
-        "en": "Filled tiny area plot"
+        "zh": "浅色迷你面积图",
+        "en": "Mini area with light fill"
+      },
+      "description": {
+        "zh": "用半透明填充呈现平滑趋势。",
+        "en": "Use a translucent fill beneath a smooth trend."
       },
       "screenshot": "https://gw.alipayobjects.com/mdn/rms_d314dd/afts/img/A*tN1MTpkoO8gAAAAAAAAAAAAAARQnAQ"
     },
     {
       "filename": "basic-column.js",
       "title": {
-        "zh": "迷你柱形图",
-        "en": "tiny column plot"
+        "zh": "迷你柱状图",
+        "en": "Mini column chart"
+      },
+      "description": {
+        "zh": "用紧凑的柱形比较一组数值。",
+        "en": "Compare a series of values with compact columns."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*AHtKS7goLgkAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "column-annotation.js",
       "title": {
-        "zh": "带辅助线的迷你柱形图",
-        "en": "Tiny column plot with annotation"
+        "zh": "迷你柱状图参考线",
+        "en": "Mini column reference line"
+      },
+      "description": {
+        "zh": "用带标签的虚线标记参考值。",
+        "en": "Mark a benchmark with a labeled dashed line."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*SucISYgPzscAAAAAAAAAAAAADmJ7AQ/original"
     },
@@ -48,15 +68,23 @@
       "filename": "basic-line.js",
       "title": {
         "zh": "迷你折线图",
-        "en": "Tiny line plot"
+        "en": "Mini line chart"
+      },
+      "description": {
+        "zh": "用紧凑的平滑折线展示数据起伏。",
+        "en": "Show a series of ups and downs with a compact line."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*7mspQrtT-VYAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "line-annotation.js",
       "title": {
-        "zh": "带辅助线的迷你折线图",
-        "en": "Tiny line plot with annotation"
+        "zh": "迷你折线图参考线",
+        "en": "Mini line reference lines"
+      },
+      "description": {
+        "zh": "添加水平参考线，便于判断趋势所处区间。",
+        "en": "Add horizontal benchmarks to put the trend in context."
       },
       "screenshot": "https://gw.alipayobjects.com/mdn/rms_d314dd/afts/img/A*KShOSrCq0X4AAAAAAAAAAAAAARQnAQ"
     },
@@ -64,22 +92,22 @@
       "filename": "basic-progress.js",
       "title": {
         "zh": "迷你进度条",
-        "en": "Tiny progress bar"
+        "en": "Mini progress bar"
       },
       "description": {
-        "zh": "用横向进度条和百分比标签展示完成度。",
-        "en": "Show progress with a horizontal bar and a percentage label."
+        "zh": "用条形填充和数字展示完成百分比。",
+        "en": "Show completion with a filled bar and a percentage."
       }
     },
     {
       "filename": "ring.js",
       "title": {
-        "zh": "迷你环图",
-        "en": "Tiny ring chart"
+        "zh": "迷你进度环",
+        "en": "Mini progress ring"
       },
       "description": {
-        "zh": "用环形进度和居中的百分比展示完成度。",
-        "en": "Show progress with a ring and a centered percentage."
+        "zh": "用圆环展示进度，并在中心标注百分比。",
+        "en": "Show progress in a ring with the percentage at its center."
       }
     }
   ]

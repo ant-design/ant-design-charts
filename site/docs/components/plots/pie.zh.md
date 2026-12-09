@@ -17,29 +17,35 @@ order: 3
 
 ### 基础用法
 
-<Playground path="/statistics/pie/demo/basic.js" rid="pie-basic"></playground>
+```playground path="/statistics/pie/demo/basic.js" rid="pie-basic"
+```
 
 ### 调整标签位置
 
-<Playground path="/statistics/pie/demo/outer-label.js" rid="pie-outer-label"></playground>
+```playground path="/statistics/pie/demo/outer-label.js" rid="pie-outer-label"
+```
 
 ### 自定义标签
 
 通过 `label.render` 实现。
 
-<Playground path="/statistics/pie/demo/custom-label.js" rid="pie-custom-label"></playground>
+```playground path="/statistics/pie/demo/custom-label.js" rid="pie-custom-label"
+```
 
 ### 调整内径
 
-<Playground path="/statistics/pie/demo/basic-donut.js" rid="pie-basic-donut"></playground>
+```playground path="/statistics/pie/demo/basic-donut.js" rid="pie-basic-donut"
+```
 
 ### 设置绘制区域
 
-<Playground path="/statistics/pie/demo/quarter-circle.js" rid="pie-quarter-circle"></playground>
+```playground path="/statistics/pie/demo/quarter-circle.js" rid="pie-quarter-circle"
+```
 
 ### 图片填充
 
-<Playground path="/statistics/pie/demo/pie-texture.js" rid="pie-pie-texture"></playground>
+```playground path="/statistics/pie/demo/pie-texture.js" rid="pie-pie-texture"
+```
 
 ## 配置项
 

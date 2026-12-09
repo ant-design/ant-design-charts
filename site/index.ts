@@ -1,9 +1,8 @@
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import { readMarkdown, root, site } from './content/index.ts';
+import { root, site } from './content/index.ts';
 import { buildPreviews } from './demos.ts';
 import { checkLinks } from './viste/check.ts';
-import { renderHomeMarkdown } from './viste/markdown.ts';
 import { renderPage } from './viste/render.ts';
 import { createSite, escapeHtml as h } from './viste/routes.ts';
 import type { Redirect } from './viste/types.ts';
@@ -27,12 +26,9 @@ const alias = (href: string, fragments?: Redirect['fragments']) => `<!doctype ht
 
 for (const page of context.pages) {
   const folder = page.href.slice(context.base.length);
-  if (page.kind === 'home') files.set(folder + 'index.md', renderHomeMarkdown(context, page.locale));
-  if (page.kind === 'article') {
-    const { text } = readMarkdown(page.article.source);
-    files.set(folder + 'index.md', `# ${page.title}\n\n${text.trim()}\n`);
-  }
-  files.set(folder + 'index.html', renderPage(context, page));
+  const { html, markdown } = renderPage(context, page);
+  files.set(folder + 'index.md', markdown);
+  files.set(folder + 'index.html', html);
 }
 
 for (const [path, { href, fragments }] of context.redirects) {

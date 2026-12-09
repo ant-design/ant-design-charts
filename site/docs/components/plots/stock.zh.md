@@ -22,11 +22,13 @@ order: 10
 
 ### 基础用法
 
-<Playground path="/statistics/stock/demo/basic.js" rid="stock-basic"></playground>
+```playground path="/statistics/stock/demo/basic.js" rid="stock-basic"
+```
 
 ### 线阴样式
 
-<Playground path="/statistics/stock/demo/line.js" rid="stock-line"></playground>
+```playground path="/statistics/stock/demo/line.js" rid="stock-line"
+```
 
 ## 配置项
 

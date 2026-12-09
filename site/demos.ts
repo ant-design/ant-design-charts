@@ -37,8 +37,12 @@ export function redirectPreview(input: DemoInput, href: string) {
   registerPreview(input, { href }, true);
 }
 
+export function readDemoSource(input: DemoInput) {
+  return input.code ?? readFileSync(resolve(root, input.source), 'utf8');
+}
+
 function registerPreview(input: DemoInput, { href, anchor, card, preferred }: DemoPage, redirectOnly = false) {
-  const code = input.code ?? readFileSync(resolve(root, input.source), 'utf8');
+  const code = readDemoSource(input);
   // Keep the preview URLs generated before the inline snippets switched to the main package.
   const identity = input.code?.replace(/(\bfrom\s+['"])@ant-design\/charts(['"])/g, '$1@ant-design/plots$2') ?? input.source;
   const key = JSON.stringify([identity, input.language, input.component]);
@@ -71,8 +75,11 @@ export function renderDemo(input: DemoInput, title: string, labels: Labels, page
     <div class="demo-preview" data-demo-mount data-demo-module="/assets/${id}.js" aria-label="${h(title || labels.preview)}"></div>
     <pre class="demo-error" data-demo-error role="alert" hidden></pre>
   </div>`;
-  const heading = caption?.heading || (title ? (card ? `<h3>${h(title)}</h3>` : `<h2>${h(title)}</h2>`) : '');
-  const summary = caption?.description.trim() || (description ? `<p>${h(description)}</p>` : '');
+  const heading = caption?.heading?.(title || undefined) || (title ? (card ? `<h3>${h(title)}</h3>` : `<h2>${h(title)}</h2>`) : '');
+  const summary = description ? `<p>${h(description)}</p>` : caption?.notes ?? '';
+  const notes = description && caption?.notes
+    ? `<details class="demo-notes"><summary>${h(labels.demoNotes)}</summary><div>${caption.notes}</div></details>`
+    : '';
   const details = `<details class="demo-code"><summary>${h(labels.demoSource)}</summary>${source}</details>`;
   const cardControls = `<div class="demo-card-controls">
     <div class="demo-card-toolbar" hidden>
@@ -81,7 +88,7 @@ export function renderDemo(input: DemoInput, title: string, labels: Labels, page
       <button type="button" data-demo-wide aria-pressed="false">${h(labels.demoWide)}</button>
       <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="${h(labels.hideDemoSource)}">${h(labels.demoSource)}</button>
     </div>
-    ${details}
+    ${details}${notes}
   </div>`;
   return `<section class="live-demo${card ? ' demo-card' : ''}"${anchor ? ` id="${h(anchor)}"` : ''}>
     ${alias ? `<span class="demo-anchor" id="${h(alias)}"></span>` : ''}

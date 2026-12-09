@@ -7,72 +7,108 @@
     {
       "filename": "highlight.js",
       "title": {
-        "zh": "高亮",
-        "en": "Highlight"
+        "zh": "悬停高亮柱子",
+        "en": "Highlight columns on hover"
+      },
+      "description": {
+        "zh": "悬停时突出当前柱子，弱化其他柱子。",
+        "en": "Hover to highlight one column and dim the rest."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*h3zzSqWMrDkAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "select.js",
       "title": {
-        "zh": "选择",
-        "en": "Select"
+        "zh": "点击选中柱子",
+        "en": "Select columns on click"
+      },
+      "description": {
+        "zh": "点击柱子切换选中状态。",
+        "en": "Click a column to toggle its selection."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*gwt_SpgIGsMAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "brush.js",
       "title": {
-        "zh": "刷选",
-        "en": "Brush"
+        "zh": "框选高亮散点",
+        "en": "Brush to highlight points"
+      },
+      "description": {
+        "zh": "拖出选框，突出框内的散点。",
+        "en": "Drag a rectangle to highlight points inside it."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*ESblSJqW3zYAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "brush-emit.js",
       "title": {
-        "zh": "刷选事件",
-        "en": "Brush"
+        "zh": "框选范围提示",
+        "en": "Brush range tooltip"
+      },
+      "description": {
+        "zh": "框选时间段后查看提示，并可清除选区。",
+        "en": "Brush a date range to see a tooltip and clear the selection."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*kWbhQKMQp9wAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "chart-index.js",
       "title": {
-        "zh": "索引图",
-        "en": "Chart Index"
+        "zh": "移动收益基准",
+        "en": "Interactive return baseline"
+      },
+      "description": {
+        "zh": "移动参考线，按所选日期重算相对涨跌。",
+        "en": "Move the reference line to compare returns from that date."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*LaVjRbRk8EcAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "fisheye.js",
       "title": {
-        "zh": "鱼眼",
-        "en": "Fisheye"
+        "zh": "鱼眼放大散点",
+        "en": "Fisheye scatter zoom"
+      },
+      "description": {
+        "zh": "移动指针，放大附近散点而保留整体视图。",
+        "en": "Magnify nearby points while keeping the full view in sight."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*FwusQ6ohkqkAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "focus-context.js",
       "title": {
-        "zh": "图表联动",
-        "en": "Focus and Context"
+        "zh": "概览与细节联动",
+        "en": "Overview and detail"
+      },
+      "description": {
+        "zh": "在下方概览中拖选，更新上方的放大视图。",
+        "en": "Select a range in the overview to update the detail view."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*IwNsRKKyMlgAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "brush-filter.js",
       "title": {
-        "zh": "刷选过滤",
-        "en": "Brush Filter"
+        "zh": "框选过滤折线",
+        "en": "Brush to filter lines"
+      },
+      "description": {
+        "zh": "沿横轴拖选时间段，双击恢复完整范围。",
+        "en": "Drag along the time axis to filter; double-click to reset."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*JTlAQrl8-fkAAAAAQ9AAAAgAemJ7AQ/fmt.avif"
     },
     {
       "filename": "brush-reset.js",
       "title": {
-        "zh": "重置刷选",
-        "en": "Brush Reset"
+        "zh": "撤回框选过滤",
+        "en": "Undo brush filters"
+      },
+      "description": {
+        "zh": "可逐步回到先前的框选范围。",
+        "en": "Step back through previously brushed ranges."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*UFXbSYj9UL0AAAAARTAAAAgAemJ7AQ/fmt.webp"
     }

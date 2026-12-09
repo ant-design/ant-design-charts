@@ -25,11 +25,13 @@ order: 10
 
 ### 基础用法
 
-<Playground path="/statistics/treemap/demo/treemap.js" rid="treemap-basic"></playground>
+```playground path="/statistics/treemap/demo/treemap.js" rid="treemap-basic"
+```
 
 ### 图表砖取
 
-<Playground path="/statistics/treemap/demo/drill-down.js" rid="treemap-drill-down"></playground>
+```playground path="/statistics/treemap/demo/drill-down.js" rid="treemap-drill-down"
+```
 
 ## 配置项
 

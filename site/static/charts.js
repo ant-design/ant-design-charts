@@ -92,7 +92,7 @@ for (const gallery of document.querySelectorAll('[data-component-gallery]')) {
     }
     for (const card of cards) {
       const categories = card.dataset.category.split(' ');
-      card.hidden = ![...selected].every((value) => categories.includes(value));
+      card.hidden = selected.size > 0 && !categories.some((value) => selected.has(value));
     }
     empty.hidden = cards.some((card) => !card.hidden);
   });

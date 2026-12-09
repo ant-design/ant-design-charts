@@ -7,8 +7,12 @@
     {
       "filename": "bullet.js",
       "title": {
-        "zh": "子弹图",
-        "en": "Bullet"
+        "zh": "满意度与目标",
+        "en": "Satisfaction vs. target"
+      },
+      "description": {
+        "zh": "在分档背景上对照实际得分和目标值。",
+        "en": "Compare a score and target against performance bands."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_za7we3/afts/img/A*R4hCRJwwMhgAAAAAAAAAAAAADo2bAQ/original"
     },
@@ -16,15 +20,23 @@
       "filename": "bullets.js",
       "title": {
         "zh": "多指标子弹图",
-        "en": "Bullets"
+        "en": "Multiple bullet metrics"
+      },
+      "description": {
+        "zh": "汇总多个满意度指标，并分别对照目标。",
+        "en": "Compare several satisfaction measures with their targets."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_za7we3/afts/img/A*2VHuTLQBDJgAAAAAAAAAAAAADo2bAQ/original"
     },
     {
       "filename": "bullet-vertical.js",
       "title": {
-        "zh": "子弹图 垂直方向",
-        "en": "Bullet vertical"
+        "zh": "纵向子弹图",
+        "en": "Vertical bullet chart"
+      },
+      "description": {
+        "zh": "纵向排列实际得分、目标和评估区间。",
+        "en": "Arrange the score, target, and bands vertically."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_za7we3/afts/img/A*8IYYQorPr_4AAAAAAAAAAAAADo2bAQ/original"
     },
@@ -32,23 +44,35 @@
       "filename": "bullet-group.js",
       "title": {
         "zh": "分组子弹图",
-        "en": "Bullet group"
+        "en": "Grouped bullet chart"
+      },
+      "description": {
+        "zh": "按评分等级比较实际值，红线标出目标。",
+        "en": "Compare measures by rating, with targets in red."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_za7we3/afts/img/A*kAwGRZaRy3wAAAAAAAAAAAAADo2bAQ/original"
     },
     {
       "filename": "bullets-group.js",
       "title": {
-        "zh": "分组多指标子弹图",
-        "en": "Bullets group"
+        "zh": "分组子弹图配色",
+        "en": "Grouped bullet colors"
+      },
+      "description": {
+        "zh": "分别着色评估区间、实际值和目标。",
+        "en": "Use separate palettes for bands, measures, and targets."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_za7we3/afts/img/A*u_YoTKv82soAAAAAAAAAAAAADo2bAQ/original"
     },
     {
       "filename": "bullet-more-cfg.js",
       "title": {
-        "zh": "子弹图 更多配置",
-        "en": "Bullet more Config"
+        "zh": "自定义子弹图样式",
+        "en": "Custom bullet styles"
+      },
+      "description": {
+        "zh": "分别调整区间、实际值和目标标记的样式。",
+        "en": "Style the ranges, measures, and target markers separately."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_za7we3/afts/img/A*RI6-TYu5QaMAAAAAAAAAAAAADo2bAQ/original"
     }

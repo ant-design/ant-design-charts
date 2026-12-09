@@ -7,12 +7,12 @@
     {
       "filename": "basic.js",
       "title": {
-        "zh": "基础折线图",
-        "en": "Basic line plot"
+        "zh": "带方形点的折线图",
+        "en": "Line with square markers"
       },
       "description": {
-        "zh": "展示数值随年份的变化，并用方形标记突出每个数据点。",
-        "en": "Track values by year and highlight each data point with a square marker."
+        "zh": "用方形标记突出每年的数据点。",
+        "en": "Mark each yearly observation with a square."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*EH-dTLnE4bcAAAAAAAAAAAAADmJ7AQ/original"
     },
@@ -20,11 +20,11 @@
       "filename": "smooth.js",
       "title": {
         "zh": "平滑折线图",
-        "en": "Smooth line plot"
+        "en": "Smooth line chart"
       },
       "description": {
-        "zh": "用平滑曲线连接各年份的数据点，便于观察整体趋势。",
-        "en": "Connect yearly values with a smooth curve to show the overall trend."
+        "zh": "用平滑曲线连接各年份的数据点。",
+        "en": "Connect yearly observations with a smooth curve."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*pWz1QKXbkB8AAAAAQcAAAAgAemJ7AQ/fmt.avif"
     },
@@ -32,87 +32,131 @@
       "filename": "line-var-size.js",
       "title": {
         "zh": "变宽折线图",
-        "en": "Var Size Line Chart"
+        "en": "Variable-width lines"
+      },
+      "description": {
+        "zh": "线宽随数值变化，颜色区分系列。",
+        "en": "Vary line width by value and color by series."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*2G1GRr60VI0AAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "connect-nulls.js",
       "title": {
-        "zh": "连接空值",
-        "en": "Connect nulls plot"
+        "zh": "跨过缺失值",
+        "en": "Connect across gaps"
+      },
+      "description": {
+        "zh": "连接缺失区间两端的有效数据点。",
+        "en": "Connect the valid points on either side of missing values."
       },
       "screenshot": "https://mdn.alipayobjects.com/mdn/huamei_qa8qxu/afts/img/A*46DiTJLA2t8AAAAAAAAAAAAADmJ7AQ"
     },
     {
       "filename": "series.js",
       "title": {
-        "zh": "系列折线图",
-        "en": "Series Line plot"
+        "zh": "同色多折线",
+        "en": "Multiple lines, one color"
+      },
+      "description": {
+        "zh": "用同一种颜色展示各地区的失业趋势。",
+        "en": "Show regional unemployment trends in the same color."
       },
       "screenshot": "https://mdn.alipayobjects.com/mdn/huamei_qa8qxu/afts/img/A*y84BS5AqJLYAAAAAAAAAAAAADmJ7AQ"
     },
     {
       "filename": "normalize.js",
       "title": {
-        "zh": "归一化折线图",
-        "en": "Normalize Line plot"
+        "zh": "指数归一化折线",
+        "en": "Normalized index lines"
+      },
+      "description": {
+        "zh": "对齐各指数的起点，比较相对涨跌。",
+        "en": "Align index baselines to compare relative returns."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*S3FFTaw_HTUAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "color.js",
       "title": {
-        "zh": "多色折线图",
-        "en": "Colors Line plot"
+        "zh": "折线按天气分色",
+        "en": "Line colors by weather"
+      },
+      "description": {
+        "zh": "按不同天气状况给折线区段着色。",
+        "en": "Color line segments by weather condition."
       },
       "screenshot": "https://mdn.alipayobjects.com/mdn/huamei_qa8qxu/afts/img/A*WVwSRa-HQAcAAAAAAAAAAAAADmJ7AQ"
     },
     {
       "filename": "line-threshold.js",
       "title": {
-        "zh": "阈值折线图",
-        "en": "Threshold Line Chart"
+        "zh": "折线阈值分色",
+        "en": "Line threshold colors"
+      },
+      "description": {
+        "zh": "超过温度阈值的部分显示为红色。",
+        "en": "Color temperatures above the threshold red."
       },
       "screenshot": "https://mdn.alipayobjects.com/mdn/huamei_qa8qxu/afts/img/A*YUrlS4AWYFkAAAAAAAAAAAAADmJ7AQ"
     },
     {
       "filename": "line-text.js",
       "title": {
-        "zh": "文本标记的折线图",
-        "en": "Line, Text Annotation"
+        "zh": "折线末端文字标注",
+        "en": "Line end labels"
+      },
+      "description": {
+        "zh": "在折线末端直接标注系列名称。",
+        "en": "Name each series at the end of its line."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*QQesT7AIqVgAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "slider.js",
       "title": {
-        "zh": "缩略轴",
-        "en": "Slider"
+        "zh": "折线图范围滑块",
+        "en": "Line chart range slider"
+      },
+      "description": {
+        "zh": "拖动滑块，聚焦指定日期区间。",
+        "en": "Drag the slider to focus on a date range."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*xZAVSKcWzrwAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "style-callback.js",
       "title": {
-        "zh": "通过回调函数指定折线样式",
-        "en": "Set line style through callback"
+        "zh": "按系列设置线型",
+        "en": "Line styles by series"
+      },
+      "description": {
+        "zh": "用回调为不同系列设定虚线和透明度。",
+        "en": "Set dashes and opacity by series with a callback."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*p1n4RI9YynkAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "area.js",
       "title": {
-        "zh": "添加填充色",
-        "en": "Add fill color"
+        "zh": "带填充的折线图",
+        "en": "Line with area fill"
+      },
+      "description": {
+        "zh": "填充折线下方区域，突出整体走势。",
+        "en": "Fill beneath the line to emphasize the trend."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*JfCVTo1EtU4AAAAAQaAAAAgAemJ7AQ/fmt.avif"
     },
-     {
+    {
       "filename": "sketchy.js",
       "title": {
-        "zh": "手绘风格",
-        "en": "Sketchy Style"
+        "zh": "手绘风格折线图",
+        "en": "Hand-drawn lines"
+      },
+      "description": {
+        "zh": "用手绘笔触呈现各系列趋势。",
+        "en": "Render series trends with hand-drawn strokes."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*SsgtQoRhhJEAAAAARLAAAAgAemJ7AQ/fmt.webp"
     }

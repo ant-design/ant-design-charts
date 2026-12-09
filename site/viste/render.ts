@@ -1,5 +1,5 @@
 import { prepareDocument } from '../documents.ts';
-import { renderMarkdown } from './markdown.ts';
+import { renderHomeMarkdown, renderMarkdown } from './markdown.ts';
 import { alternates, escapeHtml as h, linkHref, localeRoot, siteHref } from './routes.ts';
 import { renderSeo } from './seo.ts';
 import type { Card, Image, Labels, Link, Page, SiteContext } from './types.ts';
@@ -8,12 +8,16 @@ const english: Labels = {
   home: 'Home', skip: 'Skip to content', navigation: 'Main navigation', menu: 'Menu', languages: 'Languages',
   source: 'Markdown source', onThisPage: 'On this page', browse: 'Browse pages', copy: 'Copy', copied: 'Copied',
   copyPage: 'Copy page', previous: 'Previous', next: 'Next', all: 'All', categories: 'Example categories',
-  examples: 'Examples', demoSource: 'View code', hideDemoSource: 'Hide code', preview: 'Chart preview', runDemo: 'Run', demoWide: 'Wide view', codeEditor: 'Code editor', search: 'Search', close: 'Close',
+  examples: 'Examples', demoSource: 'View code', demoNotes: 'Example notes', hideDemoSource: 'Hide code', preview: 'Chart preview', runDemo: 'Run', demoWide: 'Wide view', codeEditor: 'Code editor', search: 'Search', close: 'Close',
 };
 const globe = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>';
 const github = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.36-1.18-3.36-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>';
 
-export function renderPage(context: SiteContext, page: Page): string {
+const homeDiagrams = [
+  ['plot', 200, 124], ['ring', 108, 86], ['network', 166, 112], ['map', 178, 112],
+] as const;
+
+export function renderPage(context: SiteContext, page: Page) {
   const { site, base } = context;
   const { locale } = page;
   const t = { ...english, ...locale.labels };
@@ -47,8 +51,7 @@ export function renderPage(context: SiteContext, page: Page): string {
       <button class="header-icon search-toggle" type="button" data-search-toggle hidden>${h(t.search)}</button>
       ${languageNav}
       ${repo?.href.startsWith('https://github.com/') ? `<a class="header-icon" href="${href(repo)}" aria-label="${h(repo.label)}" title="${h(repo.label)}">${github}</a>` : repo ? link(repo) : ''}
-      ${site.versionLink ? link(site.versionLink, 'header-version') : ''}
-      <details class="mobile-nav"><summary class="header-icon" aria-label="${h(t.menu)}"><span aria-hidden="true"></span></summary><nav aria-label="${h(t.navigation)}">${nav}${site.versionLink ? link(site.versionLink) : ''}</nav></details>
+      <details class="mobile-nav"><summary class="header-icon" aria-label="${h(t.menu)}"><span aria-hidden="true"></span></summary><nav aria-label="${h(t.navigation)}">${nav}</nav></details>
     </div>
   </div>
 </header>`;
@@ -64,14 +67,23 @@ export function renderPage(context: SiteContext, page: Page): string {
   ${item.image ? image(item.image) : ''}
 </article>`;
   let body: string;
+  let markdown: string;
   if (page.kind === 'home') {
+    markdown = renderHomeMarkdown(context, locale);
     body = `<main id="main">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-art" data-hero-demo>${home.artwork ? image(home.artwork, false) : ''}</div>
     <div class="hero-content container">
-      <h1 id="hero-title"><span class="hero-title-line"><strong>${h(site.name)}</strong></span> ${h(home.headline)}</h1>
-      <p>${h(home.description)}</p>
+      <div class="hero-brandline">
+        <h1 id="hero-title">${h(site.name)}</h1>
+        ${home.tagline ? `<p class="hero-tagline">${h(home.tagline)}</p>` : ''}
+      </div>
+      <p class="hero-headline">${h(home.headline)}</p>
+      <p class="hero-description">${h(home.description)}</p>
       <div class="hero-actions">${home.actions.map((item, index) => item ? link(item, index ? 'button' : 'button primary') : '').join('')}</div>
+    </div>
+    <div class="hero-stage" aria-hidden="true">
+      ${homeDiagrams.map(([name, width, height]) => `<img class="hero-diagram hero-diagram-${name}" src="${publicHref(`/brand/home-${name}.svg`)}" alt="" width="${width}" height="${height}">`).join('')}
+      ${home.artwork ? `<div class="hero-art">${image(home.artwork, false)}</div>` : ''}
     </div>
   </section>
   ${home.features?.cards.length ? `<section class="container features" aria-labelledby="features">
@@ -82,7 +94,8 @@ export function renderPage(context: SiteContext, page: Page): string {
   } else {
     const { article } = page;
     const document = prepareDocument(context, page, t);
-    const markdown = renderMarkdown(context, document.source, t, document);
+    markdown = document.markdown;
+    const rendered = renderMarkdown(context, document.source, t, document);
     const groups = new Map<string, Page[]>();
     const siblings: Page[] = [];
     for (const item of context.pages) {
@@ -91,20 +104,28 @@ export function renderPage(context: SiteContext, page: Page): string {
       const group = item.article.group ?? '';
       groups.set(group, [...(groups.get(group) ?? []), item]);
     }
-    const contents = (article.showToc === false ? [] : markdown.headings).map(({ id, text, depth }) =>
+    const contents = (article.showToc === false ? [] : rendered.headings).map(({ id, text, depth }) =>
       `<a href="#${id}"${depth === 3 ? ' class="nested"' : ''}>${h(text)}</a>`).join('');
     const position = siblings.indexOf(page);
     const pagination = [[siblings[position - 1], t.previous], [siblings[position + 1], t.next]] as const;
     const chapterHome = locale.navigation.find((item) => item.section === article.section);
+    const isComponentSection = article.section === 'components';
+    const sidebarHeading = chapterHome && (isComponentSection
+      ? `<p class="chapter-section-title">${h(chapterHome.label)}</p>`
+      : `<a class="chapter-home" href="${href(chapterHome)}"><span class="chapter-icon" aria-hidden="true"></span> ${h(chapterHome.label)}</a>`);
     body = `<div class="container docs-layout">
-  <aside class="chapter-sidebar">
-    ${chapterHome ? `<a class="chapter-home" href="${href(chapterHome)}"><span class="chapter-icon" aria-hidden="true"></span> ${h(chapterHome.label)}</a>` : ''}
+  <aside class="chapter-sidebar${isComponentSection ? ' component-sidebar' : ''}">
+    ${sidebarHeading ?? ''}
     <details open data-chapters><summary>${h(t.browse)}</summary>
-      <nav aria-label="${h(t.browse)}">${[...groups.entries()].map(([group, items]) => {
-        const chapterLinks = items.map((item) => `<a href="${h(item.href)}"${item === page ? ' aria-current="page"' : ''}>${h(item.title)}</a>`);
+      <nav aria-label="${h(isComponentSection && chapterHome ? chapterHome.label : t.browse)}">${[...groups.entries()].map(([group, items], index) => {
+        const chapterLinks = items.map((item) => `<a href="${h(item.href)}"${item === page ? ' aria-current="page"' : ''}>${h(item.title)}</a>`).join('');
+        if (isComponentSection && group) return `<div class="chapter-group" role="group" aria-labelledby="chapter-group-${index}">
+          <p id="chapter-group-${index}">${h(group)}</p>
+          <div class="chapter-links">${chapterLinks}</div>
+        </div>`;
         return `<div class="chapter-group">
           ${group ? `<p>${h(group)}</p>` : ''}
-          ${chapterLinks.join('')}
+          ${chapterLinks}
         </div>`;
       }).join('')}</nav>
     </details>
@@ -117,7 +138,7 @@ export function renderPage(context: SiteContext, page: Page): string {
     <h1>${h(page.title)}</h1>
     ${page.description ? `<p class="doc-description">${h(page.description)}</p>` : ''}
     ${contents ? `<details class="inline-toc"><summary>${h(t.onThisPage)}</summary><nav aria-label="${h(t.onThisPage)}">${contents}</nav></details>` : ''}
-    ${markdown.html.trim() ? `<article class="prose">${markdown.html}</article>` : ''}
+    ${rendered.html.trim() ? `<article class="prose">${rendered.html}</article>` : ''}
     ${siblings.length > 1 ? `<nav class="doc-pagination" aria-label="${h(t.browse)}">${pagination.map(([item, label]) =>
       item ? `<a href="${h(item.href)}"><span>${h(label)}</span><strong>${h(item.title)}</strong></a>` : '<span></span>').join('')}</nav>` : ''}
   </main>
@@ -125,7 +146,7 @@ export function renderPage(context: SiteContext, page: Page): string {
 </div>`;
   }
 
-  return `<!doctype html>
+  const html = `<!doctype html>
 <html lang="${h(locale.lang)}" class="${page.kind === 'home' ? 'home-page' : 'inner-page'}">
 <head>
 <meta charset="utf-8">
@@ -137,7 +158,6 @@ ${renderSeo(context, page)}
 <link rel="stylesheet" href="${publicHref('/charts.css')}">
 <script type="module" src="${publicHref('/site.js')}"></script>
 <script type="module" src="${publicHref('/charts.js')}"></script>
-${page.kind === 'home' && home.artwork ? `<script type="module" src="${publicHref('/brand/zoom.js')}"></script>` : ''}
 ${site.logo ? `<link rel="icon" href="${publicHref(site.logo.src)}">` : ''}
 </head>
 <body>
@@ -151,4 +171,5 @@ ${footer}
 </dialog>
 </body>
 </html>\n`;
+  return { html, markdown };
 }

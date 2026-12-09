@@ -24,19 +24,23 @@ order: 10
 
 ### 基础用法
 
-<Playground path="/statistics/bullet/demo/bullet.js" rid="bullet-basic"></playground>
+```playground path="/statistics/bullet/demo/bullet.js" rid="bullet-basic"
+```
 
 ### 多指标子弹图
 
-<Playground path="/statistics/bullet/demo/bullets.js" rid="bullet-bullets"></playground>
+```playground path="/statistics/bullet/demo/bullets.js" rid="bullet-bullets"
+```
 
 ### 坐标转置
 
-<Playground path="/statistics/bullet/demo/bullet-vertical.js" rid="bullet-transpose"></playground>
+```playground path="/statistics/bullet/demo/bullet-vertical.js" rid="bullet-transpose"
+```
 
 ### 分组子弹图
 
-<Playground path="/statistics/bullet/demo/bullet-group.js" rid="bullet-group"></playground>
+```playground path="/statistics/bullet/demo/bullet-group.js" rid="bullet-group"
+```
 
 ## 配置项
 

@@ -7,176 +7,264 @@
     {
       "filename": "basic.js",
       "title": {
-        "zh": " 柱线混合",
-        "en": "Line Bar Chart"
+        "zh": "等待时长与人数",
+        "en": "Wait time and headcount"
+      },
+      "description": {
+        "zh": "用柱和曲线对照同一时段的两项指标。",
+        "en": "Compare wait time and headcount with columns and a curve."
       },
       "screenshot": "https://mdn.alipayobjects.com/mdn/huamei_qa8qxu/afts/img/A*GLvKQbqMjTQAAAAAAAAAAAAADmJ7AQ/fmt.webp"
     },
     {
       "filename": "segment.js",
       "title": {
-        "zh": " 分段图",
-        "en": "Segment Chart"
+        "zh": "同轴分段折线",
+        "en": "Segmented lines on one axis"
+      },
+      "description": {
+        "zh": "让不同样式的折线共用纵轴刻度。",
+        "en": "Draw differently styled line segments on one scale."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*t5wnSouqkP4AAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "multi-line.js",
       "title": {
-        "zh": "多轴图",
-        "en": "Multi Axis Chart"
+        "zh": "三轴气象图",
+        "en": "Three-axis weather chart"
+      },
+      "description": {
+        "zh": "在不同纵轴上对照气温、降水和蒸发量。",
+        "en": "Compare temperature, precipitation, and evaporation by axis."
       },
       "screenshot": "https://mdn.alipayobjects.com/mdn/huamei_qa8qxu/afts/img/A*BxouQYIIQ0kAAAAAAAAAAAAADmJ7AQ/fmt.webp"
     },
     {
       "filename": "common-axis.js",
       "title": {
-        "zh": "公共轴",
-        "en": "Common Axis"
+        "zh": "共轴柱线图",
+        "en": "Columns and line, shared axis"
+      },
+      "description": {
+        "zh": "用同一纵轴比较堆叠柱和折线。",
+        "en": "Compare stacked columns and a line on a shared axis."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*Q1EUTYNZMxUAAAAAQmAAAAgAemJ7AQ/fmt.webp"
     },
     {
       "filename": "pareto.js",
       "title": {
-        "zh": "帕累托图",
-        "en": "Pareto Chart"
+        "zh": "缺陷帕累托图",
+        "en": "Defect Pareto chart"
+      },
+      "description": {
+        "zh": "按频次排列缺陷，叠加累计百分比曲线。",
+        "en": "Rank defects by frequency and overlay a cumulative percentage."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*COKsS6s75kYAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "column-line.js",
       "title": {
-        "zh": "柱线混合图表",
-        "en": "Column line"
+        "zh": "柱线双轴图",
+        "en": "Columns and line"
+      },
+      "description": {
+        "zh": "同一横轴上，用两个纵轴展示两项指标。",
+        "en": "Compare two series on one time axis and separate value axes."
       },
       "screenshot": "https://gw.alipayobjects.com/mdn/rms_d314dd/afts/img/A*M4ldTo75WeEAAAAAAAAAAAAAARQnAQ"
     },
     {
       "filename": "custom-column-line.js",
       "title": {
-        "zh": "柱线混合图表-自定义样式",
-        "en": "Custom column line"
+        "zh": "带文字标注的柱线图",
+        "en": "Columns and line with notes"
+      },
+      "description": {
+        "zh": "结合柱内标签和文字标注突出关键值。",
+        "en": "Use in-column labels and text notes to flag key values."
       },
       "screenshot": "https://gw.alipayobjects.com/mdn/rms_d314dd/afts/img/A*vTPGSLODwLEAAAAAAAAAAAAAARQnAQ"
     },
     {
       "filename": "range-column-line.js",
       "title": {
-        "zh": "柱线混合图表-区间柱",
-        "en": "range-column-line"
+        "zh": "区间柱与折线",
+        "en": "Range columns and line"
+      },
+      "description": {
+        "zh": "用柱表示数值区间，用折线表示另一指标。",
+        "en": "Use columns for ranges and a line for another metric."
       },
       "screenshot": "https://gw.alipayobjects.com/mdn/rms_d314dd/afts/img/A*MEdZR5UQzosAAAAAAAAAAAAAARQnAQ"
     },
     {
       "filename": "column-multi-line.js",
       "title": {
-        "zh": "柱线混合图表-显示多折线",
-        "en": "Column multi line"
+        "zh": "单柱与多折线",
+        "en": "Columns and multiple lines"
+      },
+      "description": {
+        "zh": "在柱状指标上叠加多条趋势线。",
+        "en": "Overlay several trends on one column series."
       },
       "screenshot": "https://gw.alipayobjects.com/mdn/rms_d314dd/afts/img/A*FfmvR5_sLAEAAAAAAAAAAAAAARQnAQ"
     },
     {
       "filename": "slider-column-line.js",
       "title": {
-        "zh": "柱线混合图表-滑块",
-        "en": "Slider with column line"
+        "zh": "柱线图范围滑块",
+        "en": "Column and line range slider"
+      },
+      "description": {
+        "zh": "拖动滑块，同时筛选柱子和折线的时间段。",
+        "en": "Drag the slider to filter columns and line together."
       },
       "screenshot": "https://gw.alipayobjects.com/zos/antfincdn/fxukGXuXfg/89ea37e5-e00d-4424-b75e-1aba3ff8b633.png"
     },
     {
       "filename": "dual-line.js",
       "title": {
-        "zh": "双折线图",
-        "en": "Dual line"
+        "zh": "双轴双折线",
+        "en": "Dual-axis lines"
+      },
+      "description": {
+        "zh": "两条折线共用时间轴，各用一个纵轴。",
+        "en": "Give each of two time series its own value axis."
       },
       "screenshot": "https://gw.alipayobjects.com/mdn/rms_d314dd/afts/img/A*HS5DT4j34XEAAAAAAAAAAAAAARQnAQ"
     },
     {
       "filename": "custom-dual-line.js",
       "title": {
-        "zh": "双折线图 - 自定义折线样式",
-        "en": "Dual line with style"
+        "zh": "带标签的双轴折线",
+        "en": "Labeled dual-axis lines"
+      },
+      "description": {
+        "zh": "分别调整两条折线的标签和纵轴样式。",
+        "en": "Style each line's labels and value axis separately."
       },
       "screenshot": "https://gw.alipayobjects.com/mdn/rms_d314dd/afts/img/A*FtUXRLU3mUgAAAAAAAAAAAAAARQnAQ"
     },
     {
       "filename": "dual-step-line.js",
       "title": {
-        "zh": "双折线图 - 阶梯折线",
-        "en": "Dual Step Line"
+        "zh": "阶梯线与平滑曲线",
+        "en": "Step line and smooth line"
+      },
+      "description": {
+        "zh": "同时展示离散变化和连续趋势。",
+        "en": "Show discrete steps alongside a smooth trend."
       },
       "screenshot": "https://gw.alipayobjects.com/mdn/rms_d314dd/afts/img/A*5qvZTIy44UIAAAAAAAAAAAAAARQnAQ"
     },
     {
       "filename": "dual-multi-line.js",
       "title": {
-        "zh": "双折线图 - 多折线",
-        "en": "Dual multi line"
+        "zh": "双轴多折线",
+        "en": "Multiple lines on dual axes"
+      },
+      "description": {
+        "zh": "用两侧纵轴和不同线型区分两组系列。",
+        "en": "Use two axes and line styles to separate groups of series."
       },
       "screenshot": "https://gw.alipayobjects.com/mdn/rms_d314dd/afts/img/A*BzyZQapC7ucAAAAAAAAAAAAAARQnAQ"
     },
     {
       "filename": "stacked-column-line.js",
       "title": {
-        "zh": "堆叠柱线图表",
-        "en": "Stacked column line"
+        "zh": "堆叠柱与折线",
+        "en": "Stacked columns and line"
+      },
+      "description": {
+        "zh": "用堆叠柱展示构成，用另一纵轴展示走势。",
+        "en": "Show composition in stacks and a trend on another axis."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*q42bQKI2imQAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "custom-stacked-column-line.js",
       "title": {
-        "zh": "堆叠柱线图表-自定义样式",
-        "en": "Custom stacked column line"
+        "zh": "标签与图例定制",
+        "en": "Stack labels and custom legend"
+      },
+      "description": {
+        "zh": "在堆叠柱内放标签，并自定义柱线图图例。",
+        "en": "Label segments and customize the combined legend."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*QPdnRqb4QH8AAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "stacked-percent-column-line.js",
       "title": {
-        "zh": "百分比堆叠柱线图表",
-        "en": "stacked-percent-column-line"
+        "zh": "百分比柱与折线",
+        "en": "100% stacks and line"
+      },
+      "description": {
+        "zh": "左轴展示构成比例，右轴展示独立趋势。",
+        "en": "Show shares on the left axis and a trend on the right."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*0mcySZJTJ5sAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "stacked-column-multi-line.js",
       "title": {
-        "zh": "堆叠柱线图表-显示多折线",
-        "en": "Stacked column multi line"
+        "zh": "堆叠柱与多折线",
+        "en": "Stacked columns and lines"
+      },
+      "description": {
+        "zh": "同时查看堆叠构成和多组趋势。",
+        "en": "Compare stacked composition alongside multiple trends."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*1UmPSZbc-XAAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "grouped-column-line.js",
       "title": {
-        "zh": "分组柱线图表",
-        "en": "Grouped column line"
+        "zh": "分组柱与折线",
+        "en": "Grouped columns and line"
+      },
+      "description": {
+        "zh": "用并排柱比较分类，并叠加一条趋势线。",
+        "en": "Compare categories in groups with one trend line."
       },
       "screenshot": "https://gw.alipayobjects.com/mdn/rms_d314dd/afts/img/A*ydQDSpPe9B0AAAAAAAAAAAAAARQnAQ"
     },
     {
       "filename": "custom-grouped-column-line.js",
       "title": {
-        "zh": "分组柱线图表-自定义样式",
-        "en": "Custom grouped column line"
+        "zh": "带标签的分组柱线图",
+        "en": "Labeled groups and line"
+      },
+      "description": {
+        "zh": "将数值放进分组柱内，保留独立折线。",
+        "en": "Label grouped columns internally and keep a separate line."
       },
       "screenshot": "https://gw.alipayobjects.com/mdn/rms_d314dd/afts/img/A*Ogg7R6trDvgAAAAAAAAAAAAAARQnAQ"
     },
     {
       "filename": "grouped-column-multi-line.js",
       "title": {
-        "zh": "分组柱线图表-显示多折线",
-        "en": "Grouped column multi line"
+        "zh": "分组柱与多折线",
+        "en": "Grouped columns and lines"
+      },
+      "description": {
+        "zh": "在同一时间轴上比较多组柱和折线。",
+        "en": "Compare groups of columns and lines on one time axis."
       },
       "screenshot": "https://gw.alipayobjects.com/mdn/rms_d314dd/afts/img/A*xzh4RYzYTFcAAAAAAAAAAAAAARQnAQ"
     },
     {
       "filename": "grouped-stacked-column-line.js",
       "title": {
-        "zh": "分组堆叠柱线图表",
-        "en": "Grouped stacked column line"
+        "zh": "分组堆叠柱与折线",
+        "en": "Grouped stacks and line"
+      },
+      "description": {
+        "zh": "并排绘制多组堆叠柱，再叠加趋势线。",
+        "en": "Overlay a trend line on side-by-side stacks."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*hhUWS6yU84YAAAAAQWAAAAgAemJ7AQ/fmt.avif"
     }

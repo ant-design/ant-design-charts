@@ -18,17 +18,20 @@ order: 1.2
 
 ### 基础用法
 
-<Playground path="/statistics/bar/demo/bar.js" rid="bar-basic"></playground>
+```playground path="/statistics/bar/demo/bar.js" rid="bar-basic"
+```
 
 ### 背景色
 
-<Playground path="/statistics/bar/demo/background.js" rid="bar-background"></playground>
+```playground path="/statistics/bar/demo/background.js" rid="bar-background"
+```
 
 ### 分组条形图
 
 通过 `group: true` 实现，可配置为对象调整分组间距离。
 
-<Playground path="/statistics/bar/demo/group.js" rid="bar-group"></playground>
+```playground path="/statistics/bar/demo/group.js" rid="bar-group"
+```
 
 ### 转化率条形图
 
@@ -44,17 +47,20 @@ conversionTag: {
 },
 ```
 
-<Playground path="/statistics/bar/demo/conversion-tag.js" rid="bar-conversion-tag"></playground>
+```playground path="/statistics/bar/demo/conversion-tag.js" rid="bar-conversion-tag"
+```
 
 ### 反射条形图
 
-<Playground path="/statistics/bar/demo/reflect.js" rid="bar-reflect"></playground>
+```playground path="/statistics/bar/demo/reflect.js" rid="bar-reflect"
+```
 
 ### 甘特图
 
 通过 `group: true` 实现，可配置为对象调整分组间距离。
 
-<Playground path="/statistics/bar/demo/gantt.js" rid="bar-gantt"></playground>
+```playground path="/statistics/bar/demo/gantt.js" rid="bar-gantt"
+```
 
 ## 配置项
 

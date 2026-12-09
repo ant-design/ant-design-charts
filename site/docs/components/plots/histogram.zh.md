@@ -22,15 +22,18 @@ order: 8
 
 ### 基础用法
 
-<Playground path="/statistics/histogram/demo/binx.js" rid="histogram-binx"></playground>
+```playground path="/statistics/histogram/demo/binx.js" rid="histogram-binx"
+```
 
 ### 添加颜色通道
 
-<Playground path="/statistics/histogram/demo/binx-color.js" rid="histogram-binx-color"></playground>
+```playground path="/statistics/histogram/demo/binx-color.js" rid="histogram-binx-color"
+```
 
 ### 直方图范围刻度
 
-<Playground path="/statistics/histogram/demo/binWidth.js" rid="histogram-bin-width"></playground>
+```playground path="/statistics/histogram/demo/binWidth.js" rid="histogram-bin-width"
+```
 
 
 ## 配置项

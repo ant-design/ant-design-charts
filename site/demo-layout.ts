@@ -1,8 +1,8 @@
 import type { Token, Tokens } from 'marked';
 
 export interface DemoCaption {
-  heading: string;
-  description: string;
+  heading?: (title?: string) => string;
+  notes: string;
 }
 
 export interface DemoCardToken extends Tokens.Generic {

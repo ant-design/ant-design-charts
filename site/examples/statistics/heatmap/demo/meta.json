@@ -7,40 +7,60 @@
     {
       "filename": "basic.js",
       "title": {
-        "zh": "热力形状大小映射",
-        "en": "Heatmap plot shape size mapping"
+        "zh": "方形热力图",
+        "en": "Square heatmap"
+      },
+      "description": {
+        "zh": "用方块的颜色和大小表示数值。",
+        "en": "Encode values with square color and size."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*oaJCT5yVPRsAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "shape.js",
       "title": {
-        "zh": "热力形状图",
-        "en": "Shape heatmap plot"
+        "zh": "圆点热力图",
+        "en": "Dot heatmap"
+      },
+      "description": {
+        "zh": "用不同大小和颜色的圆点表示强度。",
+        "en": "Show intensity with dots of varying size and color."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*ztgPRrmeh84AAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "custom-shape.js",
       "title": {
-        "zh": "自定义形状",
-        "en": "Custom Shape"
+        "zh": "自定义热力图形状",
+        "en": "Custom heatmap shapes"
+      },
+      "description": {
+        "zh": "绘制自定义矩形，替换默认热力标记。",
+        "en": "Replace standard heatmap marks with custom rectangles."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*YDI9TKKYvZ8AAAAAAAAAAAAAemJ7AQ/fmt.webp"
     },
     {
       "filename": "cell-aggregated.js",
       "title": {
-        "zh": "聚合热力图",
-        "en": "Aggregated Heatmap"
+        "zh": "日历温度热力图",
+        "en": "Calendar temperature heatmap"
+      },
+      "description": {
+        "zh": "按月和日显示西雅图的每日最高温。",
+        "en": "Show Seattle's daily highs by month and day."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*ru0HSZ6RiCsAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
       "filename": "heatmap-density.js",
       "title": {
-        "zh": "密度热力图",
-        "en": "Density Heatmap"
+        "zh": "连续热力图",
+        "en": "Continuous heatmap"
+      },
+      "description": {
+        "zh": "用连续色阶展示各位置的温度强弱。",
+        "en": "Use a continuous color scale to show temperature by location."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*mfxdT4ozJXAAAAAAAAAAAAAADmJ7AQ/original"
     }

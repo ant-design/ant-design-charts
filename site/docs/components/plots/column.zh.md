@@ -18,30 +18,35 @@ order: 1.1
 
 ### 基础用法
 
-<Playground path="/statistics/column/demo/column.js" rid="column-basic"></playground>
+```playground path="/statistics/column/demo/column.js" rid="column-basic"
+```
 
 ### 背景色
 
-<Playground path="/statistics/column/demo/background.js" rid="column-background"></playground>
+```playground path="/statistics/column/demo/background.js" rid="column-background"
+```
 
 ### 柱子颜色
 
 通过配置 `style.fill` 设置柱子颜色，也可以使用 `colorField` 结合 `scale.color.range: ['color1', 'color2', xx]` 实现。
 
-<Playground path="/statistics/column/demo/color.js" rid="column-color"></playground>
+```playground path="/statistics/column/demo/color.js" rid="column-color"
+```
 
 ### 分组柱状图
 
 通过 `group: true` 实现，可配置为对象调整分组间距离。
 
-<Playground path="/statistics/column/demo/group-padding.js" rid="column-group-padding"></playground>
+```playground path="/statistics/column/demo/group-padding.js" rid="column-group-padding"
+```
 
 
 ### 堆叠柱状图
 
 通过 `stack: true` 实现，并通过 `interaction.tooltip.render` 实现自定义提示。
 
-<Playground path="/statistics/column/demo/tooltip.js" rid="column-tooltip"></playground>
+```playground path="/statistics/column/demo/tooltip.js" rid="column-tooltip"
+```
 
 ### 转化率柱状图
 
@@ -57,11 +62,13 @@ conversionTag: {
 },
 ```
 
-<Playground path="/statistics/column/demo/conversion-tag.js" rid="column-conversion-tag"></playground>
+```playground path="/statistics/column/demo/conversion-tag.js" rid="column-conversion-tag"
+```
 
 ### 自定义轴标签
 
-<Playground path="/statistics/column/demo/label-text.js" rid="column-label-text"></playground>
+```playground path="/statistics/column/demo/label-text.js" rid="column-label-text"
+```
 
 ## 配置项
 
