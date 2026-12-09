@@ -1,0 +1,49 @@
+packages/maps/src/components/map-view/index.tsx
+  s_2a7881f062b45f::t_169695b068ca3e 1-138
+packages/maps/src/core/basemaps/amap.ts
+  s_2a7881f062b45f::t_169695b068ca3e 1-85
+packages/maps/src/core/layers.ts
+  s_2a7881f062b45f::t_169695b068ca3e 1-101
+packages/maps/src/components/map-view/types.ts
+  s_2a7881f062b45f::t_169695b068ca3e 1-15
+packages/maps/src/components/dot-map/index.tsx
+  s_2a7881f062b45f::t_169695b068ca3e 1-35
+packages/maps/src/components/index.ts
+  s_2a7881f062b45f::t_169695b068ca3e 1-2
+packages/maps/src/core/basemaps/amap-config.ts
+  s_2a7881f062b45f::t_169695b068ca3e 1-12
+packages/maps/src/components/dot-map/types.ts
+  s_2a7881f062b45f::t_169695b068ca3e 1-6
+packages/maps/src/index.ts
+  s_05ec2eb6130699::t_29a926971302ee 1-2
+packages/maps/src/types.ts
+  s_05ec2eb6130699::t_72f3bb7eeb495a 1,17
+packages/maps/tests/amap.test.ts
+  s_05ec2eb6130699::t_6b3eb49177166b 16,57
+packages/maps/tests/layers.test.ts
+  s_05ec2eb6130699::t_d85b5e4744b0de 2-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6806f57e2883fece6218ede11e4812db3fdb7ac4",
+  "prompts": {},
+  "sessions": {
+    "s_05ec2eb6130699": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a259a6-b5e4-7460-b617-9aec187ed2d5",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    },
+    "s_2a7881f062b45f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2595c-0779-7ff3-ae25-79dadf6fbd6b",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  }
+}
