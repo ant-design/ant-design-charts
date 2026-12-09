@@ -1,4 +1,4 @@
-import type { Graph, NodeData, SingleLayoutOptions } from '@antv/g6';
+import type { EdgeData, Graph, NodeData, SingleLayoutOptions } from '@antv/g6';
 import { get } from 'lodash';
 import React from 'react';
 import type { TextNodeProps } from '../../core/base';
@@ -114,7 +114,7 @@ export function getMindMapOptions({
       },
       edge: {
         style: {
-          stroke: function (data) {
+          stroke: function (this: Graph, data: EdgeData) {
             const source = this.getNodeData(data.source);
             return get(source, 'style.color', '#99ADD1') as string;
           },
@@ -181,7 +181,7 @@ export function getMindMapOptions({
       },
       edge: {
         style: {
-          stroke: function (data) {
+          stroke: function (this: Graph, data: EdgeData) {
             const target = this.getNodeData(data.target);
             return get(target, 'style.color', '#99ADD1') as string;
           },

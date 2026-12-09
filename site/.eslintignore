@@ -16,5 +16,4 @@ stories/
 site/
 webpack.*.js
 global.d.ts
-jest.config.js
 .eslintrc.*

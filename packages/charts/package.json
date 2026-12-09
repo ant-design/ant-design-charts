@@ -21,16 +21,12 @@
   ],
   "scripts": {
     "build": "run-s clean lib dist",
-    "ci": "pnpm run build && pnpm run test:coverage",
     "clean": "rimraf lib es dist",
     "dist": "webpack --config webpack.config.js --mode production",
-    "profile": "webpack --config webpack.config.js --mode production --profile --json > stats.json",
     "lib": "run-p lib:*",
     "lib:cjs": "tsc -p tsconfig.json --target ES5 --module commonjs --outDir lib",
     "lib:es": "tsc -p tsconfig.json --target ES5 --module ESNext --outDir es",
-    "prepublishOnly": "pnpm run build",
-    "tag": "node ./scripts/tag.mjs",
-    "changelog": "conventional-changelog -p angular -i CHANGELOG.md -s"
+    "prepublishOnly": "pnpm run build"
   },
   "dependencies": {
     "@ant-design/graphs": "workspace:^",
@@ -43,8 +39,5 @@
     "react-dom": ">=16.8.4"
   },
   "sideEffects": false,
-  "license": "MIT",
-  "devDependencies": {
-    "open": "^10.1.0"
-  }
+  "license": "MIT"
 }

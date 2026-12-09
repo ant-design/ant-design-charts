@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
-    "downlevelIteration": true
+    "downlevelIteration": true,
+    "preserveSymlinks": false
   },
   "extends": "../../tsconfig.json",
   "include": ["src", "tests"]

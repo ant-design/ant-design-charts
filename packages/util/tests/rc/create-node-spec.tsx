@@ -1,4 +1,5 @@
 import React, { act } from 'react';
+import { describe, expect, it } from 'vitest';
 import { createNode } from '../../src';
 import { sleep } from '../util';
 

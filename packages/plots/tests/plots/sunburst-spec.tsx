@@ -1,5 +1,6 @@
 import { render } from '@ant-design/charts-util';
 import React from 'react';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { Sunburst } from '../../src';
 import { TREE_DATA } from '../data';
 
