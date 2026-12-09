@@ -1,4 +1,11 @@
 /* Charts-specific controls. The shared Viste styles live in theme.css and site.css. */
+.inner-page { --content-width: 100%; }
+.docs-layout .doc-main { max-width: none; }
+
+@media (min-width: 1024px) {
+  .docs-layout > .doc-main:last-child { grid-column: 2 / -1; }
+}
+
 .demo-tabs a {
   padding: 8px 12px;
   border-radius: var(--radius);
