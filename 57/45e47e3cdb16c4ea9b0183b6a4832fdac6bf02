@@ -1,0 +1,38 @@
+site/static/charts.js
+  s_67de29a0f0205f::t_e21068b5e719e6 1-99
+site/viste/render.ts
+  s_67de29a0f0205f::t_e21068b5e719e6 48,71,73,85-87,89-103,112,114,165,167-168
+site/demos.ts
+  s_67de29a0f0205f::t_e21068b5e719e6 40,43-49,52-58
+site/static/site.css
+  s_67de29a0f0205f::t_e21068b5e719e6 16-17,37-49,72-80,82-117,119-124,127,129-143,145-147,150-154,156-169,172-173,178-207,259-263,275,277,279-280,285,289-305,309-310,312
+site/static/site.js
+  s_67de29a0f0205f::t_e21068b5e719e6 1-7,25-36,40,43,48-49,55-56
+site/static/brand/zoom.js
+  s_67de29a0f0205f::t_e21068b5e719e6 1-26
+site/static/charts.css
+  s_67de29a0f0205f::t_e21068b5e719e6 1-46
+site/static/theme.css
+  s_67de29a0f0205f::t_e21068b5e719e6 2-5,8-25,27-34
+site/content/index.ts
+  s_67de29a0f0205f::t_dfcd24ce3a50f1 24,68-73,88-91,128,164,177
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5745e47e3cdb16c4ea9b0183b6a4832fdac6bf02",
+  "prompts": {},
+  "sessions": {
+    "s_67de29a0f0205f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25436-d408-7323-851e-199e017e77e8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_e21068b5e719e6": 33
+  }
+}
