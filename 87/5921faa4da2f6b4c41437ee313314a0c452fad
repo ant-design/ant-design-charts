@@ -1,0 +1,53 @@
+site/viste/types.ts
+  s_67de29a0f0205f::t_340069bd704761 73
+site/static/charts.js
+  s_67de29a0f0205f::t_340069bd704761 34-39,43-49,51
+  s_67de29a0f0205f::t_5e12d46c8ede05 41-42,54-58,65
+site/demo-layout.ts
+  s_67de29a0f0205f::t_340069bd704761 3-7
+site/documents.ts
+  s_67de29a0f0205f::t_340069bd704761 3,21,38,41,133
+site/viste/markdown.ts
+  s_67de29a0f0205f::t_340069bd704761 3,50,63-67
+site/demos.ts
+  s_67de29a0f0205f::t_340069bd704761 7,25-26,54,58-59,61-63,67,75-76,78-87,91
+  s_67de29a0f0205f::t_26e4782e06d603 92
+site/content/index.ts
+  s_67de29a0f0205f::t_340069bd704761 57,72,82,84,183
+  s_67de29a0f0205f::t_7b431648e36773 184
+site/workbench/editor.js
+  s_67de29a0f0205f::t_5e12d46c8ede05 64
+  s_67de29a0f0205f::t_836f5376d0c7e5 35,56-60
+site/examples/statistics/line/demo/meta.json
+  s_67de29a0f0205f::t_5a2bf3729e248e 13-16,25-28
+site/examples/statistics/radial-bar/demo/meta.json
+  s_67de29a0f0205f::t_f199347738003c 64-74
+site/examples/statistics/tiny/demo/meta.json
+  s_67de29a0f0205f::t_cbb31707fab55b 62-83
+site/static/charts.css
+  s_67de29a0f0205f::t_b3df95f02f4d88 104-145
+site/viste/render.ts
+  s_67de29a0f0205f::t_e8253e80db80b3 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "875921faa4da2f6b4c41437ee313314a0c452fad",
+  "prompts": {},
+  "sessions": {
+    "s_67de29a0f0205f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25436-d408-7323-851e-199e017e77e8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_340069bd704761": 55,
+    "t_371c7be887f2c3": 58,
+    "t_5e12d46c8ede05": 55,
+    "t_836f5376d0c7e5": 58
+  }
+}
