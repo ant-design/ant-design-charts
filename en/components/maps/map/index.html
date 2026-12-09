@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en" class="inner-page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DotMap · Ant Design Charts</title>
+<meta name="description" content="">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ant-design-charts.antgroup.com/en/components/maps/map/">
+<link rel="alternate" hreflang="zh" href="https://ant-design-charts.antgroup.com/components/maps/map/">
+<link rel="alternate" hreflang="en" href="https://ant-design-charts.antgroup.com/en/components/maps/map/">
+<link rel="alternate" hreflang="x-default" href="https://ant-design-charts.antgroup.com/components/maps/map/">
+<meta property="og:url" content="https://ant-design-charts.antgroup.com/en/components/maps/map/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ant Design Charts","item":"https://ant-design-charts.antgroup.com/en/"},{"@type":"ListItem","position":2,"name":"DotMap","item":"https://ant-design-charts.antgroup.com/en/components/maps/map/"}]}</script>
+<meta property="og:site_name" content="Ant Design Charts">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DotMap · Ant Design Charts">
+<meta property="og:description" content="">
+<meta property="og:image" content="https://ant-design-charts.antgroup.com/brand/hero.png">
+<meta property="og:image:alt" content="Ant Design Charts">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-59GRRXNS00"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', "G-59GRRXNS00");
+</script>
+<link rel="alternate" type="text/markdown" href="index.md">
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/charts.css">
+<script type="module" src="/site.js"></script>
+<script type="module" src="/charts.js"></script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"selector_matches":".site-header nav a, .chapter-sidebar a, .doc-pagination a, .gallery-card > a"}]},"eagerness":"moderate"}]}</script>
+<link rel="icon" href="/brand/antv.svg">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner container">
+    <a class="brand" href="/en/"><img src="/brand/antv.svg" alt="" width="38" height="34" decoding="async">Ant Design Charts</a>
+    <nav class="desktop-nav" aria-label="Main navigation"><a href="/en/manual/introduction/">Manual</a><a href="/en/components/overview/" aria-current="page">Components</a><a href="/en/options/plots/axis/">Options</a></nav>
+    <div class="header-actions">
+      <button class="header-icon search-toggle" type="button" data-search-toggle hidden>Search</button>
+      <a class="header-icon" data-language href="/components/maps/map/" lang="zh" hreflang="zh" aria-label="中文" title="中文"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></a>
+      <a class="header-icon" href="https://github.com/ant-design/ant-design-charts" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.36-1.18-3.36-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a>
+      <details class="mobile-nav"><summary class="header-icon" aria-label="Menu"><span aria-hidden="true"></span></summary><nav aria-label="Main navigation"><a href="/en/manual/introduction/">Manual</a><a href="/en/components/overview/" aria-current="page">Components</a><a href="/en/options/plots/axis/">Options</a></nav></details>
+    </div>
+  </div>
+</header>
+<div class="container docs-layout">
+  <aside class="chapter-sidebar component-sidebar">
+    <p class="chapter-section-title">Components</p>
+    <details open data-chapters><summary>Browse pages <span class="chapter-current">DotMap</span></summary>
+      <nav aria-label="Components"><div class="chapter-group">
+          
+          <a href="/en/components/overview/">Component Overview</a><a href="/en/components/all/">All charts</a>
+        </div><div class="chapter-group" role="group" aria-labelledby="chapter-group-1">
+          <p id="chapter-group-1">Statistical Charts</p>
+          <div class="chapter-links"><a href="/en/components/plots/overview/">Chart overview</a><a href="/en/components/plots/line/">Line</a><a href="/en/components/plots/column/">Column</a><a href="/en/components/plots/bar/">Bar Chart</a><a href="/en/components/plots/area/">Area</a><a href="/en/components/plots/pie/">Pie Chart</a><a href="/en/components/plots/dual-axes/">DualAxes</a><a href="/en/components/plots/scatter/">Scatter</a><a href="/en/components/plots/word-cloud/">WordCloud</a><a href="/en/components/plots/funnel/">Funnel Chart</a><a href="/en/components/plots/heatmap/">Heatmap</a><a href="/en/components/plots/histogram/">Histogram</a><a href="/en/components/plots/liquid/">Liquid</a><a href="/en/components/plots/bidirectional-bar/">BidirectionalBar</a><a href="/en/components/plots/box/">Box</a><a href="/en/components/plots/bullet/">Bullet</a><a href="/en/components/plots/circle-packing/">CirclePacking</a><a href="/en/components/plots/gauge/">Gauge</a><a href="/en/components/plots/radar/">Radar</a><a href="/en/components/plots/rose/">Rose</a><a href="/en/components/plots/sankey/">Sankey</a><a href="/en/components/plots/stock/">Stock</a><a href="/en/components/plots/sunburst/">Sunburst</a><a href="/en/components/plots/treemap/">Treemap</a><a href="/en/components/plots/venn/">Venn</a><a href="/en/components/plots/tiny/">Tiny</a><a href="/en/components/plots/violin/">Violin</a><a href="/en/components/plots/waterfall/">Waterfall</a><a href="/en/components/plots/radial-bar/">RadialBar</a></div>
+        </div><div class="chapter-group" role="group" aria-labelledby="chapter-group-2">
+          <p id="chapter-group-2">Relation Graphs</p>
+          <div class="chapter-links"><a href="/en/components/graphs/overview/">Overview</a><a href="/en/components/graphs/mind-map/">MindMap</a><a href="/en/components/graphs/fishbone/">Fishbone</a><a href="/en/components/graphs/indented-tree/">IndentedTree</a><a href="/en/components/graphs/dendrogram/">Dendrogram</a><a href="/en/components/graphs/organization-chart/">OrganizationChart</a><a href="/en/components/graphs/flow-graph/">FlowGraph</a><a href="/en/components/graphs/flow-direction-graph/">FlowDirectionGraph</a><a href="/en/components/graphs/network-graph/">NetworkGraph</a><a href="/en/components/graphs/faq/">FAQ</a></div>
+        </div><div class="chapter-group" role="group" aria-labelledby="chapter-group-3">
+          <p id="chapter-group-3">Maps</p>
+          <div class="chapter-links"><a href="/en/components/maps/map/" aria-current="page">DotMap</a></div>
+        </div><div class="chapter-group" role="group" aria-labelledby="chapter-group-4">
+          <p id="chapter-group-4">Showcase</p>
+          <div class="chapter-links"><a href="/en/components/examples/interactions/">Advanced interactions</a><a href="/en/components/examples/annotation-shape/">Annotation Shape</a><a href="/en/components/examples/interaction/">Interaction</a><a href="/en/components/examples/events/">Events</a><a href="/en/components/examples/base/">Composite view</a></div>
+        </div></nav>
+    </details>
+  </aside>
+  <main class="doc-main" id="main">
+    <div class="doc-toolbar">
+      <span class="doc-group">Maps</span>
+      <div class="doc-actions"><a href="index.md">Markdown source</a><button type="button" data-copy-markdown data-copied="Copied" hidden>Copy page</button></div>
+    </div>
+    <h1>DotMap</h1>
+    
+    <details class="inline-toc"><summary>On this page</summary><nav aria-label="On this page"><a href="#examples">Examples</a><a href="#api">API</a><a href="#dotmap" class="nested">DotMap</a><a href="#mapview" class="nested">MapView</a><a href="#shared-options" class="nested">Shared options</a><a href="#multiple-layers">Multiple layers</a><a href="#basemap-and-instance">Basemap and instance</a></nav></details>
+    <article class="prose"><p>The map components in <code>@ant-design/charts</code> use L7 3 and require WebGL 2. <code>DotMap</code> creates a single point layer. <code>MapView</code> renders the layers you declare. Both use the same basemap configuration.</p>
+<div class="docs-code">
+  <div class="docs-code-toolbar"><span>tsx</span><button type="button" data-copy-code data-copied="Copied" hidden>Copy</button></div>
+  <pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { DotMap } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ant-design/charts'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">&#x3C;</span><span style="color:#005CC5">DotMap</span></span>
+<span class="line"><span style="color:#6F42C1">  data</span><span style="color:#D73A49">=</span><span style="color:#24292E">{[{ lng: </span><span style="color:#005CC5">120.15</span><span style="color:#24292E">, lat: </span><span style="color:#005CC5">30.25</span><span style="color:#24292E">, name: </span><span style="color:#032F62">'West Lake'</span><span style="color:#24292E"> }]}</span></span>
+<span class="line"><span style="color:#6F42C1">  longitudeField</span><span style="color:#D73A49">=</span><span style="color:#032F62">"lng"</span></span>
+<span class="line"><span style="color:#6F42C1">  latitudeField</span><span style="color:#D73A49">=</span><span style="color:#032F62">"lat"</span></span>
+<span class="line"><span style="color:#6F42C1">  getRadius</span><span style="color:#D73A49">=</span><span style="color:#24292E">{</span><span style="color:#005CC5">8</span><span style="color:#24292E">}</span></span>
+<span class="line"><span style="color:#6F42C1">  containerStyle</span><span style="color:#D73A49">=</span><span style="color:#24292E">{{ height: </span><span style="color:#005CC5">320</span><span style="color:#24292E"> }}</span></span>
+<span class="line"><span style="color:#24292E">/>;</span></span></code></pre>
+</div>
+<p>For tabular data, set <code>longitudeField</code> and <code>latitudeField</code> to the column names. Each row becomes the feature&#39;s <code>properties</code>, which are accessible to styles and to <code>onClick</code> and <code>onHover</code>. You can also supply point GeoJSON or its URL in <code>data</code>. An empty table or an empty GeoJSON <code>FeatureCollection</code> clears the point layer.</p>
+<h2 id="examples">Examples<a class="heading-anchor" href="#examples" aria-label="Examples">#</a></h2>
+<div class="component-demo-grid"><section class="live-demo demo-card" id="example-dot-map-table">
+    
+    <div class="demo-caption"><h3>Population bubbles from the 2020 census</h3><p>Place selected provincial records at their capitals and size bubbles by resident population.</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="Copied" hidden>Copy</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">Run</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">Wide view</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="Hide code">View code</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/62ad62d682f94d22.js" aria-label="Population bubbles from the 2020 census"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>View code</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="Code editor">
+    <pre tabindex="0"><code class="language-js">import { DotMap } from &#39;@ant-design/charts&#39;;
+import { useState } from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+// Selected provincial records from the 2020 census, placed at their capitals.
+// https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901083.html
+const provinces = [
+  [&#39;新疆&#39;, &#39;Xinjiang&#39;, 87.62, 43.82, 25852345],
+  [&#39;西藏&#39;, &#39;Tibet&#39;, 91.12, 29.65, 3648100],
+  [&#39;青海&#39;, &#39;Qinghai&#39;, 101.78, 36.62, 5923957],
+  [&#39;四川&#39;, &#39;Sichuan&#39;, 104.07, 30.57, 83674866],
+  [&#39;云南&#39;, &#39;Yunnan&#39;, 102.83, 24.88, 47209277],
+  [&#39;内蒙古&#39;, &#39;Inner Mongolia&#39;, 111.75, 40.84, 24049155],
+  [&#39;黑龙江&#39;, &#39;Heilongjiang&#39;, 126.53, 45.8, 31850088],
+  [&#39;辽宁&#39;, &#39;Liaoning&#39;, 123.43, 41.81, 42591407],
+  [&#39;北京&#39;, &#39;Beijing&#39;, 116.41, 39.9, 21893095],
+  [&#39;山东&#39;, &#39;Shandong&#39;, 117.12, 36.65, 101527453],
+  [&#39;河南&#39;, &#39;Henan&#39;, 113.63, 34.75, 99365519],
+  [&#39;陕西&#39;, &#39;Shaanxi&#39;, 108.94, 34.34, 39528999],
+  [&#39;湖北&#39;, &#39;Hubei&#39;, 114.31, 30.59, 57752557],
+  [&#39;江苏&#39;, &#39;Jiangsu&#39;, 118.8, 32.06, 84748016],
+  [&#39;浙江&#39;, &#39;Zhejiang&#39;, 120.21, 30.25, 64567588],
+  [&#39;福建&#39;, &#39;Fujian&#39;, 119.3, 26.08, 41540086],
+  [&#39;广东&#39;, &#39;Guangdong&#39;, 113.26, 23.13, 126012510],
+  [&#39;广西&#39;, &#39;Guangxi&#39;, 108.37, 22.82, 50126804],
+  [&#39;海南&#39;, &#39;Hainan&#39;, 110.2, 20.05, 10081232],
+].map(([name, nameEn, longitude, latitude, population]) =&gt; ({ name, nameEn, longitude, latitude, population }));
+
+const zh = document.documentElement.lang.startsWith(&#39;zh&#39;);
+const formatter = new Intl.NumberFormat(zh ? &#39;zh-CN&#39; : &#39;en&#39;);
+
+function Demo() {
+  const [selected, setSelected] = useState();
+
+  return (
+    &lt;div style={{ height: &#39;100%&#39;, display: &#39;grid&#39;, gridTemplateRows: &#39;minmax(0, 1fr) auto&#39;, gap: 8 }}&gt;
+      &lt;DotMap
+        data={provinces}
+        longitudeField=&quot;longitude&quot;
+        latitudeField=&quot;latitude&quot;
+        getRadius={{ field: &#39;population&#39;, scale: { type: &#39;sqrt&#39;, range: [4, 15] } }}
+        getFillColor=&quot;#7252c7&quot;
+        opacity={0.76}
+        onReady={(map) =&gt;
+          map.fitBounds(
+            [
+              [84, 18],
+              [130, 49],
+            ],
+            { padding: 20 },
+          )
+        }
+        onClick={({ properties }) =&gt; setSelected(properties)}
+        containerStyle={{ height: &#39;100%&#39; }}
+      /&gt;
+      &lt;span aria-live=&quot;polite&quot; style={{ fontSize: 13 }}&gt;
+        {selected
+          ? `${zh ? selected.name : selected.nameEn} · ${formatter.format(selected.population)} ${zh ? &#39;人&#39; : &#39;people&#39;}`
+          : zh
+          ? &#39;点越大，常住人口越多&#39;
+          : &#39;Larger bubbles represent more residents&#39;}
+      &lt;/span&gt;
+    &lt;/div&gt;
+  );
+}
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;Demo /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section><section class="live-demo demo-card" id="example-dot-map-amap">
+    
+    <div class="demo-caption"><h3>West Lake landmarks</h3><p>Plot landmarks such as Broken Bridge and Three Pools Mirroring the Moon on AMap.</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="Copied" hidden>Copy</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">Run</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">Wide view</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="Hide code">View code</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/e4c4d8345d78fdba.js" aria-label="West Lake landmarks"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>View code</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="Code editor">
+    <pre tabindex="0"><code class="language-js">import { DotMap } from &#39;@ant-design/charts&#39;;
+import { useState } from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+// Selected West Lake landmarks. Coordinates are in GCJ-02.
+const landmarks = [
+  [120.151347, 30.258151, &#39;断桥残雪&#39;, &#39;Broken Bridge&#39;],
+  [120.14621, 30.252038, &#39;平湖秋月&#39;, &#39;Autumn Moon over the Calm Lake&#39;],
+  [120.133333, 30.249287, &#39;曲院风荷&#39;, &#39;Lotus in the Breeze&#39;],
+  [120.145369, 30.238845, &#39;三潭印月&#39;, &#39;Three Pools Mirroring the Moon&#39;],
+  [120.148835, 30.231725, &#39;雷峰夕照&#39;, &#39;Leifeng Pagoda&#39;],
+  [120.156326, 30.240389, &#39;柳浪闻莺&#39;, &#39;Orioles Singing in the Willows&#39;],
+];
+
+const data = {
+  type: &#39;FeatureCollection&#39;,
+  features: landmarks.map(([lng, lat, name, nameEn]) =&gt; ({
+    type: &#39;Feature&#39;,
+    geometry: { type: &#39;Point&#39;, coordinates: [lng, lat] },
+    properties: { name, nameEn },
+  })),
+};
+const zh = document.documentElement.lang.startsWith(&#39;zh&#39;);
+
+function Demo() {
+  const [selected, setSelected] = useState();
+
+  return (
+    &lt;div style={{ height: &#39;100%&#39;, display: &#39;grid&#39;, gridTemplateRows: &#39;minmax(0, 1fr) auto&#39;, gap: 8 }}&gt;
+      &lt;DotMap
+        data={data}
+        getRadius={8}
+        getFillColor=&quot;#087f8c&quot;
+        onReady={(map) =&gt;
+          map.fitBounds(
+            [
+              [120.127, 30.226],
+              [120.162, 30.263],
+            ],
+            { padding: 20 },
+          )
+        }
+        onClick={({ properties }) =&gt; setSelected(properties?.[zh ? &#39;name&#39; : &#39;nameEn&#39;])}
+        containerStyle={{ height: &#39;100%&#39; }}
+      /&gt;
+      &lt;span aria-live=&quot;polite&quot; style={{ fontSize: 13 }}&gt;
+        {selected ?? (zh ? &#39;点击圆点查看景点名称&#39; : &#39;Select a point to see the landmark name&#39;)}
+      &lt;/span&gt;
+    &lt;/div&gt;
+  );
+}
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;Demo /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section><section class="live-demo demo-card" id="example-map-view-delivery-layers">
+    
+    <div class="demo-caption"><h3>West Lake boat route</h3><p>Overlay a sightseeing area, an illustrative route, and piers. Toggle the route layer to compare views.</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="Copied" hidden>Copy</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">Run</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">Wide view</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="Hide code">View code</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/e316afb1e5f2f409.js" aria-label="West Lake boat route"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>View code</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="Code editor">
+    <pre tabindex="0"><code class="language-js">import { MapView } from &#39;@ant-design/charts&#39;;
+import { useState } from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+// West Lake piers and an illustrative sightseeing route, in GCJ-02.
+const piers = [
+  { lng: 120.136071, lat: 30.25084 }, // 跨虹桥码头
+  { lng: 120.143674, lat: 30.238665 }, // 三潭印月码头
+  { lng: 120.142795, lat: 30.231918 }, // 花港码头
+];
+
+function collection(geometry) {
+  return { type: &#39;FeatureCollection&#39;, features: [{ type: &#39;Feature&#39;, geometry }] };
+}
+
+const area = {
+  id: &#39;area&#39;,
+  type: &#39;polygon&#39;,
+  data: collection({
+    type: &#39;Polygon&#39;,
+    coordinates: [
+      [
+        [120.136, 30.251],
+        [120.145, 30.251],
+        [120.153, 30.247],
+        [120.15, 30.238],
+        [120.144, 30.232],
+        [120.14, 30.234],
+        [120.137, 30.243],
+        [120.136, 30.251],
+      ],
+    ],
+  }),
+  getFillColor: &#39;#43b9bb&#39;,
+  opacity: 0.22,
+  zIndex: 0,
+};
+
+const route = {
+  id: &#39;route&#39;,
+  type: &#39;line&#39;,
+  data: collection({
+    type: &#39;LineString&#39;,
+    coordinates: [
+      [piers[0].lng, piers[0].lat],
+      [120.139, 30.248],
+      [120.143, 30.244],
+      [piers[1].lng, piers[1].lat],
+      [120.144, 30.235],
+      [piers[2].lng, piers[2].lat],
+    ],
+  }),
+  getColor: &#39;#087f8c&#39;,
+  getWidth: 4,
+  zIndex: 1,
+};
+
+const points = {
+  id: &#39;piers&#39;,
+  type: &#39;point&#39;,
+  data: piers,
+  longitudeField: &#39;lng&#39;,
+  latitudeField: &#39;lat&#39;,
+  getFillColor: &#39;#ee8b34&#39;,
+  getRadius: 7,
+  zIndex: 2,
+};
+const zh = document.documentElement.lang.startsWith(&#39;zh&#39;);
+
+function Demo() {
+  const [showRoute, setShowRoute] = useState(true);
+
+  return (
+    &lt;div style={{ height: &#39;100%&#39;, display: &#39;grid&#39;, gridTemplateRows: &#39;minmax(0, 1fr) auto&#39;, gap: 8 }}&gt;
+      &lt;MapView
+        layers={showRoute ? [area, route, points] : [area, points]}
+        onReady={(map) =&gt;
+          map.fitBounds(
+            [
+              [120.129, 30.226],
+              [120.159, 30.258],
+            ],
+            { padding: 20 },
+          )
+        }
+        containerStyle={{ height: &#39;100%&#39; }}
+      /&gt;
+      &lt;label style={{ fontSize: 13, justifySelf: &#39;start&#39; }}&gt;
+        &lt;input type=&quot;checkbox&quot; checked={showRoute} onChange={(event) =&gt; setShowRoute(event.target.checked)} /&gt;{&#39; &#39;}
+        {zh ? &#39;显示游船路线&#39; : &#39;Show boat route&#39;}
+      &lt;/label&gt;
+    &lt;/div&gt;
+  );
+}
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;Demo /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section></div><h2 id="api">API<a class="heading-anchor" href="#api" aria-label="API">#</a></h2>
+<h3 id="dotmap">DotMap<a class="heading-anchor" href="#dotmap" aria-label="DotMap">#</a></h3>
+<div class="docs-table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Description</th>
+<th>Type</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>Point data. Accepts coordinate rows, point GeoJSON, a data URL, binary data, or an L7 data table.</td>
+<td><code>readonly Row[]</code> | <code>DataInput</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td><code>longitudeField</code></td>
+<td>Longitude column. Required for tabular data.</td>
+<td><code>string</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>latitudeField</code></td>
+<td>Latitude column. Required for tabular data.</td>
+<td><code>string</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>getRadius</code></td>
+<td>Point radius in CSS pixels. Accepts a constant, accessor, or field mapping.</td>
+<td><code>AccessorValue&lt;number&gt;</code></td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td><code>getFillColor</code></td>
+<td>Point fill. Accepts a hex or RGBA color, accessor, or field mapping.</td>
+<td><code>AccessorValue&lt;ColorValue&gt;</code></td>
+<td><code>&#39;#3873d9&#39;</code></td>
+</tr>
+<tr>
+<td><code>opacity</code></td>
+<td>Layer opacity from 0 to 1.</td>
+<td><code>number</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>visible</code></td>
+<td>Whether the point layer is visible.</td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>zIndex</code></td>
+<td>Layer stacking order. Larger values appear on top.</td>
+<td><code>number</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>minVisibleZoom</code></td>
+<td>Minimum zoom at which the layer is visible, inclusive.</td>
+<td><code>number</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>maxVisibleZoom</code></td>
+<td>Maximum zoom at which the layer is visible, inclusive.</td>
+<td><code>number</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>pickable</code></td>
+<td>Whether points participate in hit testing. Enabled by default when a click or hover callback is provided.</td>
+<td><code>boolean</code></td>
+<td>Based on callbacks</td>
+</tr>
+<tr>
+<td><code>onClick</code></td>
+<td>Runs when a point is clicked. Read the original row or GeoJSON properties from <code>info.properties</code>.</td>
+<td><code>(info: PickInfo) =&gt; void</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>onHover</code></td>
+<td>Runs when the hovered point changes. Receives <code>null</code> when the pointer leaves a point.</td>
+<td><code>(info: PickInfo | null) =&gt; void</code></td>
+<td>-</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>AccessorValue&lt;T&gt;</code> accepts a constant, <code>({ properties, index }) =&gt; T</code>, or <code>{ field, scale?, fallback? }</code>. For example, <code>getRadius={{ field: &#39;population&#39;, scale: { type: &#39;sqrt&#39;, range: [4, 15] } }}</code> maps population to radius. <code>ColorValue</code> accepts a hex string or <code>[r, g, b, a]</code> with components from 0 to 1.</p>
+<h3 id="mapview">MapView<a class="heading-anchor" href="#mapview" aria-label="MapView">#</a></h3>
+<div class="docs-table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Description</th>
+<th>Type</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>layers</code></td>
+<td>Layer configurations synchronized by <code>id</code>. See <a href="#multiple-layers">Multiple layers</a> for point, line, and polygon options.</td>
+<td><code>readonly MapLayerConfig[]</code></td>
+<td>Required</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="shared-options">Shared options<a class="heading-anchor" href="#shared-options" aria-label="Shared options">#</a></h3>
+<p>These properties apply to <code>DotMap</code> and <code>MapView</code>.</p>
+<div class="docs-table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Description</th>
+<th>Type</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>map</code></td>
+<td>Basemap and initial camera. See <a href="#basemap-and-instance">Basemap and instance</a>.</td>
+<td><code>StandaloneBasemap</code> | <code>ExternalBasemap</code></td>
+<td>AMap</td>
+</tr>
+<tr>
+<td><code>onReady</code></td>
+<td>Runs once when the map and initial layers are ready. Use it to set the camera.</td>
+<td><code>(map: Map) =&gt; void</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>ref</code></td>
+<td>Access the L7 instance through <code>ref.current.getMap()</code>. Returns <code>null</code> before initialization.</td>
+<td><code>React.Ref&lt;MapViewRef&gt;</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>containerStyle</code></td>
+<td>CSS styles for the outer container.</td>
+<td><code>React.CSSProperties</code></td>
+<td>Height of <code>400px</code></td>
+</tr>
+<tr>
+<td><code>containerAttributes</code></td>
+<td>HTML attributes for the outer container, such as <code>aria-label</code>.</td>
+<td><code>Record&lt;string, any&gt;</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>className</code></td>
+<td>CSS class name for the outer container.</td>
+<td><code>string</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>loading</code></td>
+<td>Shows a loading indicator or configures its styles. The indicator also appears during map initialization.</td>
+<td><code>boolean</code> | <code>LoadingStyle</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>loadingTemplate</code></td>
+<td>Custom loading content.</td>
+<td><code>React.ReactElement</code></td>
+<td>Built-in spinner</td>
+</tr>
+<tr>
+<td><code>errorTemplate</code></td>
+<td>Custom content for initialization or layer errors.</td>
+<td><code>(error: Error) =&gt; React.ReactNode</code></td>
+<td>Error message</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="multiple-layers">Multiple layers<a class="heading-anchor" href="#multiple-layers" aria-label="Multiple layers">#</a></h2>
+<p>Pass L7 layer configurations to <code>MapView</code> through <code>layers</code>. Each layer needs a unique <code>id</code> and a layer <code>type</code>. Point layers also accept tabular data. <code>MapView</code> synchronizes layers by ID. Set <code>zIndex</code> to control stacking. Updating layers keeps the map instance and current camera.</p>
+<div class="docs-table"><table>
+<thead>
+<tr>
+<th>Layer <code>type</code></th>
+<th>Common options</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>point</code></td>
+<td>Use <code>longitudeField</code> and <code>latitudeField</code> for coordinate rows. Supports <code>DotMap</code> layer options such as <code>getRadius</code> and <code>getFillColor</code>.</td>
+</tr>
+<tr>
+<td><code>line</code></td>
+<td>Pass line data and set its width and color with <code>getWidth</code> and <code>getColor</code>.</td>
+</tr>
+<tr>
+<td><code>polygon</code></td>
+<td>Pass polygon data and set its fill and transparency with <code>getFillColor</code> and <code>opacity</code>.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="basemap-and-instance">Basemap and instance<a class="heading-anchor" href="#basemap-and-instance" aria-label="Basemap and instance">#</a></h2>
+<p>When <code>map</code> is omitted, the component loads the AMap basemap with the built-in browser demo key. AMap uses GCJ-02 coordinates. Pass <code>map={{ type: &#39;none&#39; }}</code> for L7&#39;s standalone view, or use a <code>{ create(container) }</code> factory for another basemap or your own AMap key.</p>
+<p>The factory can return <code>{ instance, destroy }</code> asynchronously. When the component unmounts, it releases L7 and then calls <code>destroy</code> to release the basemap. The basemap and initial camera are read on mount. Pass a new React <code>key</code> to switch basemaps.</p>
+<p><a href="/en/components/maps/map/#example-dot-map-table">Dot Map examples</a> · <a href="/en/components/maps/map/#example-map-view-delivery-layers">Layered Map examples</a></p>
+</article>
+    <nav class="doc-pagination" aria-label="Browse pages"><a href="/en/components/graphs/faq/"><span>Previous</span><strong>FAQ</strong></a><a href="/en/components/examples/interactions/"><span>Next</span><strong>Advanced interactions</strong></a></nav>
+  </main>
+  <aside class="page-toc"><nav aria-label="On this page"><p>On this page</p><a href="#examples">Examples</a><a href="#api">API</a><a href="#dotmap" class="nested">DotMap</a><a href="#mapview" class="nested">MapView</a><a href="#shared-options" class="nested">Shared options</a><a href="#multiple-layers">Multiple layers</a><a href="#basemap-and-instance">Basemap and instance</a></nav></aside>
+</div>
+<footer class="site-footer"><div class="container">
+  <div class="footer-grid">
+    <div><a class="brand" href="/en/"><img src="/brand/antv.svg" alt="" width="38" height="34" decoding="async">Ant Design Charts</a></div>
+    <nav aria-label="Documentation"><h2>Documentation</h2><ul><li><a href="/en/manual/introduction/">Manual</a></li><li><a href="/en/components/overview/">Components</a></li><li><a href="/en/options/plots/axis/">Options</a></li></ul></nav><nav aria-label="Project"><h2>Project</h2><ul><li><a href="https://antv.antgroup.com/">AntV</a></li><li><a href="https://github.com/ant-design/ant-design-charts">GitHub</a></li></ul></nav><nav aria-label="Versions"><h2>Versions</h2><ul><li><a href="https://ant-design-charts-v1.antgroup.com/">1.x</a></li><li><a href="https://v0-charts.ant.design/">0.x</a></li></ul></nav>
+  </div>
+  <div class="footer-bottom"><a href="/llms.txt">llms.txt</a><a href="https://github.com/ant-design/ant-design-charts">GitHub</a></div>
+</div></footer>
+<dialog class="demo-dialog" data-demo-dialog aria-label="Wide view">
+  <form method="dialog"><button type="submit" autofocus title="Exit wide view (Esc)" aria-label="Exit wide view">&#215;</button></form>
+  <div data-demo-dialog-body></div>
+</dialog>
+<dialog class="search-dialog" data-search data-index="/en/search.json">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <label>Search<input type="search" data-search-input autofocus></label>
+  <ul data-search-results></ul>
+</dialog>
+</body>
+</html>

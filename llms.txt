@@ -1,0 +1,617 @@
+# Ant Design Charts
+
+> 用统计图表发现趋势，用关系图理清联系，用地图探索空间分布。
+
+## 中文
+
+- [React 数据可视化组件库](https://ant-design-charts.antgroup.com/index.md): 用统计图表发现趋势，用关系图理清联系，用地图探索空间分布。
+
+- [图表分类](https://ant-design-charts.antgroup.com/components/overview/index.md): 
+
+- [全量图表](https://ant-design-charts.antgroup.com/components/all/index.md): 
+
+- [图表概览](https://ant-design-charts.antgroup.com/components/plots/overview/index.md): 
+
+- [Line 折线图](https://ant-design-charts.antgroup.com/components/plots/line/index.md): 
+
+- [Column 柱状图](https://ant-design-charts.antgroup.com/components/plots/column/index.md): 
+
+- [Bar 条形图](https://ant-design-charts.antgroup.com/components/plots/bar/index.md): 
+
+- [Area 面积图](https://ant-design-charts.antgroup.com/components/plots/area/index.md): 
+
+- [Pie 饼图](https://ant-design-charts.antgroup.com/components/plots/pie/index.md): 
+
+- [DualAxes 双轴图](https://ant-design-charts.antgroup.com/components/plots/dual-axes/index.md): 
+
+- [Scatter 散点图](https://ant-design-charts.antgroup.com/components/plots/scatter/index.md): 
+
+- [WordCloud 词云图](https://ant-design-charts.antgroup.com/components/plots/word-cloud/index.md): 
+
+- [Funnel 漏斗图](https://ant-design-charts.antgroup.com/components/plots/funnel/index.md): 
+
+- [Heatmap 热力图](https://ant-design-charts.antgroup.com/components/plots/heatmap/index.md): 
+
+- [Histogram 直方图](https://ant-design-charts.antgroup.com/components/plots/histogram/index.md): 
+
+- [Liquid 水波图](https://ant-design-charts.antgroup.com/components/plots/liquid/index.md): 
+
+- [BidirectionalBar 对称条形图](https://ant-design-charts.antgroup.com/components/plots/bidirectional-bar/index.md): 
+
+- [Box 箱线图](https://ant-design-charts.antgroup.com/components/plots/box/index.md): 
+
+- [Bullet 子弹图](https://ant-design-charts.antgroup.com/components/plots/bullet/index.md): 
+
+- [CirclePacking 捆绑图](https://ant-design-charts.antgroup.com/components/plots/circle-packing/index.md): 
+
+- [Gauge 仪表盘](https://ant-design-charts.antgroup.com/components/plots/gauge/index.md): 
+
+- [Radar 雷达图](https://ant-design-charts.antgroup.com/components/plots/radar/index.md): 
+
+- [Rose 玫瑰图](https://ant-design-charts.antgroup.com/components/plots/rose/index.md): 
+
+- [Sankey 桑基图](https://ant-design-charts.antgroup.com/components/plots/sankey/index.md): 
+
+- [Stock 股票图](https://ant-design-charts.antgroup.com/components/plots/stock/index.md): 
+
+- [Sunburst 旭日图](https://ant-design-charts.antgroup.com/components/plots/sunburst/index.md): 
+
+- [Treemap 矩阵树图](https://ant-design-charts.antgroup.com/components/plots/treemap/index.md): 
+
+- [Venn 韦恩图](https://ant-design-charts.antgroup.com/components/plots/venn/index.md): 
+
+- [Tiny 迷你图](https://ant-design-charts.antgroup.com/components/plots/tiny/index.md): 
+
+- [Violin 小提琴图](https://ant-design-charts.antgroup.com/components/plots/violin/index.md): 
+
+- [Waterfall 瀑布图](https://ant-design-charts.antgroup.com/components/plots/waterfall/index.md): 
+
+- [RadialBar 玉珏图](https://ant-design-charts.antgroup.com/components/plots/radial-bar/index.md): 
+
+- [总览](https://ant-design-charts.antgroup.com/components/graphs/overview/index.md): 
+
+- [MindMap 思维导图](https://ant-design-charts.antgroup.com/components/graphs/mind-map/index.md): 
+
+- [Fishbone 鱼骨图](https://ant-design-charts.antgroup.com/components/graphs/fishbone/index.md): 
+
+- [IndentedTree 缩进树图](https://ant-design-charts.antgroup.com/components/graphs/indented-tree/index.md): 
+
+- [Dendrogram 生态树图](https://ant-design-charts.antgroup.com/components/graphs/dendrogram/index.md): 
+
+- [OrganizationChart 组织结构图](https://ant-design-charts.antgroup.com/components/graphs/organization-chart/index.md): 
+
+- [FlowGraph 流程图](https://ant-design-charts.antgroup.com/components/graphs/flow-graph/index.md): 
+
+- [FlowDirectionGraph 流向图](https://ant-design-charts.antgroup.com/components/graphs/flow-direction-graph/index.md): 
+
+- [NetworkGraph 网络图](https://ant-design-charts.antgroup.com/components/graphs/network-graph/index.md): 
+
+- [FAQ](https://ant-design-charts.antgroup.com/components/graphs/faq/index.md): 
+
+- [DotMap 点地图](https://ant-design-charts.antgroup.com/components/maps/map/index.md): 
+
+- [d3-force-layout](https://ant-design-charts.antgroup.com/components/graphs-common/d3-force-layout/index.md): 
+
+- [dagre-layout](https://ant-design-charts.antgroup.com/components/graphs-common/dagre-layout/index.md): 
+
+- [graph-data](https://ant-design-charts.antgroup.com/components/graphs-common/graph-data/index.md): 
+
+- [tree-data](https://ant-design-charts.antgroup.com/components/graphs-common/tree-data/index.md): 
+
+- [collapse-expand](https://ant-design-charts.antgroup.com/components/graphs-demos/dendrogram/collapse-expand/index.md): 
+
+- [compact](https://ant-design-charts.antgroup.com/components/graphs-demos/dendrogram/compact/index.md): 
+
+- [default](https://ant-design-charts.antgroup.com/components/graphs-demos/dendrogram/default/index.md): 
+
+- [direction](https://ant-design-charts.antgroup.com/components/graphs-demos/dendrogram/direction/index.md): 
+
+- [decision](https://ant-design-charts.antgroup.com/components/graphs-demos/fishbone/decision/index.md): 
+
+- [default](https://ant-design-charts.antgroup.com/components/graphs-demos/fishbone/default/index.md): 
+
+- [layout](https://ant-design-charts.antgroup.com/components/graphs-demos/fishbone/layout/index.md): 
+
+- [custom](https://ant-design-charts.antgroup.com/components/graphs-demos/flow-direction-graph/custom/index.md): 
+
+- [default](https://ant-design-charts.antgroup.com/components/graphs-demos/flow-direction-graph/default/index.md): 
+
+- [hover-activate-chain](https://ant-design-charts.antgroup.com/components/graphs-demos/flow-direction-graph/hover-activate-chain/index.md): 
+
+- [hover-activate-neighbor](https://ant-design-charts.antgroup.com/components/graphs-demos/flow-direction-graph/hover-activate-neighbor/index.md): 
+
+- [custom-node](https://ant-design-charts.antgroup.com/components/graphs-demos/flow-graph/custom-node/index.md): 
+
+- [default](https://ant-design-charts.antgroup.com/components/graphs-demos/flow-graph/default/index.md): 
+
+- [hover-activate-chain](https://ant-design-charts.antgroup.com/components/graphs-demos/flow-graph/hover-activate-chain/index.md): 
+
+- [collapse-expand](https://ant-design-charts.antgroup.com/components/graphs-demos/indented-tree/collapse-expand/index.md): 
+
+- [color](https://ant-design-charts.antgroup.com/components/graphs-demos/indented-tree/color/index.md): 
+
+- [custom-node](https://ant-design-charts.antgroup.com/components/graphs-demos/indented-tree/custom-node/index.md): 
+
+- [default](https://ant-design-charts.antgroup.com/components/graphs-demos/indented-tree/default/index.md): 
+
+- [direction](https://ant-design-charts.antgroup.com/components/graphs-demos/indented-tree/direction/index.md): 
+
+- [type](https://ant-design-charts.antgroup.com/components/graphs-demos/indented-tree/type/index.md): 
+
+- [collapse-expand](https://ant-design-charts.antgroup.com/components/graphs-demos/mind-map/collapse-expand/index.md): 
+
+- [color](https://ant-design-charts.antgroup.com/components/graphs-demos/mind-map/color/index.md): 
+
+- [custom-node](https://ant-design-charts.antgroup.com/components/graphs-demos/mind-map/custom-node/index.md): 
+
+- [default](https://ant-design-charts.antgroup.com/components/graphs-demos/mind-map/default/index.md): 
+
+- [direction](https://ant-design-charts.antgroup.com/components/graphs-demos/mind-map/direction/index.md): 
+
+- [type](https://ant-design-charts.antgroup.com/components/graphs-demos/mind-map/type/index.md): 
+
+- [default](https://ant-design-charts.antgroup.com/components/graphs-demos/network-graph/default/index.md): 
+
+- [label](https://ant-design-charts.antgroup.com/components/graphs-demos/network-graph/label/index.md): 
+
+- [node-importance](https://ant-design-charts.antgroup.com/components/graphs-demos/network-graph/node-importance/index.md): 
+
+- [collapse-expand](https://ant-design-charts.antgroup.com/components/graphs-demos/organization-chart/collapse-expand/index.md): 
+
+- [custom-node](https://ant-design-charts.antgroup.com/components/graphs-demos/organization-chart/custom-node/index.md): 
+
+- [default](https://ant-design-charts.antgroup.com/components/graphs-demos/organization-chart/default/index.md): 
+
+- [direction](https://ant-design-charts.antgroup.com/components/graphs-demos/organization-chart/direction/index.md): 
+
+- [简介](https://ant-design-charts.antgroup.com/manual/introduction/index.md): 
+
+- [快速上手](https://ant-design-charts.antgroup.com/manual/getting-started/index.md): 
+
+- [全局配置](https://ant-design-charts.antgroup.com/manual/config-provider/index.md): 
+
+- [升级指南](https://ant-design-charts.antgroup.com/manual/upgrade/index.md): 
+
+- [FAQ](https://ant-design-charts.antgroup.com/manual/faq/index.md): 
+
+- [联系我们](https://ant-design-charts.antgroup.com/manual/contact/index.md): 
+
+- [标题（Title）](https://ant-design-charts.antgroup.com/options/plots/title/index.md): 
+
+- [坐标轴（Axis）](https://ant-design-charts.antgroup.com/options/plots/axis/index.md): 
+
+- [图例（Legend）](https://ant-design-charts.antgroup.com/options/plots/legend/index.md): 
+
+- [滚动条（Scrollbar）](https://ant-design-charts.antgroup.com/options/plots/scrollbar/index.md): 
+
+- [缩略轴（Slider）](https://ant-design-charts.antgroup.com/options/plots/slider/index.md): 
+
+- [提示信息（Tooltip）](https://ant-design-charts.antgroup.com/options/plots/tooltip/index.md): 
+
+- [数据标签（Label）](https://ant-design-charts.antgroup.com/options/plots/label/index.md): 
+
+- [颜色映射（Color）](https://ant-design-charts.antgroup.com/options/plots/color/index.md): 
+
+- [事件（Event）](https://ant-design-charts.antgroup.com/options/plots/event/index.md): 
+
+- [状态（State）](https://ant-design-charts.antgroup.com/options/plots/state/index.md): 
+
+- [样式（Style）](https://ant-design-charts.antgroup.com/options/plots/style/index.md): 
+
+- [概览](https://ant-design-charts.antgroup.com/options/plots/interaction/overview/index.md): 
+
+- [brushAxisHighlight](https://ant-design-charts.antgroup.com/options/plots/interaction/brush-axis-highlight/index.md): 
+
+- [brushHighlight](https://ant-design-charts.antgroup.com/options/plots/interaction/brush-highlight/index.md): 
+
+- [brushXHighlight](https://ant-design-charts.antgroup.com/options/plots/interaction/brush-x-highlight/index.md): 
+
+- [brushYHighlight](https://ant-design-charts.antgroup.com/options/plots/interaction/brush-y-highlight/index.md): 
+
+- [brushFilter](https://ant-design-charts.antgroup.com/options/plots/interaction/brush-filter/index.md): 
+
+- [brushXFilter](https://ant-design-charts.antgroup.com/options/plots/interaction/brush-x-filter/index.md): 
+
+- [brushYFilter](https://ant-design-charts.antgroup.com/options/plots/interaction/brush-y-filter/index.md): 
+
+- [chartIndex](https://ant-design-charts.antgroup.com/options/plots/interaction/chart-index/index.md): 
+
+- [elementHighlight](https://ant-design-charts.antgroup.com/options/plots/interaction/element-highlight/index.md): 
+
+- [elementHighlightByColor](https://ant-design-charts.antgroup.com/options/plots/interaction/element-highlight-by-color/index.md): 
+
+- [elementHighlightByX](https://ant-design-charts.antgroup.com/options/plots/interaction/element-highlight-by-x/index.md): 
+
+- [elementSelect](https://ant-design-charts.antgroup.com/options/plots/interaction/element-select/index.md): 
+
+- [elementSelectByColor](https://ant-design-charts.antgroup.com/options/plots/interaction/element-select-by-color/index.md): 
+
+- [elementSelectByX](https://ant-design-charts.antgroup.com/options/plots/interaction/element-select-by-x/index.md): 
+
+- [fisheye](https://ant-design-charts.antgroup.com/options/plots/interaction/fisheye/index.md): 
+
+- [legendFilter](https://ant-design-charts.antgroup.com/options/plots/interaction/legend-filter/index.md): 
+
+- [legendHighlight](https://ant-design-charts.antgroup.com/options/plots/interaction/legend-highlight/index.md): 
+
+- [poptip](https://ant-design-charts.antgroup.com/options/plots/interaction/poptip/index.md): 
+
+- [scrollbarFilter](https://ant-design-charts.antgroup.com/options/plots/interaction/scrollbar-filter/index.md): 
+
+- [sliderFilter](https://ant-design-charts.antgroup.com/options/plots/interaction/slider-filter/index.md): 
+
+- [概览](https://ant-design-charts.antgroup.com/options/plots/scale/overview/index.md): 
+
+- [band](https://ant-design-charts.antgroup.com/options/plots/scale/band/index.md): 
+
+- [linear](https://ant-design-charts.antgroup.com/options/plots/scale/linear/index.md): 
+
+- [log](https://ant-design-charts.antgroup.com/options/plots/scale/log/index.md): 
+
+- [ordinal](https://ant-design-charts.antgroup.com/options/plots/scale/ordinal/index.md): 
+
+- [point](https://ant-design-charts.antgroup.com/options/plots/scale/point/index.md): 
+
+- [quantile](https://ant-design-charts.antgroup.com/options/plots/scale/quantile/index.md): 
+
+- [quantize](https://ant-design-charts.antgroup.com/options/plots/scale/quantize/index.md): 
+
+- [sqrt](https://ant-design-charts.antgroup.com/options/plots/scale/sqrt/index.md): 
+
+- [threshold](https://ant-design-charts.antgroup.com/options/plots/scale/threshold/index.md): 
+
+- [time](https://ant-design-charts.antgroup.com/options/plots/scale/time/index.md): 
+
+- [pow](https://ant-design-charts.antgroup.com/options/plots/scale/pow/index.md): 
+
+- [概览](https://ant-design-charts.antgroup.com/options/plots/animate/overview/index.md): 
+
+- [fadeIn](https://ant-design-charts.antgroup.com/options/plots/animate/fade-in/index.md): 
+
+- [fadeOut](https://ant-design-charts.antgroup.com/options/plots/animate/fade-out/index.md): 
+
+- [growInX](https://ant-design-charts.antgroup.com/options/plots/animate/grow-in-x/index.md): 
+
+- [growInY](https://ant-design-charts.antgroup.com/options/plots/animate/grow-in-y/index.md): 
+
+- [morphing](https://ant-design-charts.antgroup.com/options/plots/animate/morphing/index.md): 
+
+- [pathIn](https://ant-design-charts.antgroup.com/options/plots/animate/path-in/index.md): 
+
+- [scaleInX](https://ant-design-charts.antgroup.com/options/plots/animate/scale-in-x/index.md): 
+
+- [scaleInY](https://ant-design-charts.antgroup.com/options/plots/animate/scale-in-y/index.md): 
+
+- [scaleOutX](https://ant-design-charts.antgroup.com/options/plots/animate/scale-out-x/index.md): 
+
+- [scaleOutY](https://ant-design-charts.antgroup.com/options/plots/animate/scale-out-y/index.md): 
+
+- [waveIn](https://ant-design-charts.antgroup.com/options/plots/animate/wave-in/index.md): 
+
+- [zoomIn](https://ant-design-charts.antgroup.com/options/plots/animate/zoom-in/index.md): 
+
+- [zoomOut](https://ant-design-charts.antgroup.com/options/plots/animate/zoom-out/index.md): 
+
+- [概览](https://ant-design-charts.antgroup.com/options/plots/theme/overview/index.md): 
+
+- [academy](https://ant-design-charts.antgroup.com/options/plots/theme/academy/index.md): 
+
+- [classicDark](https://ant-design-charts.antgroup.com/options/plots/theme/classic-dark/index.md): 
+
+- [classic](https://ant-design-charts.antgroup.com/options/plots/theme/classic/index.md): 
+
+- [概览](https://ant-design-charts.antgroup.com/options/plots/data/overview/index.md): 
+
+- [custom](https://ant-design-charts.antgroup.com/options/plots/data/custom/index.md): 
+
+- [ema](https://ant-design-charts.antgroup.com/options/plots/data/ema/index.md): 
+
+- [fetch](https://ant-design-charts.antgroup.com/options/plots/data/fetch/index.md): 
+
+- [filter](https://ant-design-charts.antgroup.com/options/plots/data/filter/index.md): 
+
+- [fold](https://ant-design-charts.antgroup.com/options/plots/data/fold/index.md): 
+
+- [inline](https://ant-design-charts.antgroup.com/options/plots/data/inline/index.md): 
+
+- [join](https://ant-design-charts.antgroup.com/options/plots/data/join/index.md): 
+
+- [kde](https://ant-design-charts.antgroup.com/options/plots/data/kde/index.md): 
+
+- [log](https://ant-design-charts.antgroup.com/options/plots/data/log/index.md): 
+
+- [map](https://ant-design-charts.antgroup.com/options/plots/data/map/index.md): 
+
+- [pick](https://ant-design-charts.antgroup.com/options/plots/data/pick/index.md): 
+
+- [rename](https://ant-design-charts.antgroup.com/options/plots/data/rename/index.md): 
+
+- [slice](https://ant-design-charts.antgroup.com/options/plots/data/slice/index.md): 
+
+- [sortBy](https://ant-design-charts.antgroup.com/options/plots/data/sort-by/index.md): 
+
+- [sort](https://ant-design-charts.antgroup.com/options/plots/data/sort/index.md): 
+
+- [高级交互](https://ant-design-charts.antgroup.com/components/examples/interactions/index.md): 
+
+- [图形标注](https://ant-design-charts.antgroup.com/components/examples/annotation-shape/index.md): 
+
+- [交互](https://ant-design-charts.antgroup.com/components/examples/interaction/index.md): 
+
+- [事件](https://ant-design-charts.antgroup.com/components/examples/events/index.md): 
+
+- [复合视图](https://ant-design-charts.antgroup.com/components/examples/base/index.md): 
+
+## English
+
+- [Data Visualization for React](https://ant-design-charts.antgroup.com/en/index.md): Spot trends in charts, trace connections in graphs, and explore spatial patterns on maps.
+
+- [Component Overview](https://ant-design-charts.antgroup.com/en/components/overview/index.md): 
+
+- [All charts](https://ant-design-charts.antgroup.com/en/components/all/index.md): 
+
+- [Chart overview](https://ant-design-charts.antgroup.com/en/components/plots/overview/index.md): 
+
+- [Line](https://ant-design-charts.antgroup.com/en/components/plots/line/index.md): 
+
+- [Column](https://ant-design-charts.antgroup.com/en/components/plots/column/index.md): 
+
+- [Bar Chart](https://ant-design-charts.antgroup.com/en/components/plots/bar/index.md): 
+
+- [Area](https://ant-design-charts.antgroup.com/en/components/plots/area/index.md): 
+
+- [Pie Chart](https://ant-design-charts.antgroup.com/en/components/plots/pie/index.md): 
+
+- [DualAxes](https://ant-design-charts.antgroup.com/en/components/plots/dual-axes/index.md): 
+
+- [Scatter](https://ant-design-charts.antgroup.com/en/components/plots/scatter/index.md): 
+
+- [WordCloud](https://ant-design-charts.antgroup.com/en/components/plots/word-cloud/index.md): 
+
+- [Funnel Chart](https://ant-design-charts.antgroup.com/en/components/plots/funnel/index.md): 
+
+- [Heatmap](https://ant-design-charts.antgroup.com/en/components/plots/heatmap/index.md): 
+
+- [Histogram](https://ant-design-charts.antgroup.com/en/components/plots/histogram/index.md): 
+
+- [Liquid](https://ant-design-charts.antgroup.com/en/components/plots/liquid/index.md): 
+
+- [BidirectionalBar](https://ant-design-charts.antgroup.com/en/components/plots/bidirectional-bar/index.md): 
+
+- [Box](https://ant-design-charts.antgroup.com/en/components/plots/box/index.md): 
+
+- [Bullet](https://ant-design-charts.antgroup.com/en/components/plots/bullet/index.md): 
+
+- [CirclePacking](https://ant-design-charts.antgroup.com/en/components/plots/circle-packing/index.md): 
+
+- [Gauge](https://ant-design-charts.antgroup.com/en/components/plots/gauge/index.md): 
+
+- [Radar](https://ant-design-charts.antgroup.com/en/components/plots/radar/index.md): 
+
+- [Rose](https://ant-design-charts.antgroup.com/en/components/plots/rose/index.md): 
+
+- [Sankey](https://ant-design-charts.antgroup.com/en/components/plots/sankey/index.md): 
+
+- [Stock](https://ant-design-charts.antgroup.com/en/components/plots/stock/index.md): 
+
+- [Sunburst](https://ant-design-charts.antgroup.com/en/components/plots/sunburst/index.md): 
+
+- [Treemap](https://ant-design-charts.antgroup.com/en/components/plots/treemap/index.md): 
+
+- [Venn](https://ant-design-charts.antgroup.com/en/components/plots/venn/index.md): 
+
+- [Tiny](https://ant-design-charts.antgroup.com/en/components/plots/tiny/index.md): 
+
+- [Violin](https://ant-design-charts.antgroup.com/en/components/plots/violin/index.md): 
+
+- [Waterfall](https://ant-design-charts.antgroup.com/en/components/plots/waterfall/index.md): 
+
+- [RadialBar](https://ant-design-charts.antgroup.com/en/components/plots/radial-bar/index.md): 
+
+- [Overview](https://ant-design-charts.antgroup.com/en/components/graphs/overview/index.md): 
+
+- [MindMap](https://ant-design-charts.antgroup.com/en/components/graphs/mind-map/index.md): 
+
+- [Fishbone](https://ant-design-charts.antgroup.com/en/components/graphs/fishbone/index.md): 
+
+- [IndentedTree](https://ant-design-charts.antgroup.com/en/components/graphs/indented-tree/index.md): 
+
+- [Dendrogram](https://ant-design-charts.antgroup.com/en/components/graphs/dendrogram/index.md): 
+
+- [OrganizationChart](https://ant-design-charts.antgroup.com/en/components/graphs/organization-chart/index.md): 
+
+- [FlowGraph](https://ant-design-charts.antgroup.com/en/components/graphs/flow-graph/index.md): 
+
+- [FlowDirectionGraph](https://ant-design-charts.antgroup.com/en/components/graphs/flow-direction-graph/index.md): 
+
+- [NetworkGraph](https://ant-design-charts.antgroup.com/en/components/graphs/network-graph/index.md): 
+
+- [FAQ](https://ant-design-charts.antgroup.com/en/components/graphs/faq/index.md): 
+
+- [DotMap](https://ant-design-charts.antgroup.com/en/components/maps/map/index.md): 
+
+- [d3-force-layout](https://ant-design-charts.antgroup.com/en/components/graphs-common/d3-force-layout/index.md): 
+
+- [dagre-layout](https://ant-design-charts.antgroup.com/en/components/graphs-common/dagre-layout/index.md): 
+
+- [graph-data](https://ant-design-charts.antgroup.com/en/components/graphs-common/graph-data/index.md): 
+
+- [tree-data](https://ant-design-charts.antgroup.com/en/components/graphs-common/tree-data/index.md): 
+
+- [Introduction](https://ant-design-charts.antgroup.com/en/manual/introduction/index.md): 
+
+- [Quick Start](https://ant-design-charts.antgroup.com/en/manual/getting-started/index.md): 
+
+- [Global Configuration](https://ant-design-charts.antgroup.com/en/manual/config-provider/index.md): 
+
+- [Upgrade Guide](https://ant-design-charts.antgroup.com/en/manual/upgrade/index.md): 
+
+- [FAQ](https://ant-design-charts.antgroup.com/en/manual/faq/index.md): 
+
+- [Contact Us](https://ant-design-charts.antgroup.com/en/manual/contact/index.md): 
+
+- [Title](https://ant-design-charts.antgroup.com/en/options/plots/title/index.md): 
+
+- [Axis](https://ant-design-charts.antgroup.com/en/options/plots/axis/index.md): 
+
+- [Legend](https://ant-design-charts.antgroup.com/en/options/plots/legend/index.md): 
+
+- [Scrollbar](https://ant-design-charts.antgroup.com/en/options/plots/scrollbar/index.md): 
+
+- [Slider](https://ant-design-charts.antgroup.com/en/options/plots/slider/index.md): 
+
+- [Tooltip](https://ant-design-charts.antgroup.com/en/options/plots/tooltip/index.md): 
+
+- [Label](https://ant-design-charts.antgroup.com/en/options/plots/label/index.md): 
+
+- [Color](https://ant-design-charts.antgroup.com/en/options/plots/color/index.md): 
+
+- [event](https://ant-design-charts.antgroup.com/en/options/plots/event/index.md): 
+
+- [State](https://ant-design-charts.antgroup.com/en/options/plots/state/index.md): 
+
+- [Style](https://ant-design-charts.antgroup.com/en/options/plots/style/index.md): 
+
+- [Overview](https://ant-design-charts.antgroup.com/en/options/plots/interaction/overview/index.md): 
+
+- [brushAxisHighlight](https://ant-design-charts.antgroup.com/en/options/plots/interaction/brush-axis-highlight/index.md): 
+
+- [brushHighlight](https://ant-design-charts.antgroup.com/en/options/plots/interaction/brush-highlight/index.md): 
+
+- [brushXHighlight](https://ant-design-charts.antgroup.com/en/options/plots/interaction/brush-x-highlight/index.md): 
+
+- [brushYHighlight](https://ant-design-charts.antgroup.com/en/options/plots/interaction/brush-y-highlight/index.md): 
+
+- [brushFilter](https://ant-design-charts.antgroup.com/en/options/plots/interaction/brush-filter/index.md): 
+
+- [brushXFilter](https://ant-design-charts.antgroup.com/en/options/plots/interaction/brush-x-filter/index.md): 
+
+- [brushYFilter](https://ant-design-charts.antgroup.com/en/options/plots/interaction/brush-y-filter/index.md): 
+
+- [chartIndex](https://ant-design-charts.antgroup.com/en/options/plots/interaction/chart-index/index.md): 
+
+- [elementHighlight](https://ant-design-charts.antgroup.com/en/options/plots/interaction/element-highlight/index.md): 
+
+- [elementHighlightByColor](https://ant-design-charts.antgroup.com/en/options/plots/interaction/element-highlight-by-color/index.md): 
+
+- [elementHighlightByX](https://ant-design-charts.antgroup.com/en/options/plots/interaction/element-highlight-by-x/index.md): 
+
+- [elementSelect](https://ant-design-charts.antgroup.com/en/options/plots/interaction/element-select/index.md): 
+
+- [elementSelectByColor](https://ant-design-charts.antgroup.com/en/options/plots/interaction/element-select-by-color/index.md): 
+
+- [elementSelectByX](https://ant-design-charts.antgroup.com/en/options/plots/interaction/element-select-by-x/index.md): 
+
+- [fisheye](https://ant-design-charts.antgroup.com/en/options/plots/interaction/fisheye/index.md): 
+
+- [legendFilter](https://ant-design-charts.antgroup.com/en/options/plots/interaction/legend-filter/index.md): 
+
+- [legendHighlight](https://ant-design-charts.antgroup.com/en/options/plots/interaction/legend-highlight/index.md): 
+
+- [poptip](https://ant-design-charts.antgroup.com/en/options/plots/interaction/poptip/index.md): 
+
+- [scrollbarFilter](https://ant-design-charts.antgroup.com/en/options/plots/interaction/scrollbar-filter/index.md): 
+
+- [sliderFilter](https://ant-design-charts.antgroup.com/en/options/plots/interaction/slider-filter/index.md): 
+
+- [overview](https://ant-design-charts.antgroup.com/en/options/plots/scale/overview/index.md): 
+
+- [band](https://ant-design-charts.antgroup.com/en/options/plots/scale/band/index.md): 
+
+- [linear](https://ant-design-charts.antgroup.com/en/options/plots/scale/linear/index.md): 
+
+- [log](https://ant-design-charts.antgroup.com/en/options/plots/scale/log/index.md): 
+
+- [ordinal](https://ant-design-charts.antgroup.com/en/options/plots/scale/ordinal/index.md): 
+
+- [point](https://ant-design-charts.antgroup.com/en/options/plots/scale/point/index.md): 
+
+- [pow](https://ant-design-charts.antgroup.com/en/options/plots/scale/pow/index.md): 
+
+- [quantile](https://ant-design-charts.antgroup.com/en/options/plots/scale/quantile/index.md): 
+
+- [quantize](https://ant-design-charts.antgroup.com/en/options/plots/scale/quantize/index.md): 
+
+- [sqrt](https://ant-design-charts.antgroup.com/en/options/plots/scale/sqrt/index.md): 
+
+- [threshold](https://ant-design-charts.antgroup.com/en/options/plots/scale/threshold/index.md): 
+
+- [time](https://ant-design-charts.antgroup.com/en/options/plots/scale/time/index.md): 
+
+- [overview](https://ant-design-charts.antgroup.com/en/options/plots/animate/overview/index.md): 
+
+- [fadeIn](https://ant-design-charts.antgroup.com/en/options/plots/animate/fade-in/index.md): 
+
+- [fadeOut](https://ant-design-charts.antgroup.com/en/options/plots/animate/fade-out/index.md): 
+
+- [growInX](https://ant-design-charts.antgroup.com/en/options/plots/animate/grow-in-x/index.md): 
+
+- [growInY](https://ant-design-charts.antgroup.com/en/options/plots/animate/grow-in-y/index.md): 
+
+- [morphing](https://ant-design-charts.antgroup.com/en/options/plots/animate/morphing/index.md): 
+
+- [pathIn](https://ant-design-charts.antgroup.com/en/options/plots/animate/path-in/index.md): 
+
+- [scaleInX](https://ant-design-charts.antgroup.com/en/options/plots/animate/scale-in-x/index.md): 
+
+- [scaleInY](https://ant-design-charts.antgroup.com/en/options/plots/animate/scale-in-y/index.md): 
+
+- [scaleOutX](https://ant-design-charts.antgroup.com/en/options/plots/animate/scale-out-x/index.md): 
+
+- [scaleOutY](https://ant-design-charts.antgroup.com/en/options/plots/animate/scale-out-y/index.md): 
+
+- [waveIn](https://ant-design-charts.antgroup.com/en/options/plots/animate/wave-in/index.md): 
+
+- [zoomIn](https://ant-design-charts.antgroup.com/en/options/plots/animate/zoom-in/index.md): 
+
+- [zoomOut](https://ant-design-charts.antgroup.com/en/options/plots/animate/zoom-out/index.md): 
+
+- [overview](https://ant-design-charts.antgroup.com/en/options/plots/theme/overview/index.md): 
+
+- [Academy](https://ant-design-charts.antgroup.com/en/options/plots/theme/academy/index.md): 
+
+- [classicDark](https://ant-design-charts.antgroup.com/en/options/plots/theme/classic-dark/index.md): 
+
+- [classic](https://ant-design-charts.antgroup.com/en/options/plots/theme/classic/index.md): 
+
+- [overview](https://ant-design-charts.antgroup.com/en/options/plots/data/overview/index.md): 
+
+- [custom](https://ant-design-charts.antgroup.com/en/options/plots/data/custom/index.md): 
+
+- [ema](https://ant-design-charts.antgroup.com/en/options/plots/data/ema/index.md): 
+
+- [fetch](https://ant-design-charts.antgroup.com/en/options/plots/data/fetch/index.md): 
+
+- [filter](https://ant-design-charts.antgroup.com/en/options/plots/data/filter/index.md): 
+
+- [fold](https://ant-design-charts.antgroup.com/en/options/plots/data/fold/index.md): 
+
+- [inline](https://ant-design-charts.antgroup.com/en/options/plots/data/inline/index.md): 
+
+- [join](https://ant-design-charts.antgroup.com/en/options/plots/data/join/index.md): 
+
+- [kde](https://ant-design-charts.antgroup.com/en/options/plots/data/kde/index.md): 
+
+- [log](https://ant-design-charts.antgroup.com/en/options/plots/data/log/index.md): 
+
+- [map](https://ant-design-charts.antgroup.com/en/options/plots/data/map/index.md): 
+
+- [pick](https://ant-design-charts.antgroup.com/en/options/plots/data/pick/index.md): 
+
+- [rename](https://ant-design-charts.antgroup.com/en/options/plots/data/rename/index.md): 
+
+- [slice](https://ant-design-charts.antgroup.com/en/options/plots/data/slice/index.md): 
+
+- [sortBy](https://ant-design-charts.antgroup.com/en/options/plots/data/sort-by/index.md): 
+
+- [sort](https://ant-design-charts.antgroup.com/en/options/plots/data/sort/index.md): 
+
+- [Advanced interactions](https://ant-design-charts.antgroup.com/en/components/examples/interactions/index.md): 
+
+- [Annotation Shape](https://ant-design-charts.antgroup.com/en/components/examples/annotation-shape/index.md): 
+
+- [Interaction](https://ant-design-charts.antgroup.com/en/components/examples/interaction/index.md): 
+
+- [Events](https://ant-design-charts.antgroup.com/en/components/examples/events/index.md): 
+
+- [Composite view](https://ant-design-charts.antgroup.com/en/components/examples/base/index.md): 

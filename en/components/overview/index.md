@@ -1,0 +1,45 @@
+# Component Overview
+
+When it comes to charts, what usually comes to mind are bar charts, pie charts, trend charts, and so on. This is a classification of charts based on graphical dimensions, which often leads to the misuse of charts.
+
+The purpose of charts is to help us better understand the data. The primary question to answer when choosing a chart is **"What data do I have, and what do I need to do with the chart?"** rather than **"What does the chart look like?"**. Therefore, we classify charts from the perspective of data and functionality.
+
+
+
+- [Area](<https://ant-design-charts.antgroup.com/en/components/plots/area/>)
+- [Bar Chart](<https://ant-design-charts.antgroup.com/en/components/plots/bar/>)
+- [BidirectionalBar](<https://ant-design-charts.antgroup.com/en/components/plots/bidirectional-bar/>)
+- [Box](<https://ant-design-charts.antgroup.com/en/components/plots/box/>)
+- [Bullet](<https://ant-design-charts.antgroup.com/en/components/plots/bullet/>)
+- [CirclePacking](<https://ant-design-charts.antgroup.com/en/components/plots/circle-packing/>)
+- [Column](<https://ant-design-charts.antgroup.com/en/components/plots/column/>)
+- [Dendrogram](<https://ant-design-charts.antgroup.com/en/components/graphs/dendrogram/>)
+- [DotMap](<https://ant-design-charts.antgroup.com/en/components/maps/map/>)
+- [DualAxes](<https://ant-design-charts.antgroup.com/en/components/plots/dual-axes/>)
+- [Fishbone](<https://ant-design-charts.antgroup.com/en/components/graphs/fishbone/>)
+- [FlowDirectionGraph](<https://ant-design-charts.antgroup.com/en/components/graphs/flow-direction-graph/>)
+- [FlowGraph](<https://ant-design-charts.antgroup.com/en/components/graphs/flow-graph/>)
+- [Funnel Chart](<https://ant-design-charts.antgroup.com/en/components/plots/funnel/>)
+- [Gauge](<https://ant-design-charts.antgroup.com/en/components/plots/gauge/>)
+- [Heatmap](<https://ant-design-charts.antgroup.com/en/components/plots/heatmap/>)
+- [Histogram](<https://ant-design-charts.antgroup.com/en/components/plots/histogram/>)
+- [IndentedTree](<https://ant-design-charts.antgroup.com/en/components/graphs/indented-tree/>)
+- [Line](<https://ant-design-charts.antgroup.com/en/components/plots/line/>)
+- [Liquid](<https://ant-design-charts.antgroup.com/en/components/plots/liquid/>)
+- [MindMap](<https://ant-design-charts.antgroup.com/en/components/graphs/mind-map/>)
+- [NetworkGraph](<https://ant-design-charts.antgroup.com/en/components/graphs/network-graph/>)
+- [OrganizationChart](<https://ant-design-charts.antgroup.com/en/components/graphs/organization-chart/>)
+- [Pie Chart](<https://ant-design-charts.antgroup.com/en/components/plots/pie/>)
+- [Radar](<https://ant-design-charts.antgroup.com/en/components/plots/radar/>)
+- [RadialBar](<https://ant-design-charts.antgroup.com/en/components/plots/radial-bar/>)
+- [Rose](<https://ant-design-charts.antgroup.com/en/components/plots/rose/>)
+- [Sankey](<https://ant-design-charts.antgroup.com/en/components/plots/sankey/>)
+- [Scatter](<https://ant-design-charts.antgroup.com/en/components/plots/scatter/>)
+- [Stock](<https://ant-design-charts.antgroup.com/en/components/plots/stock/>)
+- [Sunburst](<https://ant-design-charts.antgroup.com/en/components/plots/sunburst/>)
+- [Tiny](<https://ant-design-charts.antgroup.com/en/components/plots/tiny/>)
+- [Treemap](<https://ant-design-charts.antgroup.com/en/components/plots/treemap/>)
+- [Venn](<https://ant-design-charts.antgroup.com/en/components/plots/venn/>)
+- [Violin](<https://ant-design-charts.antgroup.com/en/components/plots/violin/>)
+- [Waterfall](<https://ant-design-charts.antgroup.com/en/components/plots/waterfall/>)
+- [WordCloud](<https://ant-design-charts.antgroup.com/en/components/plots/word-cloud/>)

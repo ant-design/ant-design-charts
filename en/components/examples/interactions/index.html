@@ -1,0 +1,1197 @@
+<!doctype html>
+<html lang="en" class="inner-page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced interactions · Ant Design Charts</title>
+<meta name="description" content="">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ant-design-charts.antgroup.com/en/components/examples/interactions/">
+<link rel="alternate" hreflang="zh" href="https://ant-design-charts.antgroup.com/components/examples/interactions/">
+<link rel="alternate" hreflang="en" href="https://ant-design-charts.antgroup.com/en/components/examples/interactions/">
+<link rel="alternate" hreflang="x-default" href="https://ant-design-charts.antgroup.com/components/examples/interactions/">
+<meta property="og:url" content="https://ant-design-charts.antgroup.com/en/components/examples/interactions/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ant Design Charts","item":"https://ant-design-charts.antgroup.com/en/"},{"@type":"ListItem","position":2,"name":"Advanced interactions","item":"https://ant-design-charts.antgroup.com/en/components/examples/interactions/"}]}</script>
+<meta property="og:site_name" content="Ant Design Charts">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Advanced interactions · Ant Design Charts">
+<meta property="og:description" content="">
+<meta property="og:image" content="https://ant-design-charts.antgroup.com/brand/hero.png">
+<meta property="og:image:alt" content="Ant Design Charts">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-59GRRXNS00"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', "G-59GRRXNS00");
+</script>
+<link rel="alternate" type="text/markdown" href="index.md">
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/charts.css">
+<script type="module" src="/site.js"></script>
+<script type="module" src="/charts.js"></script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"selector_matches":".site-header nav a, .chapter-sidebar a, .doc-pagination a, .gallery-card > a"}]},"eagerness":"moderate"}]}</script>
+<link rel="icon" href="/brand/antv.svg">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner container">
+    <a class="brand" href="/en/"><img src="/brand/antv.svg" alt="" width="38" height="34" decoding="async">Ant Design Charts</a>
+    <nav class="desktop-nav" aria-label="Main navigation"><a href="/en/manual/introduction/">Manual</a><a href="/en/components/overview/" aria-current="page">Components</a><a href="/en/options/plots/axis/">Options</a></nav>
+    <div class="header-actions">
+      <button class="header-icon search-toggle" type="button" data-search-toggle hidden>Search</button>
+      <a class="header-icon" data-language href="/components/examples/interactions/" lang="zh" hreflang="zh" aria-label="中文" title="中文"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></a>
+      <a class="header-icon" href="https://github.com/ant-design/ant-design-charts" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.36-1.18-3.36-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a>
+      <details class="mobile-nav"><summary class="header-icon" aria-label="Menu"><span aria-hidden="true"></span></summary><nav aria-label="Main navigation"><a href="/en/manual/introduction/">Manual</a><a href="/en/components/overview/" aria-current="page">Components</a><a href="/en/options/plots/axis/">Options</a></nav></details>
+    </div>
+  </div>
+</header>
+<div class="container docs-layout">
+  <aside class="chapter-sidebar component-sidebar">
+    <p class="chapter-section-title">Components</p>
+    <details open data-chapters><summary>Browse pages <span class="chapter-current">Advanced interactions</span></summary>
+      <nav aria-label="Components"><div class="chapter-group">
+          
+          <a href="/en/components/overview/">Component Overview</a><a href="/en/components/all/">All charts</a>
+        </div><div class="chapter-group" role="group" aria-labelledby="chapter-group-1">
+          <p id="chapter-group-1">Statistical Charts</p>
+          <div class="chapter-links"><a href="/en/components/plots/overview/">Chart overview</a><a href="/en/components/plots/line/">Line</a><a href="/en/components/plots/column/">Column</a><a href="/en/components/plots/bar/">Bar Chart</a><a href="/en/components/plots/area/">Area</a><a href="/en/components/plots/pie/">Pie Chart</a><a href="/en/components/plots/dual-axes/">DualAxes</a><a href="/en/components/plots/scatter/">Scatter</a><a href="/en/components/plots/word-cloud/">WordCloud</a><a href="/en/components/plots/funnel/">Funnel Chart</a><a href="/en/components/plots/heatmap/">Heatmap</a><a href="/en/components/plots/histogram/">Histogram</a><a href="/en/components/plots/liquid/">Liquid</a><a href="/en/components/plots/bidirectional-bar/">BidirectionalBar</a><a href="/en/components/plots/box/">Box</a><a href="/en/components/plots/bullet/">Bullet</a><a href="/en/components/plots/circle-packing/">CirclePacking</a><a href="/en/components/plots/gauge/">Gauge</a><a href="/en/components/plots/radar/">Radar</a><a href="/en/components/plots/rose/">Rose</a><a href="/en/components/plots/sankey/">Sankey</a><a href="/en/components/plots/stock/">Stock</a><a href="/en/components/plots/sunburst/">Sunburst</a><a href="/en/components/plots/treemap/">Treemap</a><a href="/en/components/plots/venn/">Venn</a><a href="/en/components/plots/tiny/">Tiny</a><a href="/en/components/plots/violin/">Violin</a><a href="/en/components/plots/waterfall/">Waterfall</a><a href="/en/components/plots/radial-bar/">RadialBar</a></div>
+        </div><div class="chapter-group" role="group" aria-labelledby="chapter-group-2">
+          <p id="chapter-group-2">Relation Graphs</p>
+          <div class="chapter-links"><a href="/en/components/graphs/overview/">Overview</a><a href="/en/components/graphs/mind-map/">MindMap</a><a href="/en/components/graphs/fishbone/">Fishbone</a><a href="/en/components/graphs/indented-tree/">IndentedTree</a><a href="/en/components/graphs/dendrogram/">Dendrogram</a><a href="/en/components/graphs/organization-chart/">OrganizationChart</a><a href="/en/components/graphs/flow-graph/">FlowGraph</a><a href="/en/components/graphs/flow-direction-graph/">FlowDirectionGraph</a><a href="/en/components/graphs/network-graph/">NetworkGraph</a><a href="/en/components/graphs/faq/">FAQ</a></div>
+        </div><div class="chapter-group" role="group" aria-labelledby="chapter-group-3">
+          <p id="chapter-group-3">Maps</p>
+          <div class="chapter-links"><a href="/en/components/maps/map/">DotMap</a></div>
+        </div><div class="chapter-group" role="group" aria-labelledby="chapter-group-4">
+          <p id="chapter-group-4">Showcase</p>
+          <div class="chapter-links"><a href="/en/components/examples/interactions/" aria-current="page">Advanced interactions</a><a href="/en/components/examples/annotation-shape/">Annotation Shape</a><a href="/en/components/examples/interaction/">Interaction</a><a href="/en/components/examples/events/">Events</a><a href="/en/components/examples/base/">Composite view</a></div>
+        </div></nav>
+    </details>
+  </aside>
+  <main class="doc-main" id="main">
+    <div class="doc-toolbar">
+      <span class="doc-group">Showcase</span>
+      <div class="doc-actions"><a href="index.md">Markdown source</a><button type="button" data-copy-markdown data-copied="Copied" hidden>Copy page</button></div>
+    </div>
+    <h1>Advanced interactions</h1>
+    
+    <details class="inline-toc"><summary>On this page</summary><nav aria-label="On this page"><a href="#examples">Examples</a></nav></details>
+    <article class="prose"><h2 id="examples">Examples<a class="heading-anchor" href="#examples" aria-label="Examples">#</a></h2>
+<div class="component-demo-grid"><section class="live-demo demo-card" id="example-interactions-link">
+    
+    <div class="demo-caption"><h3>Linked chart tooltips</h3><p>Hover over either chart to see the same date in both.</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="Copied" hidden>Copy</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">Run</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">Wide view</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="Hide code">View code</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/a76475fe97af95ee.js" aria-label="Linked chart tooltips"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>View code</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="Code editor">
+    <pre tabindex="0"><code class="language-js">import { Column, Line } from &#39;@ant-design/charts&#39;;
+import React, { useEffect, useRef, useState } from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+const CHART_MAP = {};
+
+const DemoLine = () =&gt; {
+  const [data, setData] = useState([]);
+  const dataRef = useRef();
+  dataRef.current = data;
+
+  useEffect(() =&gt; {
+    asyncFetch();
+  }, []);
+
+  const asyncFetch = () =&gt; {
+    fetch(&#39;https://gw.alipayobjects.com/os/antvdemo/assets/data/sp500.json&#39;)
+      .then((response) =&gt; response.json())
+      .then((json) =&gt; setData(json))
+      .catch((error) =&gt; {
+        console.log(&#39;fetch data failed&#39;, error);
+      });
+  };
+
+  const config = {
+    data,
+    xField: &#39;date&#39;,
+    yField: &#39;price&#39;,
+    height: 200,
+  };
+
+  const showTooltip = (data) =&gt; {
+    const { line, column } = CHART_MAP;
+    //  连续图表
+    line.emit(&#39;tooltip:show&#39;, {
+      data: { data: { x: data.date } },
+    });
+    column.emit(&#39;tooltip:show&#39;, {
+      data: { data },
+    });
+  };
+
+  const hideTooltip = () =&gt; {
+    const { line, column } = CHART_MAP;
+    line.emit(&#39;tooltip:hide&#39;);
+    column.emit(&#39;tooltip:hide&#39;);
+  };
+
+  const setTooltipPosition = (evt, chart) =&gt; {
+    const { x } = evt;
+    const { layout } = chart.getView();
+    // 根据位置粗略计算出 tooltip data
+    const percent = x / layout.width;
+    showTooltip(dataRef.current[Math.floor(percent * dataRef.current.length)]);
+  };
+
+  return (
+    &lt;div&gt;
+      &lt;Line
+        {...config}
+        onReady={({ chart }) =&gt; {
+          CHART_MAP[&#39;line&#39;] = chart;
+          chart.on(&#39;plot:pointermove&#39;, (evt) =&gt; {
+            setTooltipPosition(evt, chart);
+          });
+          chart.on(&#39;plot:pointerout&#39;, hideTooltip);
+        }}
+      /&gt;
+      &lt;Column
+        {...config}
+        onReady={({ chart }) =&gt; {
+          CHART_MAP[&#39;column&#39;] = chart;
+          chart.on(&#39;plot:pointermove&#39;, (evt) =&gt; {
+            setTooltipPosition(evt, chart);
+          });
+          chart.on(&#39;plot:pointerout&#39;, hideTooltip);
+        }}
+      /&gt;
+    &lt;/div&gt;
+  );
+};
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;DemoLine /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section><section class="live-demo demo-card" id="example-interactions-tooltip">
+    
+    <div class="demo-caption"><h3>Tooltip on load</h3><p>Show a tooltip for one data point after rendering.</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="Copied" hidden>Copy</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">Run</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">Wide view</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="Hide code">View code</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/cacc532bce486621.js" aria-label="Tooltip on load"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>View code</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="Code editor">
+    <pre tabindex="0"><code class="language-js">import { Column } from &#39;@ant-design/charts&#39;;
+import React from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+const DemoDefaultTooltip = () =&gt; {
+  const data = [
+    { letter: &#39;A&#39;, frequency: 8167 },
+    { letter: &#39;B&#39;, frequency: 1492 },
+    { letter: &#39;C&#39;, frequency: 2782 },
+    { letter: &#39;D&#39;, frequency: 4253 },
+    { letter: &#39;E&#39;, frequency: 12702 },
+    { letter: &#39;F&#39;, frequency: 2288 },
+    { letter: &#39;G&#39;, frequency: 2015 },
+    { letter: &#39;H&#39;, frequency: 6094 },
+    { letter: &#39;I&#39;, frequency: 6966 },
+    { letter: &#39;J&#39;, frequency: 153 },
+    { letter: &#39;K&#39;, frequency: 772 },
+    { letter: &#39;L&#39;, frequency: 4025 },
+    { letter: &#39;M&#39;, frequency: 2406 },
+    { letter: &#39;N&#39;, frequency: 6749 },
+    { letter: &#39;O&#39;, frequency: 7507 },
+    { letter: &#39;P&#39;, frequency: 1929 },
+    { letter: &#39;Q&#39;, frequency: 95 },
+    { letter: &#39;R&#39;, frequency: 5987 },
+    { letter: &#39;S&#39;, frequency: 6327 },
+    { letter: &#39;T&#39;, frequency: 9056 },
+    { letter: &#39;U&#39;, frequency: 2758 },
+    { letter: &#39;V&#39;, frequency: 978 },
+    { letter: &#39;W&#39;, frequency: 236 },
+    { letter: &#39;X&#39;, frequency: 15 },
+    { letter: &#39;Y&#39;, frequency: 1974 },
+    { letter: &#39;Z&#39;, frequency: 74 },
+  ];
+  const config = {
+    data,
+    xField: &#39;letter&#39;,
+    yField: &#39;frequency&#39;,
+    onReady: ({ chart }) =&gt; {
+      try {
+        const { height } = chart._container.getBoundingClientRect();
+        const tooltipItem = data[Math.floor(Math.random() * data.length)];
+        chart.on(
+          &#39;afterrender&#39;,
+          () =&gt; {
+            chart.emit(&#39;tooltip:show&#39;, {
+              data: {
+                data: tooltipItem,
+              },
+              offsetY: height / 2 - 60,
+            });
+          },
+          true,
+        );
+      } catch (e) {
+        console.error(e);
+      }
+    },
+  };
+  return &lt;Column {...config} /&gt;;
+};
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;DemoDefaultTooltip /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section><section class="live-demo demo-card" id="example-interactions-segmented-line">
+    
+    <div class="demo-caption"><h3>Segmented line chart</h3><p>Give different sections of a line their own styles.</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="Copied" hidden>Copy</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">Run</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">Wide view</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="Hide code">View code</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/7334e655eca848dd.js" aria-label="Segmented line chart"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>View code</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="Code editor">
+    <pre tabindex="0"><code class="language-js">import { Line } from &#39;@ant-design/charts&#39;;
+import React from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+const DemoSegmentedLine = () =&gt; {
+  const data = [
+    {
+      year: &#39;1991&#39;,
+      value: 3,
+      type: &#39;Lon&#39;,
+    },
+    {
+      year: &#39;1992&#39;,
+      value: 4,
+      type: &#39;Lon&#39;,
+    },
+    {
+      year: &#39;1993&#39;,
+      value: 3.5,
+      type: &#39;Lon&#39;,
+    },
+    {
+      year: &#39;1994&#39;,
+      value: 5,
+      type: &#39;Lon&#39;,
+    },
+    {
+      year: &#39;1995&#39;,
+      value: 4.9,
+      type: &#39;Lon&#39;,
+    },
+    {
+      year: &#39;1996&#39;,
+      value: 6,
+      type: &#39;Lon&#39;,
+    },
+    {
+      year: &#39;1997&#39;,
+      value: null,
+      type: &#39;Lon&#39;,
+    },
+    {
+      year: &#39;1998&#39;,
+      value: null,
+      type: &#39;Lon&#39;,
+    },
+    {
+      year: &#39;1999&#39;,
+      value: null,
+      type: &#39;Lon&#39;,
+    },
+    {
+      year: &#39;1991&#39;,
+      value: null,
+      type: &#39;Bor&#39;,
+    },
+    {
+      year: &#39;1992&#39;,
+      value: null,
+      type: &#39;Bor&#39;,
+    },
+    {
+      year: &#39;1993&#39;,
+      value: null,
+      type: &#39;Bor&#39;,
+    },
+    {
+      year: &#39;1994&#39;,
+      value: null,
+      type: &#39;Bor&#39;,
+    },
+    {
+      year: &#39;1995&#39;,
+      value: null,
+      type: &#39;Bor&#39;,
+    },
+    {
+      year: &#39;1996&#39;,
+      value: 6,
+      type: &#39;Bor&#39;,
+    },
+    {
+      year: &#39;1997&#39;,
+      value: 7,
+      type: &#39;Bor&#39;,
+    },
+    {
+      year: &#39;1998&#39;,
+      value: 9,
+      type: &#39;Bor&#39;,
+    },
+    {
+      year: &#39;1999&#39;,
+      value: 13,
+      type: &#39;Bor&#39;,
+    },
+  ];
+  const config = {
+    data,
+    xField: &#39;year&#39;,
+    yField: &#39;value&#39;,
+    colorField: &#39;type&#39;,
+    scale: {
+      color: {
+        range: [&#39;#2688FF&#39;, &#39;red&#39;],
+      },
+    },
+    style: {
+      lineWidth: 2,
+      lineDash: (items) =&gt; {
+        const { type } = items[0];
+        return type === &#39;Bor&#39; ? [2, 4] : [0, 0];
+      },
+    },
+    interaction: {
+      tooltip: {
+        render: (e, { title, items }) =&gt; {
+          const list = items.filter((item) =&gt; item.value);
+          return (
+            &lt;div key={title}&gt;
+              &lt;h4&gt;{title}&lt;/h4&gt;
+              {list.map((item) =&gt; {
+                const { name, value, color } = item;
+                return (
+                  &lt;div&gt;
+                    &lt;div style={{ margin: 0, display: &#39;flex&#39;, justifyContent: &#39;space-between&#39; }}&gt;
+                      &lt;div&gt;
+                        &lt;span
+                          style={{
+                            display: &#39;inline-block&#39;,
+                            width: 6,
+                            height: 6,
+                            borderRadius: &#39;50%&#39;,
+                            backgroundColor: color,
+                            marginRight: 6,
+                          }}
+                        &gt;&lt;/span&gt;
+                        &lt;span&gt;{name}&lt;/span&gt;
+                      &lt;/div&gt;
+                      &lt;b&gt;{value}&lt;/b&gt;
+                    &lt;/div&gt;
+                  &lt;/div&gt;
+                );
+              })}
+            &lt;/div&gt;
+          );
+        },
+      },
+    },
+    legend: false,
+  };
+  return &lt;Line {...config} /&gt;;
+};
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;DemoSegmentedLine /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section><section class="live-demo demo-card" id="example-interactions-memo">
+    
+    <div class="demo-caption"><h3>Memoized pie chart</h3><p>Changing the count leaves the pie alone; new data redraws it.</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="Copied" hidden>Copy</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">Run</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">Wide view</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="Hide code">View code</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/4854a347f9c7305b.js" aria-label="Memoized pie chart"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>View code</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="Code editor">
+    <pre tabindex="0"><code class="language-js">import { Pie } from &#39;@ant-design/charts&#39;;
+import { Button } from &#39;antd&#39;;
+import { isEqual } from &#39;lodash&#39;;
+import React, { memo, useState } from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+const DemoPie = memo(
+  ({ data, onReady }) =&gt; {
+    var config = {
+      data,
+      angleField: &#39;value&#39;,
+      colorField: &#39;type&#39;,
+      label: {
+        text: &#39;value&#39;,
+        position: &#39;outside&#39;,
+      },
+      onReady,
+    };
+    return &lt;Pie {...config} /&gt;;
+  },
+  (pre, next) =&gt; {
+    return isEqual(pre?.data, next?.data);
+  },
+);
+
+const DemoMemo = () =&gt; {
+  const [count, setCount] = useState(0);
+  const [data, setData] = useState([
+    {
+      type: &#39;分类一&#39;,
+      value: 27,
+    },
+    {
+      type: &#39;分类二&#39;,
+      value: 25,
+    },
+    {
+      type: &#39;分类三&#39;,
+      value: 18,
+    },
+    {
+      type: &#39;分类四&#39;,
+      value: 15,
+    },
+    {
+      type: &#39;分类五&#39;,
+      value: 10,
+    },
+    {
+      type: &#39;其他&#39;,
+      value: 5,
+    },
+  ]);
+
+  return (
+    &lt;div&gt;
+      &lt;Button
+        onClick={() =&gt; {
+          setCount(count + 1);
+        }}
+      &gt;
+        不会重新渲染
+      &lt;/Button&gt;
+      &lt;Button
+        style={{ margin: &#39;0 10px&#39; }}
+        type=&quot;primary&quot;
+        onClick={() =&gt; {
+          setData(data.map((d) =&gt; ({ ...d, value: Math.floor(Math.random() * 100) })));
+        }}
+      &gt;
+        重新渲染
+      &lt;/Button&gt;
+      &lt;span&gt;{count}&lt;/span&gt;
+      &lt;DemoPie data={data} onReady={({ chart }) =&gt; {}} /&gt;
+    &lt;/div&gt;
+  );
+};
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;DemoMemo /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section><section class="live-demo demo-card" id="example-interactions-filter">
+    
+    <div class="demo-caption"><h3>Preset rainfall filter</h3><p>Start with the legend filtered to London rainfall.</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="Copied" hidden>Copy</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">Run</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">Wide view</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="Hide code">View code</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/c9ee3aaebb3ee2a4.js" aria-label="Preset rainfall filter"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>View code</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="Code editor">
+    <pre tabindex="0"><code class="language-js">import { Column } from &#39;@ant-design/charts&#39;;
+import React from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+const DemoDefaultTooltip = () =&gt; {
+  const config = {
+    data: {
+      type: &#39;fetch&#39;,
+      value: &#39;https://gw.alipayobjects.com/os/antfincdn/iPY8JFnxdb/dodge-padding.json&#39;,
+    },
+    xField: &#39;月份&#39;,
+    yField: &#39;月均降雨量&#39;,
+    colorField: &#39;name&#39;,
+    group: true,
+    style: {
+      inset: 5,
+    },
+    onReady: ({ chart }) =&gt; {
+      try {
+        chart.on(&#39;afterrender&#39;, () =&gt; {
+          chart.emit(&#39;legend:filter&#39;, {
+            data: { channel: &#39;color&#39;, values: [&#39;London&#39;] },
+          });
+        });
+      } catch (e) {
+        console.error(e);
+      }
+    },
+  };
+  return &lt;Column {...config} /&gt;;
+};
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;DemoDefaultTooltip /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section><section class="live-demo demo-card" id="example-interactions-change-data">
+    
+    <div class="demo-caption"><h3>Delayed pie data</h3><p>Start empty and show category shares when data arrives.</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="Copied" hidden>Copy</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">Run</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">Wide view</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="Hide code">View code</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/2ff68e95c6d49a68.js" aria-label="Delayed pie data"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>View code</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="Code editor">
+    <pre tabindex="0"><code class="language-js">import { Pie } from &#39;@ant-design/charts&#39;;
+import React from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+const DemoChangeData = () =&gt; {
+  const [data, setData] = React.useState([]);
+  React.useEffect(() =&gt; {
+    setTimeout(() =&gt; {
+      setData([
+        { type: &#39;分类一&#39;, value: 27 },
+        { type: &#39;分类二&#39;, value: 25 },
+        { type: &#39;分类三&#39;, value: 18 },
+        { type: &#39;分类四&#39;, value: 15 },
+        { type: &#39;分类五&#39;, value: 10 },
+        { type: &#39;其他&#39;, value: 5 },
+      ]);
+    }, 1000);
+  }, []);
+  const config = {
+    data,
+    angleField: &#39;value&#39;,
+    colorField: &#39;type&#39;,
+    label: {
+      text: &#39;value&#39;,
+      style: {
+        fontWeight: &#39;bold&#39;,
+      },
+    },
+    legend: {
+      color: {
+        title: false,
+        position: &#39;right&#39;,
+        rowPadding: 5,
+      },
+    },
+  };
+  return &lt;Pie {...config} /&gt;;
+};
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;DemoChangeData /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section><section class="live-demo demo-card" id="example-interactions-custom-shape">
+    
+    <div class="demo-caption"><h3>Custom column caps</h3><p>Add custom shapes to the tops of columns.</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="Copied" hidden>Copy</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">Run</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">Wide view</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="Hide code">View code</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/1e287a39096d951e.js" aria-label="Custom column caps"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>View code</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="Code editor">
+    <pre tabindex="0"><code class="language-js">import { Column } from &#39;@ant-design/charts&#39;;
+import React from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+const DemoCustomShape = () =&gt; {
+  const config = {
+    data: [
+      { type: &#39;1-3秒&#39;, value: 0.36 },
+      { type: &#39;4-10秒&#39;, value: 0.25 },
+      { type: &#39;11-30秒&#39;, value: 0.24 },
+      { type: &#39;31-60秒&#39;, value: 0.19 },
+      { type: &#39;1-3分&#39;, value: 0.12 },
+      { type: &#39;3-10分&#39;, value: 0.15 },
+      { type: &#39;10-30分&#39;, value: 0.16 },
+      { type: &#39;30+分&#39;, value: 0.1 },
+    ],
+    xField: &#39;type&#39;,
+    yField: &#39;value&#39;,
+    annotations: [
+      {
+        type: &#39;shape&#39;,
+        xField: &#39;type&#39;,
+        yField: &#39;value&#39;,
+        style: {
+          render: ({ x, y }, context) =&gt; {
+            const { document } = context;
+            const g = document.createElement(&#39;g&#39;, {});
+            const { width } = document.getElementsByClassName(&#39;element&#39;)[0].getBBox();
+            const rect = document.createElement(&#39;rect&#39;, {
+              style: {
+                x: x - width / 2,
+                y: y - 20,
+                width,
+                height: 10,
+                fill: &#39;#FF8C16&#39;,
+                cursor: &#39;pointer&#39;,
+              },
+            });
+            g.appendChild(rect);
+            return g;
+          },
+        },
+      },
+    ],
+  };
+  return &lt;Column {...config} /&gt;;
+};
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;DemoCustomShape /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section><section class="live-demo demo-card" id="example-interactions-default-selected">
+    
+    <div class="demo-caption"><h3>Preselected column</h3><p>Select the first category when the chart loads.</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="Copied" hidden>Copy</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">Run</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">Wide view</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="Hide code">View code</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/a546c137c0826e1a.js" aria-label="Preselected column"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>View code</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="Code editor">
+    <pre tabindex="0"><code class="language-js">import { Bar } from &#39;@ant-design/charts&#39;;
+import React from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+const DemoSelected = () =&gt; {
+  const config = {
+    data: [
+      { type: &#39;分类一&#39;, value: 87 },
+      { type: &#39;分类二&#39;, value: 65 },
+      { type: &#39;分类三&#39;, value: 48 },
+      { type: &#39;分类四&#39;, value: 15 },
+      { type: &#39;分类五&#39;, value: 10 },
+      { type: &#39;其他&#39;, value: 5 },
+    ],
+    xField: &#39;type&#39;,
+    yField: &#39;value&#39;,
+    colorField: &#39;type&#39;,
+    state: {
+      unselected: { opacity: 0.5 },
+      selected: { lineWidth: 3, stroke: &#39;red&#39; },
+    },
+    interaction: {
+      elementSelect: true,
+    },
+    onReady: ({ chart, ...rest }) =&gt; {
+      chart.on(
+        &#39;afterrender&#39;,
+        () =&gt; {
+          // const { document } = chart.getContext().canvas;
+          // const elements = document.getElementsByClassName(&#39;element&#39;);
+          // elements[0]?.emit(&#39;click&#39;);
+          chart.emit(&#39;element:select&#39;, {
+            data: { data: [{ type: &#39;分类一&#39;, value: 87 }] },
+          });
+        },
+        true,
+      );
+    },
+  };
+  return &lt;Bar {...config} /&gt;;
+};
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;DemoSelected /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section><section class="live-demo demo-card" id="example-interactions-custom-color">
+    
+    <div class="demo-caption"><h3>Sales colors by category</h3><p>Assign custom colors to product categories.</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="Copied" hidden>Copy</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">Run</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">Wide view</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="Hide code">View code</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/2ed632aa89dd0bc5.js" aria-label="Sales colors by category"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>View code</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="Code editor">
+    <pre tabindex="0"><code class="language-js">import { Column } from &#39;@ant-design/charts&#39;;
+import React from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+const DemoCustomColor = () =&gt; {
+  const config = {
+    data: [
+      {
+        type: &#39;家具家电&#39;,
+        sales: 38,
+      },
+      {
+        type: &#39;粮油副食&#39;,
+        sales: 52,
+      },
+      {
+        type: &#39;生鲜水果&#39;,
+        sales: 61,
+      },
+      {
+        type: &#39;美容洗护&#39;,
+        sales: 145,
+      },
+      {
+        type: &#39;母婴用品&#39;,
+        sales: 48,
+      },
+      {
+        type: &#39;进口食品&#39;,
+        sales: 38,
+      },
+      {
+        type: &#39;食品饮料&#39;,
+        sales: 8,
+      },
+      {
+        type: &#39;家庭清洁&#39;,
+        sales: 28,
+      },
+    ],
+    xField: &#39;type&#39;,
+    yField: &#39;sales&#39;,
+    colorField: &#39;type&#39;,
+    scale: {
+      color: {
+        range: [&#39;#f4664a&#39;, &#39;#faad14&#39;, &#39;#a0d911&#39;, &#39;#52c41a&#39;, &#39;#13c2c2&#39;, &#39;#1890ff&#39;, &#39;#2f54eb&#39;, &#39;#722ed1&#39;],
+      },
+    },
+  };
+  return &lt;Column {...config} /&gt;;
+};
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;DemoCustomColor /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section><section class="live-demo demo-card" id="example-interactions-custom-single-color">
+    
+    <div class="demo-caption"><h3>Single-color sales bars</h3><p>Show sales by product category in one color.</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="Copied" hidden>Copy</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">Run</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">Wide view</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="Hide code">View code</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/9ef395bee4e1574c.js" aria-label="Single-color sales bars"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>View code</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="Code editor">
+    <pre tabindex="0"><code class="language-js">import { Column } from &#39;@ant-design/charts&#39;;
+import React from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+const DemoCustomSingleColor = () =&gt; {
+  const config = {
+    data: [
+      {
+        type: &#39;家具家电&#39;,
+        sales: 38,
+      },
+      {
+        type: &#39;粮油副食&#39;,
+        sales: 52,
+      },
+      {
+        type: &#39;生鲜水果&#39;,
+        sales: 61,
+      },
+      {
+        type: &#39;美容洗护&#39;,
+        sales: 145,
+      },
+      {
+        type: &#39;母婴用品&#39;,
+        sales: 48,
+      },
+      {
+        type: &#39;进口食品&#39;,
+        sales: 38,
+      },
+      {
+        type: &#39;食品饮料&#39;,
+        sales: 8,
+      },
+      {
+        type: &#39;家庭清洁&#39;,
+        sales: 28,
+      },
+    ],
+    xField: &#39;type&#39;,
+    yField: &#39;sales&#39;,
+    style: {
+      fill: ({ type }) =&gt; {
+        if (type === &#39;美容洗护&#39;) {
+          return &#39;#f4664a&#39;;
+        }
+        return &#39;#1890ff&#39;;
+      },
+    },
+  };
+  return &lt;Column {...config} /&gt;;
+};
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;DemoCustomSingleColor /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section><section class="live-demo demo-card" id="example-interactions-segmented-area">
+    
+    <div class="demo-caption"><h3>Positive and negative areas</h3><p>Fill positive and negative values in different colors.</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="Copied" hidden>Copy</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">Run</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">Wide view</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="Hide code">View code</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/010a2b5def2f8ff6.js" aria-label="Positive and negative areas"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>View code</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="Code editor">
+    <pre tabindex="0"><code class="language-js">import { Area } from &#39;@ant-design/charts&#39;;
+import React from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+const ORIGIN_DATA = [
+  { x: 1246406400000, y: 0.1 },
+  { x: 1246492800000, y: 0.6 },
+  { x: 1246579200000, y: 1 },
+  { x: 1246665600000, y: 2.8 },
+  { x: 1246752000000, y: 3.4 },
+  { x: 1246838400000, y: 4.3 },
+  { x: 1246924800000, y: 5.3 },
+  { x: 1247011200000, y: 4.4 },
+  { x: 1247097600000, y: 7.4 },
+  { x: 1247184000000, y: 9.7 },
+  { x: 1247270400000, y: 10.5 },
+  { x: 1247356800000, y: 9.6 },
+  { x: 1247443200000, y: 9.7 },
+  { x: 1247529600000, y: 5.8 },
+  { x: 1247616000000, y: 6.7 },
+  { x: 1247702400000, y: 2.3 },
+  { x: 1247788800000, y: 0 },
+  { x: 1247875200000, y: -1.1 },
+  { x: 1247961600000, y: -2.2 },
+  { x: 1248048000000, y: -3.4 },
+  { x: 1248134400000, y: -5.7 },
+  { x: 1248220800000, y: -6.7 },
+  { x: 1248307200000, y: -7.6 },
+  { x: 1248393600000, y: -8.3 },
+  { x: 1248480000000, y: -5.3 },
+  { x: 1248566400000, y: -9.8 },
+  { x: 1248652800000, y: -6.2 },
+  { x: 1248739200000, y: -4.8 },
+  { x: 1248825600000, y: -10.4 },
+  { x: 1248912000000, y: -11 },
+  { x: 1248998400000, y: -13.6 },
+];
+
+function splitAtZeroWithCrossings(data) {
+  const result = [];
+
+  data.forEach((p) =&gt; {
+    const isPos = p.y &gt;= 0;
+    result.push({ ...p, type: isPos ? &#39;pos&#39; : &#39;neg&#39; }, { ...p, y: null, type: isPos ? &#39;neg&#39; : &#39;pos&#39; });
+  });
+  // 中间值填充为 0，避免断裂
+  const middle = Math.floor(result.length / 2) + 1;
+  if (!result[middle + 1].y) result[middle + 1].y = 0;
+
+  return result;
+}
+
+const color = (d) =&gt; (d[0].type === &#39;pos&#39; ? &#39;#22CBCB&#39; : &#39;red&#39;);
+const colorCircle = (d) =&gt; (d.type === &#39;pos&#39; ? &#39;#22CBCB&#39; : &#39;red&#39;);
+
+const DemoSegmentedArea = () =&gt; {
+  const config = {
+    data: splitAtZeroWithCrossings(ORIGIN_DATA),
+    scale: { x: { range: [0, 1] }, y: { nice: true } },
+    xField: (d) =&gt; new Date(d.x).toLocaleDateString(),
+    yField: &#39;y&#39;,
+    seriesField: &#39;type&#39;,
+    shapeField: &#39;smooth&#39;,
+    color,
+    line: {
+      style: {
+        stroke: color,
+      },
+    },
+    point: {
+      shape: &#39;circle&#39;,
+      size: 2,
+      style: {
+        fill: colorCircle,
+        stroke: &#39;#fff&#39;,
+      },
+    },
+    style: {
+      fill: color,
+      fillOpacity: 0.6,
+    },
+  };
+  return &lt;Area {...config} /&gt;;
+};
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;DemoSegmentedArea /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section><section class="live-demo demo-card" id="example-interactions-break">
+    
+    <div class="demo-caption"><h3>Columns with an axis break</h3><p>Skip part of the value axis to make smaller values visible.</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="Copied" hidden>Copy</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">Run</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">Wide view</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="Hide code">View code</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/600674b1cebdfed4.js" aria-label="Columns with an axis break"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>View code</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="Code editor">
+    <pre tabindex="0"><code class="language-js">import { Column } from &#39;@ant-design/charts&#39;;
+import React from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+const DemoBreaks = () =&gt; {
+  const config = {
+    data: [
+      { name: &#39;Mon&#39;, value: 1800, type: &#39;Sports&#39; },
+      { name: &#39;Mon&#39;, value: 950, type: &#39;Strategy&#39; },
+      { name: &#39;Mon&#39;, value: 101200, type: &#39;Shooter&#39; },
+      { name: &#39;Mon&#39;, value: 4120500, type: &#39;Other&#39; },
+      { name: &#39;Tue&#39;, value: 2500, type: &#39;Sports&#39; },
+      { name: &#39;Tue&#39;, value: 1400, type: &#39;Strategy&#39; },
+      { name: &#39;Tue&#39;, value: 104800, type: &#39;Shooter&#39; },
+      { name: &#39;Tue&#39;, value: 4107800, type: &#39;Other&#39; },
+      { name: &#39;Wed&#39;, value: 3100, type: &#39;Sports&#39; },
+      { name: &#39;Wed&#39;, value: 2200, type: &#39;Strategy&#39; },
+      { name: &#39;Wed&#39;, value: 102600, type: &#39;Shooter&#39; },
+      { name: &#39;Wed&#39;, value: 4112300, type: &#39;Other&#39; },
+      { name: &#39;Thu&#39;, value: 4200, type: &#39;Sports&#39; },
+      { name: &#39;Thu&#39;, value: 1750, type: &#39;Strategy&#39; },
+      { name: &#39;Thu&#39;, value: 103500, type: &#39;Shooter&#39; },
+      { name: &#39;Thu&#39;, value: 4109500, type: &#39;Other&#39; },
+      { name: &#39;Fri&#39;, value: 3890, type: &#39;Sports&#39; },
+      { name: &#39;Fri&#39;, value: 2800, type: &#39;Strategy&#39; },
+      { name: &#39;Fri&#39;, value: 104200, type: &#39;Shooter&#39; },
+      { name: &#39;Fri&#39;, value: 4115000, type: &#39;Other&#39; },
+      { name: &#39;Sat&#39;, value: 5200, type: &#39;Sports&#39; },
+      { name: &#39;Sat&#39;, value: 3300, type: &#39;Strategy&#39; },
+      { name: &#39;Sat&#39;, value: 102900, type: &#39;Shooter&#39; },
+      { name: &#39;Sat&#39;, value: 4111200, type: &#39;Other&#39; },
+      { name: &#39;Sun&#39;, value: 5600, type: &#39;Sports&#39; },
+      { name: &#39;Sun&#39;, value: 2900, type: &#39;Strategy&#39; },
+      { name: &#39;Sun&#39;, value: 103800, type: &#39;Shooter&#39; },
+      { name: &#39;Sun&#39;, value: 4108800, type: &#39;Other&#39; },
+    ],
+    xField: &#39;name&#39;,
+    yField: &#39;value&#39;,
+    colorField: &#39;type&#39;,
+    group: true,
+    scale: {
+      y: {
+        nice: true,
+        breaks: [
+          { start: 6000, end: 100000, gap: 0.03 },
+          {
+            start: 105000,
+            end: 4100000,
+            gap: 0.03,
+            vertices: 60,
+            verticeOffset: 4,
+            compress: &#39;end&#39;,
+          },
+        ],
+      },
+    },
+    axis: {
+      x: { title: false },
+      y: {
+        title: false,
+        labelAutoHide: false,
+        transform: [],
+        breaks: [
+          { start: 6000, end: 100000, gap: &#39;3%&#39; },
+          {
+            start: 105000,
+            end: 4100000,
+            gap: &#39;3%&#39;,
+            vertices: 60,
+            verticeOffset: 4,
+            compress: &#39;end&#39;,
+          },
+        ],
+      },
+    },
+    interaction: { tooltip: { shared: true } },
+  };
+  return &lt;Column {...config} /&gt;;
+};
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;DemoBreaks /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section><section class="live-demo demo-card" id="example-interactions-quadrants">
+    
+    <div class="demo-caption"><h3>Quadrant scatter plot</h3><p>Use four shaded quadrants to compare country metrics.</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="Copied" hidden>Copy</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">Run</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">Wide view</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="Hide code">View code</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/4de3f4c99328d307.js" aria-label="Quadrant scatter plot"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>View code</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="Code editor">
+    <pre tabindex="0"><code class="language-js">import { Mix } from &#39;@ant-design/charts&#39;;
+import React from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+const DemoQuadrants = () =&gt; {
+  const colors = [&#39;red&#39;, &#39;blue&#39;, &#39;yellow&#39;, &#39;green&#39;];
+
+  const config = {
+    type: &#39;view&#39;,
+    height: 500,
+    data: {
+      type: &#39;fetch&#39;,
+      value: &#39;https://assets.antv.antgroup.com/g2/top-30-countries-by-quality-of-life.json&#39;,
+    },
+    style: { mainStroke: &#39;#5B8FF9&#39;, mainLineWidth: 2 },
+    axis: { x: false, y: false },
+    xField: &#39;x&#39;,
+    yField: &#39;y&#39;,
+    children: [
+      {
+        type: &#39;range&#39;,
+        data: [
+          { x: [0, 0.5], y: [0, 0.5] },
+          { x: [0.5, 1], y: [0, 0.5] },
+          { x: [0, 0.5], y: [0.5, 1] },
+          { x: [0.5, 1], y: [0.5, 1] },
+        ],
+
+        scale: {
+          x: { independent: true, domain: [0, 1] },
+          y: { independent: true, domain: [0, 1] },
+        },
+        style: {
+          lineWidth: 1,
+          fill: (_, index) =&gt; colors[index],
+          fillOpacity: 0.15,
+        },
+        animate: false,
+        tooltip: false,
+      },
+      {
+        type: &#39;point&#39;,
+        shapeField: &#39;circle&#39;,
+        scale: { x: { domain: [137.5, 212] }, y: { domain: [0, 80] } },
+        label: { text: &#39;name&#39;, fontSize: 10, dy: 6 },
+      },
+    ],
+  };
+  return &lt;Mix {...config} /&gt;;
+};
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;DemoQuadrants /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section></div></article>
+    <nav class="doc-pagination" aria-label="Browse pages"><a href="/en/components/maps/map/"><span>Previous</span><strong>DotMap</strong></a><a href="/en/components/examples/annotation-shape/"><span>Next</span><strong>Annotation Shape</strong></a></nav>
+  </main>
+  <aside class="page-toc"><nav aria-label="On this page"><p>On this page</p><a href="#examples">Examples</a></nav></aside>
+</div>
+<footer class="site-footer"><div class="container">
+  <div class="footer-grid">
+    <div><a class="brand" href="/en/"><img src="/brand/antv.svg" alt="" width="38" height="34" decoding="async">Ant Design Charts</a></div>
+    <nav aria-label="Documentation"><h2>Documentation</h2><ul><li><a href="/en/manual/introduction/">Manual</a></li><li><a href="/en/components/overview/">Components</a></li><li><a href="/en/options/plots/axis/">Options</a></li></ul></nav><nav aria-label="Project"><h2>Project</h2><ul><li><a href="https://antv.antgroup.com/">AntV</a></li><li><a href="https://github.com/ant-design/ant-design-charts">GitHub</a></li></ul></nav><nav aria-label="Versions"><h2>Versions</h2><ul><li><a href="https://ant-design-charts-v1.antgroup.com/">1.x</a></li><li><a href="https://v0-charts.ant.design/">0.x</a></li></ul></nav>
+  </div>
+  <div class="footer-bottom"><a href="/llms.txt">llms.txt</a><a href="https://github.com/ant-design/ant-design-charts">GitHub</a></div>
+</div></footer>
+<dialog class="demo-dialog" data-demo-dialog aria-label="Wide view">
+  <form method="dialog"><button type="submit" autofocus title="Exit wide view (Esc)" aria-label="Exit wide view">&#215;</button></form>
+  <div data-demo-dialog-body></div>
+</dialog>
+<dialog class="search-dialog" data-search data-index="/en/search.json">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <label>Search<input type="search" data-search-input autofocus></label>
+  <ul data-search-results></ul>
+</dialog>
+</body>
+</html>

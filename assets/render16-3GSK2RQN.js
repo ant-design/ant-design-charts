@@ -1,0 +1,1 @@
+import{b as t}from"./chunk-X67BLHKS.js";import{e as o}from"./chunk-VUJKWCT3.js";var r=o(t()),{render:u,unmountComponentAtNode:c}=r;function m(n,e){u(n,e)}function d(n){c(n)}export{m as render,d as unmount};

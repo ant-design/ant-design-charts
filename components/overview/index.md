@@ -1,0 +1,45 @@
+# 图表分类
+
+一提到图表，大家脑海里浮现的，通常是柱状图、饼图、趋势图等等。这是按照图形等维度对图表进行分类，经常会导致图表的误用。
+
+图表的作用，是帮助我们更好地看懂数据。选择什么图表，需要回答的首要问题是 **「我有什么数据，需要用图表做什么」** ， 而不是 **「图表长成什么样」**。因此我们从数据出发，从功能角度对图表进行分类。
+
+
+
+- [Area 面积图](<https://ant-design-charts.antgroup.com/components/plots/area/>)
+- [Bar 条形图](<https://ant-design-charts.antgroup.com/components/plots/bar/>)
+- [BidirectionalBar 对称条形图](<https://ant-design-charts.antgroup.com/components/plots/bidirectional-bar/>)
+- [Box 箱线图](<https://ant-design-charts.antgroup.com/components/plots/box/>)
+- [Bullet 子弹图](<https://ant-design-charts.antgroup.com/components/plots/bullet/>)
+- [CirclePacking 捆绑图](<https://ant-design-charts.antgroup.com/components/plots/circle-packing/>)
+- [Column 柱状图](<https://ant-design-charts.antgroup.com/components/plots/column/>)
+- [Dendrogram 生态树图](<https://ant-design-charts.antgroup.com/components/graphs/dendrogram/>)
+- [DotMap 点地图](<https://ant-design-charts.antgroup.com/components/maps/map/>)
+- [DualAxes 双轴图](<https://ant-design-charts.antgroup.com/components/plots/dual-axes/>)
+- [Fishbone 鱼骨图](<https://ant-design-charts.antgroup.com/components/graphs/fishbone/>)
+- [FlowDirectionGraph 流向图](<https://ant-design-charts.antgroup.com/components/graphs/flow-direction-graph/>)
+- [FlowGraph 流程图](<https://ant-design-charts.antgroup.com/components/graphs/flow-graph/>)
+- [Funnel 漏斗图](<https://ant-design-charts.antgroup.com/components/plots/funnel/>)
+- [Gauge 仪表盘](<https://ant-design-charts.antgroup.com/components/plots/gauge/>)
+- [Heatmap 热力图](<https://ant-design-charts.antgroup.com/components/plots/heatmap/>)
+- [Histogram 直方图](<https://ant-design-charts.antgroup.com/components/plots/histogram/>)
+- [IndentedTree 缩进树图](<https://ant-design-charts.antgroup.com/components/graphs/indented-tree/>)
+- [Line 折线图](<https://ant-design-charts.antgroup.com/components/plots/line/>)
+- [Liquid 水波图](<https://ant-design-charts.antgroup.com/components/plots/liquid/>)
+- [MindMap 思维导图](<https://ant-design-charts.antgroup.com/components/graphs/mind-map/>)
+- [NetworkGraph 网络图](<https://ant-design-charts.antgroup.com/components/graphs/network-graph/>)
+- [OrganizationChart 组织结构图](<https://ant-design-charts.antgroup.com/components/graphs/organization-chart/>)
+- [Pie 饼图](<https://ant-design-charts.antgroup.com/components/plots/pie/>)
+- [Radar 雷达图](<https://ant-design-charts.antgroup.com/components/plots/radar/>)
+- [RadialBar 玉珏图](<https://ant-design-charts.antgroup.com/components/plots/radial-bar/>)
+- [Rose 玫瑰图](<https://ant-design-charts.antgroup.com/components/plots/rose/>)
+- [Sankey 桑基图](<https://ant-design-charts.antgroup.com/components/plots/sankey/>)
+- [Scatter 散点图](<https://ant-design-charts.antgroup.com/components/plots/scatter/>)
+- [Stock 股票图](<https://ant-design-charts.antgroup.com/components/plots/stock/>)
+- [Sunburst 旭日图](<https://ant-design-charts.antgroup.com/components/plots/sunburst/>)
+- [Tiny 迷你图](<https://ant-design-charts.antgroup.com/components/plots/tiny/>)
+- [Treemap 矩阵树图](<https://ant-design-charts.antgroup.com/components/plots/treemap/>)
+- [Venn 韦恩图](<https://ant-design-charts.antgroup.com/components/plots/venn/>)
+- [Violin 小提琴图](<https://ant-design-charts.antgroup.com/components/plots/violin/>)
+- [Waterfall 瀑布图](<https://ant-design-charts.antgroup.com/components/plots/waterfall/>)
+- [WordCloud 词云图](<https://ant-design-charts.antgroup.com/components/plots/word-cloud/>)

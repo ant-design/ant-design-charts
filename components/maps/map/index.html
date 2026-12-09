@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="zh" class="inner-page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DotMap 点地图 · Ant Design Charts</title>
+<meta name="description" content="">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ant-design-charts.antgroup.com/components/maps/map/">
+<link rel="alternate" hreflang="zh" href="https://ant-design-charts.antgroup.com/components/maps/map/">
+<link rel="alternate" hreflang="en" href="https://ant-design-charts.antgroup.com/en/components/maps/map/">
+<link rel="alternate" hreflang="x-default" href="https://ant-design-charts.antgroup.com/components/maps/map/">
+<meta property="og:url" content="https://ant-design-charts.antgroup.com/components/maps/map/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ant Design Charts","item":"https://ant-design-charts.antgroup.com/"},{"@type":"ListItem","position":2,"name":"DotMap 点地图","item":"https://ant-design-charts.antgroup.com/components/maps/map/"}]}</script>
+<meta property="og:site_name" content="Ant Design Charts">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DotMap 点地图 · Ant Design Charts">
+<meta property="og:description" content="">
+<meta property="og:image" content="https://ant-design-charts.antgroup.com/brand/hero.png">
+<meta property="og:image:alt" content="Ant Design Charts">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-59GRRXNS00"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', "G-59GRRXNS00");
+</script>
+<link rel="alternate" type="text/markdown" href="index.md">
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/charts.css">
+<script type="module" src="/site.js"></script>
+<script type="module" src="/charts.js"></script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"selector_matches":".site-header nav a, .chapter-sidebar a, .doc-pagination a, .gallery-card > a"}]},"eagerness":"moderate"}]}</script>
+<link rel="icon" href="/brand/antv.svg">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="header-inner container">
+    <a class="brand" href="/"><img src="/brand/antv.svg" alt="" width="38" height="34" decoding="async">Ant Design Charts</a>
+    <nav class="desktop-nav" aria-label="主导航"><a href="/manual/introduction/">教程</a><a href="/components/overview/" aria-current="page">图表组件</a><a href="/options/plots/axis/">通用选项</a></nav>
+    <div class="header-actions">
+      <button class="header-icon search-toggle" type="button" data-search-toggle hidden>搜索</button>
+      <a class="header-icon" data-language href="/en/components/maps/map/" lang="en" hreflang="en" aria-label="English" title="English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></a>
+      <a class="header-icon" href="https://github.com/ant-design/ant-design-charts" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.36-1.18-3.36-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a>
+      <details class="mobile-nav"><summary class="header-icon" aria-label="菜单"><span aria-hidden="true"></span></summary><nav aria-label="主导航"><a href="/manual/introduction/">教程</a><a href="/components/overview/" aria-current="page">图表组件</a><a href="/options/plots/axis/">通用选项</a></nav></details>
+    </div>
+  </div>
+</header>
+<div class="container docs-layout">
+  <aside class="chapter-sidebar component-sidebar">
+    <p class="chapter-section-title">图表组件</p>
+    <details open data-chapters><summary>浏览页面 <span class="chapter-current">DotMap 点地图</span></summary>
+      <nav aria-label="图表组件"><div class="chapter-group">
+          
+          <a href="/components/overview/">图表分类</a><a href="/components/all/">全量图表</a>
+        </div><div class="chapter-group" role="group" aria-labelledby="chapter-group-1">
+          <p id="chapter-group-1">统计图表</p>
+          <div class="chapter-links"><a href="/components/plots/overview/">图表概览</a><a href="/components/plots/line/">Line 折线图</a><a href="/components/plots/column/">Column 柱状图</a><a href="/components/plots/bar/">Bar 条形图</a><a href="/components/plots/area/">Area 面积图</a><a href="/components/plots/pie/">Pie 饼图</a><a href="/components/plots/dual-axes/">DualAxes 双轴图</a><a href="/components/plots/scatter/">Scatter 散点图</a><a href="/components/plots/word-cloud/">WordCloud 词云图</a><a href="/components/plots/funnel/">Funnel 漏斗图</a><a href="/components/plots/heatmap/">Heatmap 热力图</a><a href="/components/plots/histogram/">Histogram 直方图</a><a href="/components/plots/liquid/">Liquid 水波图</a><a href="/components/plots/bidirectional-bar/">BidirectionalBar 对称条形图</a><a href="/components/plots/box/">Box 箱线图</a><a href="/components/plots/bullet/">Bullet 子弹图</a><a href="/components/plots/circle-packing/">CirclePacking 捆绑图</a><a href="/components/plots/gauge/">Gauge 仪表盘</a><a href="/components/plots/radar/">Radar 雷达图</a><a href="/components/plots/rose/">Rose 玫瑰图</a><a href="/components/plots/sankey/">Sankey 桑基图</a><a href="/components/plots/stock/">Stock 股票图</a><a href="/components/plots/sunburst/">Sunburst 旭日图</a><a href="/components/plots/treemap/">Treemap 矩阵树图</a><a href="/components/plots/venn/">Venn 韦恩图</a><a href="/components/plots/tiny/">Tiny 迷你图</a><a href="/components/plots/violin/">Violin 小提琴图</a><a href="/components/plots/waterfall/">Waterfall 瀑布图</a><a href="/components/plots/radial-bar/">RadialBar 玉珏图</a></div>
+        </div><div class="chapter-group" role="group" aria-labelledby="chapter-group-2">
+          <p id="chapter-group-2">关系图</p>
+          <div class="chapter-links"><a href="/components/graphs/overview/">总览</a><a href="/components/graphs/mind-map/">MindMap 思维导图</a><a href="/components/graphs/fishbone/">Fishbone 鱼骨图</a><a href="/components/graphs/indented-tree/">IndentedTree 缩进树图</a><a href="/components/graphs/dendrogram/">Dendrogram 生态树图</a><a href="/components/graphs/organization-chart/">OrganizationChart 组织结构图</a><a href="/components/graphs/flow-graph/">FlowGraph 流程图</a><a href="/components/graphs/flow-direction-graph/">FlowDirectionGraph 流向图</a><a href="/components/graphs/network-graph/">NetworkGraph 网络图</a><a href="/components/graphs/faq/">FAQ</a></div>
+        </div><div class="chapter-group" role="group" aria-labelledby="chapter-group-3">
+          <p id="chapter-group-3">地理可视化</p>
+          <div class="chapter-links"><a href="/components/maps/map/" aria-current="page">DotMap 点地图</a></div>
+        </div><div class="chapter-group" role="group" aria-labelledby="chapter-group-4">
+          <p id="chapter-group-4">场景案例</p>
+          <div class="chapter-links"><a href="/components/examples/interactions/">高级交互</a><a href="/components/examples/annotation-shape/">图形标注</a><a href="/components/examples/interaction/">交互</a><a href="/components/examples/events/">事件</a><a href="/components/examples/base/">复合视图</a></div>
+        </div></nav>
+    </details>
+  </aside>
+  <main class="doc-main" id="main">
+    <div class="doc-toolbar">
+      <span class="doc-group">地理可视化</span>
+      <div class="doc-actions"><a href="index.md">Markdown 源文</a><button type="button" data-copy-markdown data-copied="已复制" hidden>复制全文</button></div>
+    </div>
+    <h1>DotMap 点地图</h1>
+    
+    <details class="inline-toc"><summary>本页目录</summary><nav aria-label="本页目录"><a href="#代码演示">代码演示</a><a href="#配置项">配置项</a><a href="#dotmap" class="nested">DotMap</a><a href="#mapview" class="nested">MapView</a><a href="#通用配置" class="nested">通用配置</a><a href="#多图层">多图层</a><a href="#底图和实例">底图和实例</a></nav></details>
+    <article class="prose"><p><code>@ant-design/charts</code> 的地图组件基于 L7 3，需要浏览器支持 WebGL 2。<code>DotMap</code> 创建单个散点图层，<code>MapView</code> 渲染由 <code>layers</code> 声明的图层。两者可以使用同一套底图配置。</p>
+<div class="docs-code">
+  <div class="docs-code-toolbar"><span>tsx</span><button type="button" data-copy-code data-copied="已复制" hidden>复制</button></div>
+  <pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { DotMap } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ant-design/charts'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">&#x3C;</span><span style="color:#005CC5">DotMap</span></span>
+<span class="line"><span style="color:#6F42C1">  data</span><span style="color:#D73A49">=</span><span style="color:#24292E">{[{ lng: </span><span style="color:#005CC5">120.15</span><span style="color:#24292E">, lat: </span><span style="color:#005CC5">30.25</span><span style="color:#24292E">, name: </span><span style="color:#032F62">'西湖'</span><span style="color:#24292E"> }]}</span></span>
+<span class="line"><span style="color:#6F42C1">  longitudeField</span><span style="color:#D73A49">=</span><span style="color:#032F62">"lng"</span></span>
+<span class="line"><span style="color:#6F42C1">  latitudeField</span><span style="color:#D73A49">=</span><span style="color:#032F62">"lat"</span></span>
+<span class="line"><span style="color:#6F42C1">  getRadius</span><span style="color:#D73A49">=</span><span style="color:#24292E">{</span><span style="color:#005CC5">8</span><span style="color:#24292E">}</span></span>
+<span class="line"><span style="color:#6F42C1">  containerStyle</span><span style="color:#D73A49">=</span><span style="color:#24292E">{{ height: </span><span style="color:#005CC5">320</span><span style="color:#24292E"> }}</span></span>
+<span class="line"><span style="color:#24292E">/>;</span></span></code></pre>
+</div>
+<p>使用经纬度表格时，<code>longitudeField</code> 和 <code>latitudeField</code> 指定列名。行数据会成为点要素的 <code>properties</code>，可供样式映射和 <code>onClick</code>、<code>onHover</code> 使用。传入点 GeoJSON 或其 URL 时，在 <code>data</code> 中提供即可。传入空表格或空的 GeoJSON 对象会清空点图层。</p>
+<h2 id="代码演示">代码演示<a class="heading-anchor" href="#代码演示" aria-label="代码演示">#</a></h2>
+<div class="component-demo-grid"><section class="live-demo demo-card" id="example-dot-map-table">
+    
+    <div class="demo-caption"><h3>七普人口气泡图</h3><p>以部分省级地区的省会或首府定位，圆点大小表示常住人口。</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="已复制" hidden>复制</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">运行</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">宽屏</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="收起代码">查看代码</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/62ad62d682f94d22.js" aria-label="七普人口气泡图"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>查看代码</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="代码编辑器">
+    <pre tabindex="0"><code class="language-js">import { DotMap } from &#39;@ant-design/charts&#39;;
+import { useState } from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+// Selected provincial records from the 2020 census, placed at their capitals.
+// https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901083.html
+const provinces = [
+  [&#39;新疆&#39;, &#39;Xinjiang&#39;, 87.62, 43.82, 25852345],
+  [&#39;西藏&#39;, &#39;Tibet&#39;, 91.12, 29.65, 3648100],
+  [&#39;青海&#39;, &#39;Qinghai&#39;, 101.78, 36.62, 5923957],
+  [&#39;四川&#39;, &#39;Sichuan&#39;, 104.07, 30.57, 83674866],
+  [&#39;云南&#39;, &#39;Yunnan&#39;, 102.83, 24.88, 47209277],
+  [&#39;内蒙古&#39;, &#39;Inner Mongolia&#39;, 111.75, 40.84, 24049155],
+  [&#39;黑龙江&#39;, &#39;Heilongjiang&#39;, 126.53, 45.8, 31850088],
+  [&#39;辽宁&#39;, &#39;Liaoning&#39;, 123.43, 41.81, 42591407],
+  [&#39;北京&#39;, &#39;Beijing&#39;, 116.41, 39.9, 21893095],
+  [&#39;山东&#39;, &#39;Shandong&#39;, 117.12, 36.65, 101527453],
+  [&#39;河南&#39;, &#39;Henan&#39;, 113.63, 34.75, 99365519],
+  [&#39;陕西&#39;, &#39;Shaanxi&#39;, 108.94, 34.34, 39528999],
+  [&#39;湖北&#39;, &#39;Hubei&#39;, 114.31, 30.59, 57752557],
+  [&#39;江苏&#39;, &#39;Jiangsu&#39;, 118.8, 32.06, 84748016],
+  [&#39;浙江&#39;, &#39;Zhejiang&#39;, 120.21, 30.25, 64567588],
+  [&#39;福建&#39;, &#39;Fujian&#39;, 119.3, 26.08, 41540086],
+  [&#39;广东&#39;, &#39;Guangdong&#39;, 113.26, 23.13, 126012510],
+  [&#39;广西&#39;, &#39;Guangxi&#39;, 108.37, 22.82, 50126804],
+  [&#39;海南&#39;, &#39;Hainan&#39;, 110.2, 20.05, 10081232],
+].map(([name, nameEn, longitude, latitude, population]) =&gt; ({ name, nameEn, longitude, latitude, population }));
+
+const zh = document.documentElement.lang.startsWith(&#39;zh&#39;);
+const formatter = new Intl.NumberFormat(zh ? &#39;zh-CN&#39; : &#39;en&#39;);
+
+function Demo() {
+  const [selected, setSelected] = useState();
+
+  return (
+    &lt;div style={{ height: &#39;100%&#39;, display: &#39;grid&#39;, gridTemplateRows: &#39;minmax(0, 1fr) auto&#39;, gap: 8 }}&gt;
+      &lt;DotMap
+        data={provinces}
+        longitudeField=&quot;longitude&quot;
+        latitudeField=&quot;latitude&quot;
+        getRadius={{ field: &#39;population&#39;, scale: { type: &#39;sqrt&#39;, range: [4, 15] } }}
+        getFillColor=&quot;#7252c7&quot;
+        opacity={0.76}
+        onReady={(map) =&gt;
+          map.fitBounds(
+            [
+              [84, 18],
+              [130, 49],
+            ],
+            { padding: 20 },
+          )
+        }
+        onClick={({ properties }) =&gt; setSelected(properties)}
+        containerStyle={{ height: &#39;100%&#39; }}
+      /&gt;
+      &lt;span aria-live=&quot;polite&quot; style={{ fontSize: 13 }}&gt;
+        {selected
+          ? `${zh ? selected.name : selected.nameEn} · ${formatter.format(selected.population)} ${zh ? &#39;人&#39; : &#39;people&#39;}`
+          : zh
+          ? &#39;点越大，常住人口越多&#39;
+          : &#39;Larger bubbles represent more residents&#39;}
+      &lt;/span&gt;
+    &lt;/div&gt;
+  );
+}
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;Demo /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section><section class="live-demo demo-card" id="example-dot-map-amap">
+    
+    <div class="demo-caption"><h3>西湖经典景点</h3><p>在高德底图上标出断桥、三潭印月等景点，点击圆点查看名称。</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="已复制" hidden>复制</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">运行</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">宽屏</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="收起代码">查看代码</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/e4c4d8345d78fdba.js" aria-label="西湖经典景点"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>查看代码</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="代码编辑器">
+    <pre tabindex="0"><code class="language-js">import { DotMap } from &#39;@ant-design/charts&#39;;
+import { useState } from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+// Selected West Lake landmarks. Coordinates are in GCJ-02.
+const landmarks = [
+  [120.151347, 30.258151, &#39;断桥残雪&#39;, &#39;Broken Bridge&#39;],
+  [120.14621, 30.252038, &#39;平湖秋月&#39;, &#39;Autumn Moon over the Calm Lake&#39;],
+  [120.133333, 30.249287, &#39;曲院风荷&#39;, &#39;Lotus in the Breeze&#39;],
+  [120.145369, 30.238845, &#39;三潭印月&#39;, &#39;Three Pools Mirroring the Moon&#39;],
+  [120.148835, 30.231725, &#39;雷峰夕照&#39;, &#39;Leifeng Pagoda&#39;],
+  [120.156326, 30.240389, &#39;柳浪闻莺&#39;, &#39;Orioles Singing in the Willows&#39;],
+];
+
+const data = {
+  type: &#39;FeatureCollection&#39;,
+  features: landmarks.map(([lng, lat, name, nameEn]) =&gt; ({
+    type: &#39;Feature&#39;,
+    geometry: { type: &#39;Point&#39;, coordinates: [lng, lat] },
+    properties: { name, nameEn },
+  })),
+};
+const zh = document.documentElement.lang.startsWith(&#39;zh&#39;);
+
+function Demo() {
+  const [selected, setSelected] = useState();
+
+  return (
+    &lt;div style={{ height: &#39;100%&#39;, display: &#39;grid&#39;, gridTemplateRows: &#39;minmax(0, 1fr) auto&#39;, gap: 8 }}&gt;
+      &lt;DotMap
+        data={data}
+        getRadius={8}
+        getFillColor=&quot;#087f8c&quot;
+        onReady={(map) =&gt;
+          map.fitBounds(
+            [
+              [120.127, 30.226],
+              [120.162, 30.263],
+            ],
+            { padding: 20 },
+          )
+        }
+        onClick={({ properties }) =&gt; setSelected(properties?.[zh ? &#39;name&#39; : &#39;nameEn&#39;])}
+        containerStyle={{ height: &#39;100%&#39; }}
+      /&gt;
+      &lt;span aria-live=&quot;polite&quot; style={{ fontSize: 13 }}&gt;
+        {selected ?? (zh ? &#39;点击圆点查看景点名称&#39; : &#39;Select a point to see the landmark name&#39;)}
+      &lt;/span&gt;
+    &lt;/div&gt;
+  );
+}
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;Demo /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section><section class="live-demo demo-card" id="example-map-view-delivery-layers">
+    
+    <div class="demo-caption"><h3>西湖游船示意图</h3><p>叠加游览水域、示意航线和码头，可开关航线图层。</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="已复制" hidden>复制</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">运行</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">宽屏</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="收起代码">查看代码</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/e316afb1e5f2f409.js" aria-label="西湖游船示意图"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>查看代码</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="代码编辑器">
+    <pre tabindex="0"><code class="language-js">import { MapView } from &#39;@ant-design/charts&#39;;
+import { useState } from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+// West Lake piers and an illustrative sightseeing route, in GCJ-02.
+const piers = [
+  { lng: 120.136071, lat: 30.25084 }, // 跨虹桥码头
+  { lng: 120.143674, lat: 30.238665 }, // 三潭印月码头
+  { lng: 120.142795, lat: 30.231918 }, // 花港码头
+];
+
+function collection(geometry) {
+  return { type: &#39;FeatureCollection&#39;, features: [{ type: &#39;Feature&#39;, geometry }] };
+}
+
+const area = {
+  id: &#39;area&#39;,
+  type: &#39;polygon&#39;,
+  data: collection({
+    type: &#39;Polygon&#39;,
+    coordinates: [
+      [
+        [120.136, 30.251],
+        [120.145, 30.251],
+        [120.153, 30.247],
+        [120.15, 30.238],
+        [120.144, 30.232],
+        [120.14, 30.234],
+        [120.137, 30.243],
+        [120.136, 30.251],
+      ],
+    ],
+  }),
+  getFillColor: &#39;#43b9bb&#39;,
+  opacity: 0.22,
+  zIndex: 0,
+};
+
+const route = {
+  id: &#39;route&#39;,
+  type: &#39;line&#39;,
+  data: collection({
+    type: &#39;LineString&#39;,
+    coordinates: [
+      [piers[0].lng, piers[0].lat],
+      [120.139, 30.248],
+      [120.143, 30.244],
+      [piers[1].lng, piers[1].lat],
+      [120.144, 30.235],
+      [piers[2].lng, piers[2].lat],
+    ],
+  }),
+  getColor: &#39;#087f8c&#39;,
+  getWidth: 4,
+  zIndex: 1,
+};
+
+const points = {
+  id: &#39;piers&#39;,
+  type: &#39;point&#39;,
+  data: piers,
+  longitudeField: &#39;lng&#39;,
+  latitudeField: &#39;lat&#39;,
+  getFillColor: &#39;#ee8b34&#39;,
+  getRadius: 7,
+  zIndex: 2,
+};
+const zh = document.documentElement.lang.startsWith(&#39;zh&#39;);
+
+function Demo() {
+  const [showRoute, setShowRoute] = useState(true);
+
+  return (
+    &lt;div style={{ height: &#39;100%&#39;, display: &#39;grid&#39;, gridTemplateRows: &#39;minmax(0, 1fr) auto&#39;, gap: 8 }}&gt;
+      &lt;MapView
+        layers={showRoute ? [area, route, points] : [area, points]}
+        onReady={(map) =&gt;
+          map.fitBounds(
+            [
+              [120.129, 30.226],
+              [120.159, 30.258],
+            ],
+            { padding: 20 },
+          )
+        }
+        containerStyle={{ height: &#39;100%&#39; }}
+      /&gt;
+      &lt;label style={{ fontSize: 13, justifySelf: &#39;start&#39; }}&gt;
+        &lt;input type=&quot;checkbox&quot; checked={showRoute} onChange={(event) =&gt; setShowRoute(event.target.checked)} /&gt;{&#39; &#39;}
+        {zh ? &#39;显示游船路线&#39; : &#39;Show boat route&#39;}
+      &lt;/label&gt;
+    &lt;/div&gt;
+  );
+}
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;Demo /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section></div><h2 id="配置项">配置项<a class="heading-anchor" href="#配置项" aria-label="配置项">#</a></h2>
+<h3 id="dotmap">DotMap<a class="heading-anchor" href="#dotmap" aria-label="DotMap">#</a></h3>
+<div class="docs-table"><table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+<th>类型</th>
+<th>默认值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>点数据。支持经纬度表格、点 GeoJSON、数据 URL、二进制数据或 L7 数据表。</td>
+<td><code>readonly Row[]</code> | <code>DataInput</code></td>
+<td>必填</td>
+</tr>
+<tr>
+<td><code>longitudeField</code></td>
+<td>表格中的经度列名。传入表格时必填。</td>
+<td><code>string</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>latitudeField</code></td>
+<td>表格中的纬度列名。传入表格时必填。</td>
+<td><code>string</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>getRadius</code></td>
+<td>点的半径，单位为 CSS 像素。支持固定值、取值函数和字段映射。</td>
+<td><code>AccessorValue&lt;number&gt;</code></td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td><code>getFillColor</code></td>
+<td>点的填充色。支持十六进制颜色、RGBA、取值函数和字段映射。</td>
+<td><code>AccessorValue&lt;ColorValue&gt;</code></td>
+<td><code>&#39;#3873d9&#39;</code></td>
+</tr>
+<tr>
+<td><code>opacity</code></td>
+<td>图层透明度，取值为 0 到 1。</td>
+<td><code>number</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>visible</code></td>
+<td>是否显示点图层。</td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>zIndex</code></td>
+<td>图层叠放顺序，数值越大越靠上。</td>
+<td><code>number</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>minVisibleZoom</code></td>
+<td>点图层可见的最低缩放级别，含该级别。</td>
+<td><code>number</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>maxVisibleZoom</code></td>
+<td>点图层可见的最高缩放级别，含该级别。</td>
+<td><code>number</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>pickable</code></td>
+<td>是否参与要素拾取。设置点击或悬停回调时默认开启。</td>
+<td><code>boolean</code></td>
+<td>随回调设置</td>
+</tr>
+<tr>
+<td><code>onClick</code></td>
+<td>点击圆点时触发。通过 <code>info.properties</code> 读取原始行或 GeoJSON 属性。</td>
+<td><code>(info: PickInfo) =&gt; void</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>onHover</code></td>
+<td>悬停目标变化时触发。移出圆点时收到 <code>null</code>。</td>
+<td><code>(info: PickInfo | null) =&gt; void</code></td>
+<td>-</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>AccessorValue&lt;T&gt;</code> 支持常量、<code>({ properties, index }) =&gt; T</code> 和 <code>{ field, scale?, fallback? }</code>。例如 <code>getRadius={{ field: &#39;population&#39;, scale: { type: &#39;sqrt&#39;, range: [4, 15] } }}</code> 可按人口映射半径。<code>ColorValue</code> 可使用十六进制字符串或分量为 0 到 1 的 <code>[r, g, b, a]</code>。</p>
+<h3 id="mapview">MapView<a class="heading-anchor" href="#mapview" aria-label="MapView">#</a></h3>
+<div class="docs-table"><table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+<th>类型</th>
+<th>默认值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>layers</code></td>
+<td>按 <code>id</code> 同步的图层配置列表。点、线、面配置见<a href="#%E5%A4%9A%E5%9B%BE%E5%B1%82">多图层</a>。</td>
+<td><code>readonly MapLayerConfig[]</code></td>
+<td>必填</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="通用配置">通用配置<a class="heading-anchor" href="#通用配置" aria-label="通用配置">#</a></h3>
+<p>以下属性适用于 <code>DotMap</code> 和 <code>MapView</code>。</p>
+<div class="docs-table"><table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+<th>类型</th>
+<th>默认值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>map</code></td>
+<td>底图与初始视角配置。参见<a href="#%E5%BA%95%E5%9B%BE%E5%92%8C%E5%AE%9E%E4%BE%8B">底图和实例</a>。</td>
+<td><code>StandaloneBasemap</code> | <code>ExternalBasemap</code></td>
+<td>高德底图</td>
+</tr>
+<tr>
+<td><code>onReady</code></td>
+<td>地图和初始图层就绪后调用一次，可用于设置视角。</td>
+<td><code>(map: Map) =&gt; void</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>ref</code></td>
+<td>通过 <code>ref.current.getMap()</code> 获取 L7 实例。就绪前返回 <code>null</code>。</td>
+<td><code>React.Ref&lt;MapViewRef&gt;</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>containerStyle</code></td>
+<td>外层容器的 CSS 样式。</td>
+<td><code>React.CSSProperties</code></td>
+<td>高度 <code>400px</code></td>
+</tr>
+<tr>
+<td><code>containerAttributes</code></td>
+<td>传给外层容器的 HTML 属性，如 <code>aria-label</code>。</td>
+<td><code>Record&lt;string, any&gt;</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>className</code></td>
+<td>外层容器的类名。</td>
+<td><code>string</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>loading</code></td>
+<td>手动显示加载状态，或提供加载样式。地图初始化时会自动显示加载状态。</td>
+<td><code>boolean</code> | <code>LoadingStyle</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>loadingTemplate</code></td>
+<td>自定义加载内容。</td>
+<td><code>React.ReactElement</code></td>
+<td>内置加载动画</td>
+</tr>
+<tr>
+<td><code>errorTemplate</code></td>
+<td>自定义初始化或图层错误的展示内容。</td>
+<td><code>(error: Error) =&gt; React.ReactNode</code></td>
+<td>错误消息</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="多图层">多图层<a class="heading-anchor" href="#多图层" aria-label="多图层">#</a></h2>
+<p><code>MapView</code> 的 <code>layers</code> 接收 L7 的图层配置。每个图层需要唯一的 <code>id</code> 和图层 <code>type</code>。<code>point</code> 图层也接受经纬度表格。组件按 ID 同步图层，使用 <code>zIndex</code> 控制叠放顺序。更新图层时保留地图实例和当前视角。</p>
+<div class="docs-table"><table>
+<thead>
+<tr>
+<th>图层 <code>type</code></th>
+<th>常用配置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>point</code></td>
+<td>经纬度表格可传 <code>longitudeField</code> 和 <code>latitudeField</code>。支持 <code>getRadius</code>、<code>getFillColor</code> 等 <code>DotMap</code> 图层选项。</td>
+</tr>
+<tr>
+<td><code>line</code></td>
+<td>使用线数据，通过 <code>getWidth</code> 和 <code>getColor</code> 设置线宽和颜色。</td>
+</tr>
+<tr>
+<td><code>polygon</code></td>
+<td>使用面数据，通过 <code>getFillColor</code> 和 <code>opacity</code> 设置填充和透明度。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="底图和实例">底图和实例<a class="heading-anchor" href="#底图和实例" aria-label="底图和实例">#</a></h2>
+<p>省略 <code>map</code> 时，组件会用内置的浏览器示例 Key 加载高德底图。高德使用 GCJ-02 坐标。可以传 <code>map={{ type: &#39;none&#39; }}</code> 启用 L7 无底图视图，也可以用 <code>{ create(container) }</code> 工厂接入其他底图或使用自己的高德 Key。</p>
+<p>工厂可以异步返回 <code>{ instance, destroy }</code>，组件卸载时先释放 L7，再调用 <code>destroy</code> 释放底图。底图和初始相机在挂载时读取。切换底图可以给组件传新的 React <code>key</code>。</p>
+<p><a href="/components/maps/map/#example-dot-map-table">散点地图示例</a> · <a href="/components/maps/map/#example-map-view-delivery-layers">多图层地图示例</a></p>
+</article>
+    <nav class="doc-pagination" aria-label="浏览页面"><a href="/components/graphs/faq/"><span>上一篇</span><strong>FAQ</strong></a><a href="/components/examples/interactions/"><span>下一篇</span><strong>高级交互</strong></a></nav>
+  </main>
+  <aside class="page-toc"><nav aria-label="本页目录"><p>本页目录</p><a href="#代码演示">代码演示</a><a href="#配置项">配置项</a><a href="#dotmap" class="nested">DotMap</a><a href="#mapview" class="nested">MapView</a><a href="#通用配置" class="nested">通用配置</a><a href="#多图层">多图层</a><a href="#底图和实例">底图和实例</a></nav></aside>
+</div>
+<footer class="site-footer"><div class="container">
+  <div class="footer-grid">
+    <div><a class="brand" href="/"><img src="/brand/antv.svg" alt="" width="38" height="34" decoding="async">Ant Design Charts</a></div>
+    <nav aria-label="文档"><h2>文档</h2><ul><li><a href="/manual/introduction/">教程</a></li><li><a href="/components/overview/">图表组件</a></li><li><a href="/options/plots/axis/">通用选项</a></li></ul></nav><nav aria-label="项目"><h2>项目</h2><ul><li><a href="https://antv.antgroup.com/">AntV</a></li><li><a href="https://github.com/ant-design/ant-design-charts">GitHub</a></li></ul></nav><nav aria-label="版本"><h2>版本</h2><ul><li><a href="https://ant-design-charts-v1.antgroup.com/">1.x</a></li><li><a href="https://v0-charts.ant.design/">0.x</a></li></ul></nav>
+  </div>
+  <div class="footer-bottom"><a href="/llms.txt">llms.txt</a><a href="https://github.com/ant-design/ant-design-charts">GitHub</a></div>
+</div></footer>
+<dialog class="demo-dialog" data-demo-dialog aria-label="宽屏">
+  <form method="dialog"><button type="submit" autofocus title="退出宽屏 (Esc)" aria-label="退出宽屏">&#215;</button></form>
+  <div data-demo-dialog-body></div>
+</dialog>
+<dialog class="search-dialog" data-search data-index="/search.json">
+  <form method="dialog"><button aria-label="关闭">×</button></form>
+  <label>搜索<input type="search" data-search-input autofocus></label>
+  <ul data-search-results></ul>
+</dialog>
+</body>
+</html>

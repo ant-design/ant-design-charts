@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 178 112" fill="none">
+  <defs><clipPath id="map"><path d="m10 39 37-15 43 13 40-16 38 13v54l-38-13-40 16-43-13-37 15Z"/></clipPath></defs>
+  <g clip-path="url(#map)">
+    <path d="M6 17h166v80H6z" fill="#e1eefb"/>
+    <path d="m11 36 34-17 22 13-12 18-27 12L3 52Zm132 14 29 2v43l-35-10-13-14ZM62 74l23-19 22 15-9 17-25 7Z" fill="#caeadf"/>
+    <path d="m6 52 36 4 45-21 24 9 28 53M6 79l48-19 27 7 40-14 53 7M40 23l15 11 33 55m40-67-22 44 8 18" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M47 24v54m43-41v54m40-70v54" stroke="#b8d1e9"/>
+  </g>
+  <path d="m10 39 37-15 43 13 40-16 38 13v54l-38-13-40 16-43-13-37 15Z" stroke="#a9c6e2" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="m37 71 19-15 31 6 24-12 28 4" stroke="#ce7655" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
+  <circle cx="37" cy="71" r="3.5" fill="#fff" stroke="#ce7655" stroke-width="1.5"/>
+  <path d="M139 54s-9-8-9-14a9 9 0 1 1 18 0c0 6-9 14-9 14Z" fill="#ed9979" stroke="#bf6648" stroke-width="1.2"/>
+  <circle cx="139" cy="40" r="3" fill="#fff"/>
+</svg>

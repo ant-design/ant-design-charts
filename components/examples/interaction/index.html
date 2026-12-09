@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="zh" class="inner-page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交互 · Ant Design Charts</title>
+<meta name="description" content="">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ant-design-charts.antgroup.com/components/examples/interaction/">
+<link rel="alternate" hreflang="zh" href="https://ant-design-charts.antgroup.com/components/examples/interaction/">
+<link rel="alternate" hreflang="en" href="https://ant-design-charts.antgroup.com/en/components/examples/interaction/">
+<link rel="alternate" hreflang="x-default" href="https://ant-design-charts.antgroup.com/components/examples/interaction/">
+<meta property="og:url" content="https://ant-design-charts.antgroup.com/components/examples/interaction/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ant Design Charts","item":"https://ant-design-charts.antgroup.com/"},{"@type":"ListItem","position":2,"name":"交互","item":"https://ant-design-charts.antgroup.com/components/examples/interaction/"}]}</script>
+<meta property="og:site_name" content="Ant Design Charts">
+<meta property="og:type" content="article">
+<meta property="og:title" content="交互 · Ant Design Charts">
+<meta property="og:description" content="">
+<meta property="og:image" content="https://ant-design-charts.antgroup.com/brand/hero.png">
+<meta property="og:image:alt" content="Ant Design Charts">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-59GRRXNS00"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', "G-59GRRXNS00");
+</script>
+<link rel="alternate" type="text/markdown" href="index.md">
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/charts.css">
+<script type="module" src="/site.js"></script>
+<script type="module" src="/charts.js"></script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"selector_matches":".site-header nav a, .chapter-sidebar a, .doc-pagination a, .gallery-card > a"}]},"eagerness":"moderate"}]}</script>
+<link rel="icon" href="/brand/antv.svg">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="header-inner container">
+    <a class="brand" href="/"><img src="/brand/antv.svg" alt="" width="38" height="34" decoding="async">Ant Design Charts</a>
+    <nav class="desktop-nav" aria-label="主导航"><a href="/manual/introduction/">教程</a><a href="/components/overview/" aria-current="page">图表组件</a><a href="/options/plots/axis/">通用选项</a></nav>
+    <div class="header-actions">
+      <button class="header-icon search-toggle" type="button" data-search-toggle hidden>搜索</button>
+      <a class="header-icon" data-language href="/en/components/examples/interaction/" lang="en" hreflang="en" aria-label="English" title="English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></a>
+      <a class="header-icon" href="https://github.com/ant-design/ant-design-charts" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.36-1.18-3.36-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a>
+      <details class="mobile-nav"><summary class="header-icon" aria-label="菜单"><span aria-hidden="true"></span></summary><nav aria-label="主导航"><a href="/manual/introduction/">教程</a><a href="/components/overview/" aria-current="page">图表组件</a><a href="/options/plots/axis/">通用选项</a></nav></details>
+    </div>
+  </div>
+</header>
+<div class="container docs-layout">
+  <aside class="chapter-sidebar component-sidebar">
+    <p class="chapter-section-title">图表组件</p>
+    <details open data-chapters><summary>浏览页面 <span class="chapter-current">交互</span></summary>
+      <nav aria-label="图表组件"><div class="chapter-group">
+          
+          <a href="/components/overview/">图表分类</a><a href="/components/all/">全量图表</a>
+        </div><div class="chapter-group" role="group" aria-labelledby="chapter-group-1">
+          <p id="chapter-group-1">统计图表</p>
+          <div class="chapter-links"><a href="/components/plots/overview/">图表概览</a><a href="/components/plots/line/">Line 折线图</a><a href="/components/plots/column/">Column 柱状图</a><a href="/components/plots/bar/">Bar 条形图</a><a href="/components/plots/area/">Area 面积图</a><a href="/components/plots/pie/">Pie 饼图</a><a href="/components/plots/dual-axes/">DualAxes 双轴图</a><a href="/components/plots/scatter/">Scatter 散点图</a><a href="/components/plots/word-cloud/">WordCloud 词云图</a><a href="/components/plots/funnel/">Funnel 漏斗图</a><a href="/components/plots/heatmap/">Heatmap 热力图</a><a href="/components/plots/histogram/">Histogram 直方图</a><a href="/components/plots/liquid/">Liquid 水波图</a><a href="/components/plots/bidirectional-bar/">BidirectionalBar 对称条形图</a><a href="/components/plots/box/">Box 箱线图</a><a href="/components/plots/bullet/">Bullet 子弹图</a><a href="/components/plots/circle-packing/">CirclePacking 捆绑图</a><a href="/components/plots/gauge/">Gauge 仪表盘</a><a href="/components/plots/radar/">Radar 雷达图</a><a href="/components/plots/rose/">Rose 玫瑰图</a><a href="/components/plots/sankey/">Sankey 桑基图</a><a href="/components/plots/stock/">Stock 股票图</a><a href="/components/plots/sunburst/">Sunburst 旭日图</a><a href="/components/plots/treemap/">Treemap 矩阵树图</a><a href="/components/plots/venn/">Venn 韦恩图</a><a href="/components/plots/tiny/">Tiny 迷你图</a><a href="/components/plots/violin/">Violin 小提琴图</a><a href="/components/plots/waterfall/">Waterfall 瀑布图</a><a href="/components/plots/radial-bar/">RadialBar 玉珏图</a></div>
+        </div><div class="chapter-group" role="group" aria-labelledby="chapter-group-2">
+          <p id="chapter-group-2">关系图</p>
+          <div class="chapter-links"><a href="/components/graphs/overview/">总览</a><a href="/components/graphs/mind-map/">MindMap 思维导图</a><a href="/components/graphs/fishbone/">Fishbone 鱼骨图</a><a href="/components/graphs/indented-tree/">IndentedTree 缩进树图</a><a href="/components/graphs/dendrogram/">Dendrogram 生态树图</a><a href="/components/graphs/organization-chart/">OrganizationChart 组织结构图</a><a href="/components/graphs/flow-graph/">FlowGraph 流程图</a><a href="/components/graphs/flow-direction-graph/">FlowDirectionGraph 流向图</a><a href="/components/graphs/network-graph/">NetworkGraph 网络图</a><a href="/components/graphs/faq/">FAQ</a></div>
+        </div><div class="chapter-group" role="group" aria-labelledby="chapter-group-3">
+          <p id="chapter-group-3">地理可视化</p>
+          <div class="chapter-links"><a href="/components/maps/map/">DotMap 点地图</a></div>
+        </div><div class="chapter-group" role="group" aria-labelledby="chapter-group-4">
+          <p id="chapter-group-4">场景案例</p>
+          <div class="chapter-links"><a href="/components/examples/interactions/">高级交互</a><a href="/components/examples/annotation-shape/">图形标注</a><a href="/components/examples/interaction/" aria-current="page">交互</a><a href="/components/examples/events/">事件</a><a href="/components/examples/base/">复合视图</a></div>
+        </div></nav>
+    </details>
+  </aside>
+  <main class="doc-main" id="main">
+    <div class="doc-toolbar">
+      <span class="doc-group">场景案例</span>
+      <div class="doc-actions"><a href="index.md">Markdown 源文</a><button type="button" data-copy-markdown data-copied="已复制" hidden>复制全文</button></div>
+    </div>
+    <h1>交互</h1>
+    
+    <details class="inline-toc"><summary>本页目录</summary><nav aria-label="本页目录"><a href="#交互状态">交互状态</a><a href="#交互事件">交互事件</a><a href="#监听交互事件" class="nested">记录框选历史</a><a href="#触发交互事件" class="nested">触发交互事件</a><a href="#自定义交互">自定义交互</a><a href="#代码演示">代码演示</a></nav></details>
+    <article class="prose"><p>Ant Design Charts 中<strong>交互（Interaction）</strong> 提供了按需探索数据的能力。</p>
+<div class="docs-code">
+  <div class="docs-code-toolbar"><span>js</span><button type="button" data-copy-code data-copied="已复制" hidden>复制</button></div>
+  <pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">{</span></span>
+<span class="line"><span style="color:#032F62">  "interaction"</span><span style="color:#24292E">: {</span></span>
+<span class="line"><span style="color:#032F62">    "tooltip"</span><span style="color:#24292E">: {},</span></span>
+<span class="line"><span style="color:#032F62">    "brushHighlight"</span><span style="color:#24292E">: {}</span></span>
+<span class="line"><span style="color:#24292E">  }</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre>
+</div>
+<h2 id="交互状态">交互状态<a class="heading-anchor" href="#交互状态" aria-label="交互状态">#</a></h2>
+<p>在 Ant Design Charts 中可以通过 <code>mark.state</code> 去设置标记的交互状态，比如如下设置 select 和 unselect 的状态，当使用 elementSelect 的时候会消费这两个状态。</p>
+<div class="component-demo-grid"><section class="live-demo demo-card" id="example-inline-1">
+    
+    <div class="demo-caption"><h3>柱子选中样式</h3><p>点击柱子，对比选中和未选中样式。</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="已复制" hidden>复制</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">运行</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">宽屏</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="收起代码">查看代码</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/388ec2bd7197501d.js" aria-label="柱子选中样式"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>查看代码</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="代码编辑器">
+    <pre tabindex="0"><code class="language-js">import { Column } from &#39;@ant-design/charts&#39;;
+import React from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+const Demo = () =&gt; {
+
+  const config ={
+    &quot;interaction&quot;: {
+      &quot;elementSelect&quot;: true
+    },
+    &quot;state&quot;: {
+      &quot;selected&quot;: { &quot;fill&quot;: &quot;#f4bb51&quot; }, // 设置选中状态
+      &quot;unselected&quot;: { &quot;opacity&quot;: 0.6 }, // 设置非选中状态
+    },
+    &quot;axis&quot;: {
+      &quot;y&quot;: {
+        &quot;labelFormatter&quot;: &quot;.0%&quot;
+      }
+    },
+    &quot;yField&quot;: &quot;frequency&quot;,
+    &quot;xField&quot;: &quot;letter&quot;,
+    &quot;transform&quot;: [
+      {
+        &quot;type&quot;: &quot;sortX&quot;,
+        &quot;by&quot;: &quot;y&quot;,
+        &quot;reverse&quot;: true
+      }
+    ],
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;fetch&quot;,
+      &quot;value&quot;: &quot;https://gw.alipayobjects.com/os/bmw-prod/fb9db6b7-23a5-4c23-bbef-c54a55fee580.csv&quot;
+    }
+  };
+
+  return &lt;Column {...config} /&gt;;
+};
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;Demo /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section></div><p>除了 selected 和 unselected 之外，还有如下的内置状态类型：</p>
+<ul>
+<li>active</li>
+<li>inactive</li>
+</ul>
+<h2 id="交互事件">交互事件<a class="heading-anchor" href="#交互事件" aria-label="交互事件">#</a></h2>
+<div class="component-demo-grid"><section class="live-demo demo-card" id="example-inline-2">
+    
+    <div class="demo-caption"><h3 id="监听交互事件">记录框选历史<a class="heading-anchor" href="#监听交互事件" aria-label="记录框选历史">#</a></h3>
+<p>保存每次框选范围，点击重置返回上一步。</p></div>
+    <details class="demo-notes" open><summary>示例说明</summary><div><p>所以的交互事件都可以监听，语法如下:</p>
+<div class="docs-code">
+  <div class="docs-code-toolbar"><span>js</span><button type="button" data-copy-code data-copied="已复制" hidden>复制</button></div>
+  <pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">chart.</span><span style="color:#6F42C1">on</span><span style="color:#24292E">(</span><span style="color:#032F62">'interaction name（eg: brushFilter）'</span><span style="color:#24292E">, (</span><span style="color:#E36209">e</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {});</span></span></code></pre>
+</div>
+<p>以鼠标刷选 <a href="/options/plots/interaction/brush-filter/">brushFilter</a> 为例，当用户进行鼠标刷选时，将对应的刷选阈值压入 brushHistory，当点击 reset 按钮时，依次弹出并通过 <code>chart.emit()</code> 主动触发 brushFilter 进行刷选覆盖即可：</p></div></details><div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="已复制" hidden>复制</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">运行</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">宽屏</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="收起代码">查看代码</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/29fdcf75152acb0c.js" aria-label="记录框选历史"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>查看代码</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="代码编辑器">
+    <pre tabindex="0"><code class="language-js">import { Scatter, G2 } from &quot;@ant-design/charts&quot;;
+import React from &quot;react&quot;;
+import { createRoot } from &quot;react-dom&quot;;
+
+const { ChartEvent } = G2;
+
+const Demo = () =&gt; {
+  const config = {
+    interaction: {
+      brushFilter: true,
+    },
+    shapeField: &quot;point&quot;,
+    colorField: &quot;gender&quot;,
+    yField: &quot;height&quot;,
+    xField: &quot;weight&quot;,
+    data: {
+      type: &quot;fetch&quot;,
+      value:
+        &quot;https://gw.alipayobjects.com/os/antvdemo/assets/data/scatter.json&quot;,
+    },
+    onReady: ({ chart }) =&gt; {
+      const brushHistory = [];
+      chart.on(&quot;brush:filter&quot;, (e) =&gt; {
+        if (e.target) brushHistory.push(e.data.selection);
+      });
+      chart.on(ChartEvent.AFTER_RENDER, () =&gt; {
+        const scale = chart.getScale();
+        const { x1, y1 } = scale;
+        const domainX = x1.options.domain;
+        const domainY = y1.options.domain;
+        brushHistory.push([domainX, domainY]);
+      });
+      const container = chart.getContainer();
+      const button = document.createElement(&quot;button&quot;);
+      button.innerText = &quot;reset&quot;;
+      button.onclick = () =&gt; {
+        if (brushHistory.length &lt; 2) return;
+        brushHistory.pop();
+        // 主动触发刷选事件
+        chart.emit(&quot;brush:filter&quot;, {
+          data: {
+            selection: brushHistory[brushHistory.length - 1],
+          },
+        });
+      };
+      container.appendChild(button);
+    },
+  };
+
+  return &lt;Scatter {...config} /&gt;;
+};
+
+createRoot(document.getElementById(&quot;container&quot;)).render(&lt;Demo /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section></div><h3 id="触发交互事件">触发交互事件<a class="heading-anchor" href="#触发交互事件" aria-label="触发交互事件">#</a></h3>
+<p>触发和监听一般是同时出现，用于主动触发某个事件，形参中的 data 会作用于对应的交互事件，起到重置、覆盖的效果。例如重置筛选区域，以 <a href="/options/plots/interaction/brush-filter/">brushFilter</a> 为例，语法如下。</p>
+<div class="docs-code">
+  <div class="docs-code-toolbar"><span>js</span><button type="button" data-copy-code data-copied="已复制" hidden>复制</button></div>
+  <pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">chart.</span><span style="color:#6F42C1">emit</span><span style="color:#24292E">(</span><span style="color:#032F62">'brush:filter'</span><span style="color:#24292E">, {</span></span>
+<span class="line"><span style="color:#24292E">  data: {</span></span>
+<span class="line"><span style="color:#24292E">    selection: brushHistory[brushHistory.</span><span style="color:#005CC5">length</span><span style="color:#D73A49"> -</span><span style="color:#005CC5"> 1</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">  },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre>
+</div>
+<h2 id="自定义交互">自定义交互<a class="heading-anchor" href="#自定义交互" aria-label="自定义交互">#</a></h2>
+<p>如果内置的交互不能满足你的需求，也可以通过自定义交互的方式去实现一些交互。下面自定义一个高亮交互。</p>
+<div class="component-demo-grid"><section class="live-demo demo-card" id="example-inline-3">
+    
+    <div class="demo-caption"><h3>悬停描边高亮</h3><p>悬停柱子显示红色描边，移开后恢复。</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="已复制" hidden>复制</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">运行</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">宽屏</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="收起代码">查看代码</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/900789b52ceab087.js" aria-label="悬停描边高亮"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>查看代码</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="代码编辑器">
+    <pre tabindex="0"><code class="language-js">import { Column, G2 } from &#39;@ant-design/charts&#39;;
+import React from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+const { PLOT_CLASS_NAME, ELEMENT_CLASS_NAME, register } = G2;
+
+register(&#39;interaction.customElementHighlight&#39;, () =&gt; {
+  return (context, _, emitter) =&gt; {
+    const { container } = context;
+    const plotArea = container.querySelector(`.${PLOT_CLASS_NAME}`);
+    const elements = plotArea.querySelectorAll(`.${ELEMENT_CLASS_NAME}`);
+    const elementSet = new Set(elements);
+
+    const pointerover = (e) =&gt; {
+      const { target: element } = e;
+      if (!elementSet.has(element)) return;
+      element.style.stroke = &#39;red&#39;;
+      element.style.lineWidth = 2;
+    };
+
+    const pointerout = (e) =&gt; {
+      const { target: element } = e;
+      if (!elementSet.has(element)) return;
+      element.style.stroke = null;
+    };
+
+    plotArea.addEventListener(&#39;pointerover&#39;, pointerover);
+    plotArea.addEventListener(&#39;pointerout&#39;, pointerout);
+    return () =&gt; {
+      plotArea.removeEventListener(&#39;pointerover&#39;, pointerover);
+      plotArea.removeEventListener(&#39;pointerout&#39;, pointerout);
+    };
+  };
+});
+
+const Demo = () =&gt; {
+  const config = {
+    interaction: {
+      customElementHighlight: true,
+    },
+    colorField: &#39;name&#39;,
+    yField: &#39;月均降雨量&#39;,
+    xField: &#39;月份&#39;,
+    transform: [
+      {
+        type: &#39;dodgeX&#39;,
+      },
+    ],
+    data: [
+      { name: &#39;London&#39;, 月份: &#39;Jan.&#39;, 月均降雨量: 18.9 },
+      { name: &#39;London&#39;, 月份: &#39;Feb.&#39;, 月均降雨量: 28.8 },
+      { name: &#39;London&#39;, 月份: &#39;Mar.&#39;, 月均降雨量: 39.3 },
+      { name: &#39;London&#39;, 月份: &#39;Apr.&#39;, 月均降雨量: 81.4 },
+      { name: &#39;London&#39;, 月份: &#39;May&#39;, 月均降雨量: 47 },
+      { name: &#39;London&#39;, 月份: &#39;Jun.&#39;, 月均降雨量: 20.3 },
+      { name: &#39;London&#39;, 月份: &#39;Jul.&#39;, 月均降雨量: 24 },
+      { name: &#39;London&#39;, 月份: &#39;Aug.&#39;, 月均降雨量: 35.6 },
+      { name: &#39;Berlin&#39;, 月份: &#39;Jan.&#39;, 月均降雨量: 12.4 },
+      { name: &#39;Berlin&#39;, 月份: &#39;Feb.&#39;, 月均降雨量: 23.2 },
+      { name: &#39;Berlin&#39;, 月份: &#39;Mar.&#39;, 月均降雨量: 34.5 },
+      { name: &#39;Berlin&#39;, 月份: &#39;Apr.&#39;, 月均降雨量: 99.7 },
+      { name: &#39;Berlin&#39;, 月份: &#39;May&#39;, 月均降雨量: 52.6 },
+      { name: &#39;Berlin&#39;, 月份: &#39;Jun.&#39;, 月均降雨量: 35.5 },
+      { name: &#39;Berlin&#39;, 月份: &#39;Jul.&#39;, 月均降雨量: 37.4 },
+      { name: &#39;Berlin&#39;, 月份: &#39;Aug.&#39;, 月均降雨量: 42.4 },
+    ],
+  };
+
+  return &lt;Column {...config} /&gt;;
+};
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;Demo /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section></div><h2 id="代码演示">代码演示<a class="heading-anchor" href="#代码演示" aria-label="代码演示">#</a></h2>
+<div class="component-demo-grid"><section class="live-demo demo-card" id="example-interaction-highlight">
+    
+    <div class="demo-caption"><h3>悬停高亮柱子</h3><p>悬停时突出当前柱子，弱化其他柱子。</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="已复制" hidden>复制</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">运行</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">宽屏</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="收起代码">查看代码</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/9f576de0e829f421.js" aria-label="悬停高亮柱子"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>查看代码</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="代码编辑器">
+    <pre tabindex="0"><code class="language-js">import { Column } from &#39;@ant-design/charts&#39;;
+import React from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+const DemoInteraction = () =&gt; {
+  const config = {
+    data: {
+      type: &#39;fetch&#39;,
+      value: &#39;https://gw.alipayobjects.com/os/bmw-prod/fb9db6b7-23a5-4c23-bbef-c54a55fee580.csv&#39;,
+    },
+    xField: &#39;letter&#39;,
+    yField: &#39;frequency&#39;,
+    axis: { y: { labelFormatter: &#39;.0%&#39; } },
+    interaction: { elementHighlight: { background: true } },
+  };
+  return &lt;Column {...config} /&gt;;
+};
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;DemoInteraction /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section><section class="live-demo demo-card" id="example-interaction-select">
+    
+    <div class="demo-caption"><h3>点击选中柱子</h3><p>点击柱子切换选中状态。</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="已复制" hidden>复制</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">运行</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">宽屏</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="收起代码">查看代码</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/afa3f27ca9252ec7.js" aria-label="点击选中柱子"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>查看代码</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="代码编辑器">
+    <pre tabindex="0"><code class="language-js">import { Column } from &#39;@ant-design/charts&#39;;
+import React from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+const DemoInteraction = () =&gt; {
+  const config = {
+    data: {
+      type: &#39;fetch&#39;,
+      value: &#39;https://render.alipay.com/p/yuyan/180020010001215413/antd-charts/column-column.json&#39;,
+    },
+    xField: &#39;letter&#39;,
+    yField: &#39;frequency&#39;,
+    state: { selected: { fill: &#39;#f4bb51&#39; }, unselected: { opacity: 0.6 } },
+    axis: { y: { labelFormatter: &#39;.0%&#39; } },
+    interaction: { elementSelect: true, elementHighlightByColor: false },
+  };
+  return &lt;Column {...config} /&gt;;
+};
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;DemoInteraction /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section><section class="live-demo demo-card" id="example-interaction-brush">
+    
+    <div class="demo-caption"><h3>框选高亮散点</h3><p>拖出选框，突出框内的散点。</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="已复制" hidden>复制</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">运行</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">宽屏</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="收起代码">查看代码</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/e8f9dae6b7c0d355.js" aria-label="框选高亮散点"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>查看代码</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="代码编辑器">
+    <pre tabindex="0"><code class="language-js">import { Scatter } from &#39;@ant-design/charts&#39;;
+import React from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+function tip({ container, onRemove = () =&gt; {}, offsetX = 20, offsetY = 0 }) {
+  let div;
+
+  const render = (data, [x, y]) =&gt; {
+    if (div) remove();
+    div = document.createElement(&#39;div&#39;);
+    div.innerHTML = `
+    Select a node:
+    &lt;ul&gt;${data.map((d) =&gt; `&lt;li&gt;x:${d.weight},y:${d.height}&lt;/li&gt;`).join(&#39;&#39;)}&lt;/ul&gt;
+    `;
+    div.style.position = &#39;absolute&#39;;
+    div.style.background = &#39;#eee&#39;;
+    div.style.padding = &#39;0.5em&#39;;
+    div.style.left = x + offsetX + &#39;px&#39;;
+    div.style.top = y + offsetY + &#39;px&#39;;
+    div.onclick = () =&gt; {
+      remove();
+      onRemove();
+    };
+    container.append(div);
+  };
+
+  const remove = () =&gt; {
+    if (div) div.remove();
+    div = null;
+  };
+
+  return [render, remove];
+}
+
+const DemoInteraction = () =&gt; {
+  const config = {
+    data: {
+      type: &#39;fetch&#39;,
+      value: &#39;https://gw.alipayobjects.com/os/antvdemo/assets/data/scatter.json&#39;,
+    },
+    xField: &#39;weight&#39;,
+    yField: &#39;height&#39;,
+    colorField: &#39;gender&#39;,
+    shapeField: &#39;point&#39;,
+    style: {
+      fillOpacity: 0.2,
+      lineWidth: 1,
+      transform: &#39;scale(1, 1)&#39;,
+      transformOrigin: &#39;center center&#39;,
+    },
+    state: {
+      inactive: { fill: &#39;black&#39;, fillOpacity: 0.5, transform: &#39;scale(0.5, 0.5)&#39; },
+    },
+    interaction: { brushHighlight: true },
+  };
+  return (
+    &lt;Scatter
+      {...config}
+      onReady={(plot) =&gt; {
+        const chart = plot.chart;
+        const [render, remove] = tip({
+          container: document.getElementById(&#39;container&#39;),
+          onRemove: () =&gt; plot.emit(&#39;brush:remove&#39;, {}),
+        });
+
+        chart.on(&#39;brush:start&#39;, () =&gt; {
+          chart.emit(&#39;tooltip:disable&#39;);
+          remove();
+        });
+
+        chart.on(&#39;brush:end&#39;, async (e) =&gt; {
+          const data = await fetch(&#39;https://gw.alipayobjects.com/os/antvdemo/assets/data/scatter.json&#39;).then((res) =&gt;
+            res.json(),
+          );
+
+          const { canvas } = chart.getContext();
+          const [mask] = canvas.document.getElementsByClassName(&#39;mask&#39;);
+          const bounds = mask.getBounds();
+          const x = bounds.max[0];
+          const y = bounds.center[1];
+          const [X, Y] = e.data.selection;
+
+          const filtered = data.filter(({ weight, height }) =&gt; {
+            return weight &gt;= X[0] &amp;&amp; weight &lt;= X[1] &amp;&amp; height &gt;= Y[0] &amp;&amp; height &lt;= Y[1];
+          });
+
+          render(filtered, [x, y]);
+        });
+
+        chart.on(&#39;brush:remove&#39;, (e) =&gt; {
+          const { nativeEvent } = e;
+          if (nativeEvent) remove();
+          chart.emit(&#39;tooltip:enable&#39;);
+        });
+      }}
+    /&gt;
+  );
+};
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;DemoInteraction /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section><section class="live-demo demo-card" id="example-interaction-brush-emit">
+    
+    <div class="demo-caption"><h3>框选范围提示</h3><p>框选时间段后查看提示，并可清除选区。</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="已复制" hidden>复制</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">运行</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">宽屏</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="收起代码">查看代码</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/5beb0fa236abaaff.js" aria-label="框选范围提示"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>查看代码</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="代码编辑器">
+    <pre tabindex="0"><code class="language-js">import { Line } from &#39;@ant-design/charts&#39;;
+import React from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+function tip({ container, onRemove = () =&gt; {}, offsetX = 20, offsetY = 0 }) {
+  let div;
+
+  const render = (data, [x, y]) =&gt; {
+    if (div) remove();
+    div = document.createElement(&#39;div&#39;);
+    div.innerHTML = `
+    Select a node:
+    &lt;ul&gt;${data.map((d) =&gt; `&lt;li&gt;${d.date}&lt;/li&gt;`).join(&#39;&#39;)}&lt;/ul&gt;
+    `;
+    div.style.position = &#39;absolute&#39;;
+    div.style.background = &#39;#eee&#39;;
+    div.style.padding = &#39;0.5em&#39;;
+    div.style.left = x + offsetX + &#39;px&#39;;
+    div.style.top = y + offsetY + &#39;px&#39;;
+    div.onclick = () =&gt; {
+      remove();
+      onRemove();
+    };
+    container.append(div);
+  };
+
+  const remove = () =&gt; {
+    if (div) div.remove();
+    div = null;
+  };
+
+  return [render, remove];
+}
+
+const DemoInteraction = () =&gt; {
+  const data = [
+    { date: &#39;2007-04-23&#39;, close: 93.24 },
+    { date: &#39;2007-04-24&#39;, close: 95.35 },
+    { date: &#39;2007-04-25&#39;, close: 98.84 },
+    { date: &#39;2007-04-26&#39;, close: 99.92 },
+    { date: &#39;2007-04-29&#39;, close: 99.8 },
+    { date: &#39;2007-05-01&#39;, close: 99.47 },
+    { date: &#39;2007-05-02&#39;, close: 100.39 },
+    { date: &#39;2007-05-03&#39;, close: 100.4 },
+    { date: &#39;2007-05-04&#39;, close: 100.81 },
+    { date: &#39;2007-05-07&#39;, close: 103.92 },
+  ];
+
+  const config = {
+    data,
+    xField: (d) =&gt; new Date(d.date),
+    yField: &#39;close&#39;,
+    scale: { y: { nice: true } },
+    interaction: { brushXHighlight: true },
+  };
+  return (
+    &lt;Line
+      {...config}
+      onReady={(plot) =&gt; {
+        const chart = plot.chart;
+        const [render, remove] = tip({
+          container: document.getElementById(&#39;container&#39;),
+          onRemove: () =&gt; plot.emit(&#39;brush:remove&#39;, {}),
+        });
+
+        chart.on(&#39;brush:start&#39;, () =&gt; {
+          chart.emit(&#39;tooltip:disable&#39;);
+          remove();
+        });
+
+        chart.on(&#39;brush:end&#39;, async (e) =&gt; {
+          const { canvas } = chart.getContext();
+          const [mask] = canvas.document.getElementsByClassName(&#39;mask&#39;);
+          const bounds = mask.getBounds();
+          const x = bounds.max[0];
+          const y = bounds.center[1];
+          const [X] = e.data.selection;
+          const filtered = data.filter(({ date }) =&gt; new Date(date) &gt;= X[0] &amp;&amp; new Date(date) &lt;= X[1]);
+          render(filtered, [x, y]);
+        });
+
+        chart.on(&#39;brush:remove&#39;, (e) =&gt; {
+          const { nativeEvent } = e;
+          if (nativeEvent) remove();
+          chart.emit(&#39;tooltip:enable&#39;);
+        });
+      }}
+    /&gt;
+  );
+};
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;DemoInteraction /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section><section class="live-demo demo-card" id="example-interaction-chart-index">
+    
+    <div class="demo-caption"><h3>移动收益基准</h3><p>移动参考线，按所选日期重算相对涨跌。</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="已复制" hidden>复制</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">运行</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">宽屏</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="收起代码">查看代码</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/5018118a10f3834a.js" aria-label="移动收益基准"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>查看代码</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="代码编辑器">
+    <pre tabindex="0"><code class="language-js">import { Line } from &#39;@ant-design/charts&#39;;
+import React from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+const DemoInteraction = () =&gt; {
+  const config = {
+    data: {
+      type: &#39;fetch&#39;,
+      value: &#39;https://assets.antv.antgroup.com/g2/indices.json&#39;,
+    },
+    xField: (d) =&gt; new Date(d.Date),
+    yField: &#39;Close&#39;,
+    colorField: &#39;Symbol&#39;,
+    legend: false,
+    scale: { y: { type: &#39;log&#39; } },
+    axis: { y: { title: &#39;↑ Change in price (%)&#39;, labelAutoRotate: false } },
+    labels: [{ text: &#39;Symbol&#39;, selector: &#39;last&#39;, fontSize: 10 }],
+    interaction: {
+      chartIndex: {
+        ruleStroke: &#39;#aaa&#39;,
+        labelDx: 5,
+        labelTextAlign: &#39;center&#39;,
+        labelStroke: &#39;#fff&#39;,
+        labelLineWidth: 5,
+        labelFormatter: (d) =&gt; `${d.toLocaleDateString()}`,
+      },
+      tooltip: false,
+    },
+  };
+  return &lt;Line {...config} /&gt;;
+};
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;DemoInteraction /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section><section class="live-demo demo-card" id="example-interaction-fisheye">
+    
+    <div class="demo-caption"><h3>鱼眼放大散点</h3><p>移动指针，放大附近散点而保留整体视图。</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="已复制" hidden>复制</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">运行</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">宽屏</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="收起代码">查看代码</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/bc86befbe045a1b3.js" aria-label="鱼眼放大散点"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>查看代码</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="代码编辑器">
+    <pre tabindex="0"><code class="language-js">import { Scatter } from &#39;@ant-design/charts&#39;;
+import React from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+const DemoInteraction = () =&gt; {
+  const config = {
+    data: {
+      type: &#39;fetch&#39;,
+      value: &#39;https://gw.alipayobjects.com/os/antvdemo/assets/data/bubble.json&#39;,
+    },
+    xField: &#39;GDP&#39;,
+    yField: &#39;LifeExpectancy&#39;,
+    sizeField: &#39;Population&#39;,
+    colorField: &#39;continent&#39;,
+    shapeField: &#39;point&#39;,
+    scale: { size: { type: &#39;log&#39;, range: [4, 20] } },
+    style: { fillOpacity: 0.3, lineWidth: 1 },
+    legend: { size: false },
+    interaction: { fisheye: true },
+  };
+  return &lt;Scatter {...config} /&gt;;
+};
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;DemoInteraction /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section><section class="live-demo demo-card" id="example-interaction-focus-context">
+    
+    <div class="demo-caption"><h3>概览与细节联动</h3><p>在下方概览中拖选，更新上方的放大视图。</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="已复制" hidden>复制</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">运行</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">宽屏</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="收起代码">查看代码</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/28da1a1fcd8c3364.js" aria-label="概览与细节联动"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>查看代码</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="代码编辑器">
+    <pre tabindex="0"><code class="language-js">import { Area } from &#39;@ant-design/charts&#39;;
+import React, { useEffect, useRef } from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+document.getElementById(&#39;container&#39;).innerHTML = `
+&lt;div id=&quot;focus&quot; &gt;&lt;/div&gt;
+&lt;div id=&quot;context&quot;&gt;&lt;/div&gt;
+`;
+
+const commonConfig = {
+  autoFit: false,
+  data: {
+    type: &#39;fetch&#39;,
+    value: &#39;https://gw.alipayobjects.com/os/bmw-prod/551d80c6-a6be-4f3c-a82a-abd739e12977.csv&#39;,
+  },
+  xField: &#39;date&#39;,
+  yField: &#39;close&#39;,
+  animate: false,
+};
+
+function createPathRender(compute) {
+  return (group, options, document) =&gt; {
+    if (!group.handle) {
+      const path = document.createElement(&#39;path&#39;);
+      group.handle = path;
+      group.appendChild(group.handle);
+    }
+    const { handle } = group;
+    const { width, height, ...rest } = options;
+    if (width === undefined || height === undefined) return handle;
+    handle.attr({ ...compute(width, height), ...rest });
+    return handle;
+  };
+}
+
+const DemoInteraction = () =&gt; {
+  const focusRef = useRef();
+  const contextRef = useRef();
+
+  useEffect(() =&gt; {
+    const focusChart = focusRef.current.chart;
+    const contextChart = contextRef.current.chart;
+
+    focusChart.on(&#39;brush:filter&#39;, (e) =&gt; {
+      const { nativeEvent } = e;
+      if (!nativeEvent) return;
+      const { selection } = e.data;
+      const { x: scaleX } = focusChart.getScale();
+      const [[x1, x2]] = selection;
+      const domainX = scaleX.getOptions().domain;
+      if (x1 === domainX[0] &amp;&amp; x2 === domainX[1]) {
+        contextChart.emit(&#39;brush:remove&#39;, {});
+      } else {
+        contextChart.emit(&#39;brush:highlight&#39;, { data: { selection } });
+      }
+    });
+
+    contextChart.on(&#39;brush:highlight&#39;, (e) =&gt; {
+      const { nativeEvent, data } = e;
+      if (!nativeEvent) return;
+      const { selection } = data;
+      focusChart.emit(&#39;brush:filter&#39;, { data: { selection } });
+    });
+
+    contextChart.on(&#39;brush:remove&#39;, (e) =&gt; {
+      const { nativeEvent } = e;
+      if (!nativeEvent) return;
+      const { x: scaleX, y: scaleY } = contextChart.getScale();
+      const selection = [scaleX.getOptions().domain, scaleY.getOptions().domain];
+      focusChart.emit(&#39;brush:filter&#39;, { data: { selection } });
+    });
+  }, []);
+
+  const focusConfig = {
+    ...commonConfig,
+    height: 360,
+    paddingLeft: 60,
+    interaction: {
+      tooltip: false,
+      brushXFilter: true,
+    },
+  };
+
+  const contextConfig = {
+    ...commonConfig,
+    paddingTop: 0,
+    paddingBottom: 0,
+    height: 90,
+    paddingLeft: 60,
+    axis: false,
+    interaction: {
+      tooltip: false,
+      brushXHighlight: {
+        series: true,
+        maskOpacity: 0.3,
+        maskFill: &#39;#777&#39;,
+        maskHandleWRender: createPathRender((width, height) =&gt; ({
+          d: &#39;M-0.5,31.5c-2.5,0,-4.5,2,-4.5,4.5v30c0,2.5,2,4.5,4.5,4.5V31.5z&#39;,
+          transform: `translate(${width / 2}, ${-height / 2})`,
+        })),
+        maskHandleERender: createPathRender((width, height) =&gt; ({
+          d: &#39;M0.5,31.5c2.5,0,4.5,2,4.5,4.5v30c0,2.5,-2,4.5,-4.5,4.5V31.5z&#39;,
+          transform: `translate(${width / 2}, ${-height / 2})`,
+        })),
+        maskHandleEFill: &#39;#D3D8E0&#39;,
+        maskHandleWFill: &#39;#D3D8E0&#39;,
+      },
+    },
+  };
+
+  return (
+    &lt;div style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39; }}&gt;
+      &lt;Area {...focusConfig} getElementById=&quot;focus&quot; onReady={(plot) =&gt; (focusRef.current = plot)} /&gt;
+      &lt;Area {...contextConfig} getElementById=&quot;context&quot; onReady={(plot) =&gt; (contextRef.current = plot)} /&gt;
+    &lt;/div&gt;
+  );
+};
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;DemoInteraction /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section><section class="live-demo demo-card" id="example-interaction-brush-filter">
+    
+    <div class="demo-caption"><h3>框选过滤折线</h3><p>沿横轴拖选时间段，双击恢复完整范围。</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="已复制" hidden>复制</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">运行</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">宽屏</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="收起代码">查看代码</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/cd6fe1d4e8e581e7.js" aria-label="框选过滤折线"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>查看代码</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="代码编辑器">
+    <pre tabindex="0"><code class="language-js">import { Line } from &#39;@ant-design/charts&#39;;
+import React from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+const Demo = () =&gt; {
+  const config = {
+    interaction: {
+      brushFilter: true,
+    },
+    colorField: &#39;series&#39;,
+    yField: &#39;value&#39;,
+    xField: (d) =&gt; new Date(d[&#39;Date&#39;]),
+    axis: {
+      x: {
+        labelAutoRotate: false,
+      },
+    },
+    data: {
+      type: &#39;fetch&#39;,
+      value: &#39;https://gw.alipayobjects.com/os/antfincdn/3PtP0m%26VuK/trend-data.json&#39;,
+    },
+  };
+
+  return &lt;Line {...config} /&gt;;
+};
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;Demo /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section><section class="live-demo demo-card" id="example-interaction-brush-reset">
+    
+    <div class="demo-caption"><h3>撤回框选过滤</h3><p>可逐步回到先前的框选范围。</p></div>
+    <div class="demo-workbench">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-copy data-copied="已复制" hidden>复制</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">运行</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">宽屏</button>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="收起代码">查看代码</button>
+    </div>
+    <div class="demo-panes"><div class="demo-stage">
+    <div class="demo-preview" data-demo-mount data-demo-module="/assets/041102fb81ccf62c.js" aria-label="撤回框选过滤"></div>
+    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
+  </div><details class="demo-code"><summary>查看代码</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="代码编辑器">
+    <pre tabindex="0"><code class="language-js">import { G2, Scatter } from &#39;@ant-design/charts&#39;;
+import React from &#39;react&#39;;
+import { createRoot } from &#39;react-dom/client&#39;;
+
+const { ChartEvent } = G2;
+
+const Demo = () =&gt; {
+  const chartRef = React.useRef(null);
+  const brushHistory = [];
+  const config = {
+    interaction: {
+      brushFilter: true,
+    },
+    shapeField: &#39;point&#39;,
+    colorField: &#39;gender&#39;,
+    yField: &#39;height&#39;,
+    xField: &#39;weight&#39;,
+    data: {
+      type: &#39;fetch&#39;,
+      value: &#39;https://gw.alipayobjects.com/os/antvdemo/assets/data/scatter.json&#39;,
+    },
+    onReady: ({ chart }) =&gt; {
+      chartRef.current = chart;
+      chart.on(&#39;brush:filter&#39;, (e) =&gt; {
+        if (e.target) brushHistory.push(e.data.selection);
+      });
+      chart.on(ChartEvent.AFTER_RENDER, () =&gt; {
+        const scale = chart.getScale();
+        const { x1, y1 } = scale;
+        const domainX = x1.options.domain;
+        const domainY = y1.options.domain;
+        brushHistory.push([domainX, domainY]);
+      });
+    },
+  };
+
+  return (
+    &lt;div&gt;
+      &lt;button
+        onClick={() =&gt; {
+          if (brushHistory.length &lt; 2) return;
+          brushHistory.pop();
+          // 主动触发刷选事件
+          chartRef.current.emit(&#39;brush:filter&#39;, {
+            data: {
+              selection: brushHistory[brushHistory.length - 1],
+            },
+          });
+        }}
+      &gt;
+        rest
+      &lt;/button&gt;
+      &lt;Scatter {...config} /&gt;
+    &lt;/div&gt;
+  );
+};
+
+createRoot(document.getElementById(&#39;container&#39;)).render(&lt;Demo /&gt;);
+</code></pre>
+  </div></details></div>
+  </div>
+  </section></div></article>
+    <nav class="doc-pagination" aria-label="浏览页面"><a href="/components/examples/annotation-shape/"><span>上一篇</span><strong>图形标注</strong></a><a href="/components/examples/events/"><span>下一篇</span><strong>事件</strong></a></nav>
+  </main>
+  <aside class="page-toc"><nav aria-label="本页目录"><p>本页目录</p><a href="#交互状态">交互状态</a><a href="#交互事件">交互事件</a><a href="#监听交互事件" class="nested">记录框选历史</a><a href="#触发交互事件" class="nested">触发交互事件</a><a href="#自定义交互">自定义交互</a><a href="#代码演示">代码演示</a></nav></aside>
+</div>
+<footer class="site-footer"><div class="container">
+  <div class="footer-grid">
+    <div><a class="brand" href="/"><img src="/brand/antv.svg" alt="" width="38" height="34" decoding="async">Ant Design Charts</a></div>
+    <nav aria-label="文档"><h2>文档</h2><ul><li><a href="/manual/introduction/">教程</a></li><li><a href="/components/overview/">图表组件</a></li><li><a href="/options/plots/axis/">通用选项</a></li></ul></nav><nav aria-label="项目"><h2>项目</h2><ul><li><a href="https://antv.antgroup.com/">AntV</a></li><li><a href="https://github.com/ant-design/ant-design-charts">GitHub</a></li></ul></nav><nav aria-label="版本"><h2>版本</h2><ul><li><a href="https://ant-design-charts-v1.antgroup.com/">1.x</a></li><li><a href="https://v0-charts.ant.design/">0.x</a></li></ul></nav>
+  </div>
+  <div class="footer-bottom"><a href="/llms.txt">llms.txt</a><a href="https://github.com/ant-design/ant-design-charts">GitHub</a></div>
+</div></footer>
+<dialog class="demo-dialog" data-demo-dialog aria-label="宽屏">
+  <form method="dialog"><button type="submit" autofocus title="退出宽屏 (Esc)" aria-label="退出宽屏">&#215;</button></form>
+  <div data-demo-dialog-body></div>
+</dialog>
+<dialog class="search-dialog" data-search data-index="/search.json">
+  <form method="dialog"><button aria-label="关闭">×</button></form>
+  <label>搜索<input type="search" data-search-input autofocus></label>
+  <ul data-search-results></ul>
+</dialog>
+</body>
+</html>
