@@ -28,7 +28,7 @@ order: 15
 
 <img alt="example" src="https://gw.alipayobjects.com/zos/raptor/1670298776816/element-select-by-x.gif" width="640">
 
-```js
+```playground
 import { Column } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';

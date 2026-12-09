@@ -26,7 +26,7 @@ export interface DemoPage {
   description?: string;
 }
 
-const previews = new Map<string, DemoInput & { code: string; destination: string; editable?: boolean; preferred?: boolean; redirectOnly: boolean }>();
+const previews = new Map<string, DemoInput & { code: string; destination: string; preferred?: boolean; redirectOnly: boolean }>();
 const legacyPreviews = new Map<string, string>();
 
 export function graphDemoId(source: string) {
@@ -41,7 +41,7 @@ export function readDemoSource(input: DemoInput) {
   return input.code ?? readFileSync(resolve(root, input.source), 'utf8');
 }
 
-function registerPreview(input: DemoInput, { href, anchor, card, preferred }: DemoPage, redirectOnly = false) {
+function registerPreview(input: DemoInput, { href, anchor, preferred }: DemoPage, redirectOnly = false) {
   const code = readDemoSource(input);
   // Keep the preview URLs generated before the inline snippets switched to the main package.
   const identity = input.code?.replace(/(\bfrom\s+['"])@ant-design\/charts(['"])/g, '$1@ant-design/plots$2') ?? input.source;
@@ -50,8 +50,8 @@ function registerPreview(input: DemoInput, { href, anchor, card, preferred }: De
   const destination = href + (anchor ? '#' + anchor : '');
   const previous = previews.get(id);
   if (!previous || (preferred && !previous.preferred)) {
-    previews.set(id, { ...input, code, destination, editable: card, preferred, redirectOnly });
-  } else if (card) previous.editable = true;
+    previews.set(id, { ...input, code, destination, preferred, redirectOnly });
+  }
   if (input.source.startsWith('docs/components/graphs-demos/')) {
     const legacyId = graphDemoId(input.source);
     if (!legacyPreviews.has(legacyId)) legacyPreviews.set(legacyId, destination);
@@ -64,11 +64,7 @@ export function renderDemo(input: DemoInput, title: string, labels: Labels, page
   const { anchor, alias, card, caption, description } = page;
   const { id, code } = registerPreview(input, page);
   const extension = extname(input.source).slice(1);
-  const editorAttributes = card ? ` data-demo-editor data-editor-label="${h(labels.codeEditor)}"${input.component ? ' data-demo-component' : ''}` : '';
-  const source = `<div class="docs-code demo-source"${editorAttributes}>
-    ${card ? '' : `<div class="docs-code-toolbar"><span>${h(extension)}</span>
-      <button type="button" data-copy-code data-copied="${h(labels.copied)}" hidden>${h(labels.copy)}</button>
-    </div>`}
+  const source = `<div class="docs-code demo-source" data-demo-editor data-editor-label="${h(labels.codeEditor)}"${input.component ? ' data-demo-component' : ''}>
     <pre tabindex="0"><code class="language-${h(extension)}">${h(code)}</code></pre>
   </div>`;
   const stage = `<div class="demo-stage">
@@ -76,25 +72,24 @@ export function renderDemo(input: DemoInput, title: string, labels: Labels, page
     <pre class="demo-error" data-demo-error role="alert" hidden></pre>
   </div>`;
   const heading = caption?.heading?.(title || undefined) || (title ? (card ? `<h3>${h(title)}</h3>` : `<h2>${h(title)}</h2>`) : '');
-  const summary = description ? `<p>${h(description)}</p>` : caption?.notes ?? '';
-  const notes = description && caption?.notes
-    ? `<details class="demo-notes"><summary>${h(labels.demoNotes)}</summary><div>${caption.notes}</div></details>`
+  const summary = description ? `<p>${h(description)}</p>` : '';
+  const notes = caption?.notes
+    ? `<details class="demo-notes" open><summary>${h(labels.demoNotes)}</summary><div>${caption.notes}</div></details>`
     : '';
   const details = `<details class="demo-code"><summary>${h(labels.demoSource)}</summary>${source}</details>`;
-  const cardControls = `<div class="demo-card-controls">
+  const workbench = `<div class="demo-workbench">
     <div class="demo-card-toolbar" hidden>
       <button type="button" data-demo-copy data-copied="${h(labels.copied)}" hidden>${h(labels.copy)}</button>
       <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">${h(labels.runDemo)}</button>
-      <button type="button" data-demo-wide aria-pressed="false">${h(labels.demoWide)}</button>
+      <button type="button" data-demo-wide aria-haspopup="dialog">${h(labels.demoWide)}</button>
       <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="${h(labels.hideDemoSource)}">${h(labels.demoSource)}</button>
     </div>
-    ${details}${notes}
+    <div class="demo-panes">${stage}${details}</div>
   </div>`;
   return `<section class="live-demo${card ? ' demo-card' : ''}"${anchor ? ` id="${h(anchor)}"` : ''}>
     ${alias ? `<span class="demo-anchor" id="${h(alias)}"></span>` : ''}
-    ${card
-      ? `${heading || summary ? `<div class="demo-caption">${heading}${summary}</div>` : ''}${stage}${cardControls}`
-      : `${heading}${stage}${details}`}
+    ${heading || summary ? `<div class="demo-caption">${heading}${summary}</div>` : ''}
+    ${notes}${workbench}
   </section>`;
 }
 
@@ -127,7 +122,7 @@ export async function buildPreviews(files: Map<string, string>, redirect: (href:
       imports.add('react');
       imports.add('react-dom/client');
     }
-    if (demo.editable) for (const item of imports) editableImports.add(item);
+    for (const item of imports) editableImports.add(item);
     return [id, { code, imports, namedExports }];
   }));
   const result = await build({

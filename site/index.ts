@@ -1,11 +1,12 @@
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import { root, site } from './content/index.ts';
+import { chartCatalogPath, componentCatalog, root, site, type Language } from './content/index.ts';
 import { buildPreviews } from './demos.ts';
+import type { DemoLink } from './documents.ts';
 import { checkLinks } from './viste/check.ts';
 import { renderPage } from './viste/render.ts';
-import { createSite, escapeHtml as h } from './viste/routes.ts';
-import type { Redirect } from './viste/types.ts';
+import { createSite, escapeHtml as h, localeRoot } from './viste/routes.ts';
+import type { Locale, Page, Redirect } from './viste/types.ts';
 import { discoveryFiles } from './viste/seo.ts';
 
 const context = createSite(site);
@@ -24,9 +25,41 @@ const alias = (href: string, fragments?: Redirect['fragments']) => `<!doctype ht
   <meta http-equiv="refresh" content="0;url=${h(href)}">
   <title>Ant Design Charts</title></head><body><a href="${h(href)}">Ant Design Charts</a></body></html>\n`;
 
+const catalogs = new Map<Locale, Map<string, DemoLink>>();
+const galleries: Page[] = [];
 for (const page of context.pages) {
+  if (page.kind === 'article' && page.article.path === chartCatalogPath) {
+    galleries.push(page);
+    continue;
+  }
   const folder = page.href.slice(context.base.length);
-  const { html, markdown } = renderPage(context, page);
+  const { html, markdown, demoLinks } = renderPage(context, page);
+  files.set(folder + 'index.md', markdown);
+  files.set(folder + 'index.html', html);
+  const catalog = catalogs.get(page.locale) ?? new Map<string, DemoLink>();
+  for (const entry of demoLinks) {
+    const previous = catalog.get(entry.key);
+    if (!previous || (entry.preferred && !previous.preferred)) catalog.set(entry.key, entry);
+  }
+  catalogs.set(page.locale, catalog);
+}
+
+for (const page of galleries) {
+  const folder = page.href.slice(context.base.length);
+  const catalog = componentCatalog(page.locale.lang as Language);
+  const components = new Map(catalog.map((item) => [item.path, item]));
+  const covers = new Map(catalog.map((item) => [item.chartType, item.image]));
+  const localeBase = context.base + localeRoot(page.locale);
+  const cards = [...(catalogs.get(page.locale)?.values() ?? [])].flatMap((card) => {
+    const component = components.get(card.href.slice(localeBase.length).split('#')[0]);
+    const category = card.category === 'docs' ? component?.chartType ?? 'docs' : card.category;
+    return category === 'docs' ? [] : [{
+      ...card,
+      category,
+      image: card.image ?? component?.image ?? covers.get(category),
+    }];
+  }).sort((a, b) => Number(!a.image) - Number(!b.image));
+  const { html, markdown } = renderPage(context, page, cards);
   files.set(folder + 'index.md', markdown);
   files.set(folder + 'index.html', html);
 }

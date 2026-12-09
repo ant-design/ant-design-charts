@@ -17,7 +17,7 @@ order: 7
 
 响应式更新：动态过滤后自动触发视图更新
 
-```js
+```playground
 import { Line } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';

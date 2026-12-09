@@ -337,12 +337,10 @@ createRoot(document.getElementById('container')).render(<Demo />);
 - `y`: 该模式只在垂直方向重复；<br />
 - `n`: 该模式只显示一次（不重复）。<br />
 
-```js
 ```ts
 style: {
   fill: 'p(a)https://gw.alipayobjects.com/mdn/rms_d314dd/afts/img/A*58XjQY1tO7gAAAAAAAAAAABkARQnAQ',
 }
-```
 ```
 
 接下来，试试配置条形图的填充颜色为纹理，在下面的代码编辑器里修改属性试试效果：

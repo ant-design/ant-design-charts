@@ -4,6 +4,7 @@ import { load } from 'js-yaml';
 import type { Article, ArticleDemo, Locale, Redirect, Site } from '../viste/types.ts';
 
 export const root = resolve(import.meta.dirname, '..');
+export const chartCatalogPath = 'components/all/';
 export const languages = ['zh', 'en'] as const;
 export type Language = (typeof languages)[number];
 type Localized = Record<Language, string>;
@@ -56,16 +57,19 @@ interface DemoCopy {
 
 interface DemoEntry extends DemoCopy {
   filename: string;
+  screenshot?: string;
 }
 
-interface Demo extends DemoCopy {
+interface Demo extends Omit<DemoEntry, 'filename'> {
   id: string;
   source: string;
+  chartType: string;
 }
 
 interface Example {
   path: string;
   category: string;
+  chartType: string;
   demos: Demo[];
   titles: Localized;
   order: number;
@@ -78,16 +82,19 @@ const examples = globSync('examples/*/*/demo/meta.json', { cwd: root }).map((fil
     demos: DemoEntry[];
   };
   const readIndex = (language: Language) => readMarkdown(`${path}/index.${language}.md`).meta;
+  const category = path.split('/')[1];
+  const chartType = path === 'examples/maps/map-view' ? 'dot-map' : docPath(basename(path)).slice(0, -1);
   const zh = readIndex('zh');
   const en = readIndex('en');
   return {
     path,
-    category: path.split('/')[1],
+    category,
+    chartType,
     titles: { zh: zh.title ?? metadata.title.zh, en: en.title ?? metadata.title.en },
     order: zh.order ?? 0,
-    demos: metadata.demos.map(({ filename, title, description }) => {
+    demos: metadata.demos.map(({ filename, ...copy }) => {
       const source = `${path}/demo/${filename}`;
-      return { id: basename(filename, extname(filename)), source, title, description };
+      return { ...copy, id: basename(filename, extname(filename)), source, chartType };
     }),
   };
 }).sort((a, b) => categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category)
@@ -96,7 +103,25 @@ const examples = globSync('examples/*/*/demo/meta.json', { cwd: root }).map((fil
 export const demosByPath = new Map(examples.flatMap(({ demos }) => demos.map((demo) => [demo.source, demo] as const)));
 const graphDemosDir = 'docs/components/graphs-demos';
 const graphDemos = JSON.parse(readFileSync(resolve(root, graphDemosDir, 'meta.json'), 'utf8')) as { demos: DemoEntry[] };
-export const graphDemosByPath = new Map(graphDemos.demos.map(({ filename, ...copy }) => [`${graphDemosDir}/${filename}`, copy]));
+export const graphDemosByPath = new Map(graphDemos.demos.map(({ filename, ...copy }) => [
+  `${graphDemosDir}/${filename}`, { ...copy, chartType: dirname(filename) },
+]));
+
+export function exampleCategories(lang: Language) {
+  const types = new Map<string, string>();
+  const components = componentCatalog(lang);
+  const families = new Map(components.map(({ chartType, group }) => [chartType, group]));
+  for (const [category, folder] of [['statistics', 'plots'], ['relations', 'graphs'], ['maps', 'maps'], ['case']]) {
+    for (const { chartType, titles } of examples.filter((item) => item.category === category)) {
+      const label = chartType === 'dot-map' ? (lang === 'zh' ? '点地图' : 'Dot Map') : titles[lang].trim();
+      types.set(chartType, label);
+    }
+    for (const { chartType, title, path } of components) {
+      if (folder && path.startsWith(`components/${folder}/`) && !types.has(chartType)) types.set(chartType, title);
+    }
+  }
+  return [...types].map(([id, label]) => ({ id, label, family: families.get(id) }));
+}
 
 export function docPath(file: string) {
   return file.replace(/^docs\//, '').replace(/(?:\.(?:zh|en))?\.md$/, '')
@@ -120,6 +145,8 @@ export function componentCatalog(language: Language) {
     locale === language && section === 'components' && meta.category === 'Components',
   ).map(({ group, path, meta }) => ({
     path,
+    group,
+    chartType: group === 'maps' ? 'dot-map' : basename(path),
     title: meta.title ?? path,
     image: meta.cover ?? (group === 'maps' ? '/brand/map-amap.webp' : undefined),
     usage: meta.usage?.split(',').map((id) => id.trim()) ?? (group === 'maps' ? ['map'] : []),
@@ -129,7 +156,10 @@ export function componentCatalog(language: Language) {
 function mergeComponentDemos(articles: Article[], language: Language) {
   const byPath = new Map(articles.map((article) => [article.path, article]));
   const galleryFragments: Record<string, string> = {};
-  const redirects: Record<string, Redirect> = { 'examples/': { href: 'components/overview/', fragments: galleryFragments } };
+  const redirects: Record<string, Redirect> = {
+    'examples/': { href: chartCatalogPath, fragments: galleryFragments },
+    'examples/all/': { href: chartCatalogPath },
+  };
   for (const { path, category, titles, demos } of examples) {
     const name = path.split('/').at(-1)!;
     const slug = docPath(name).slice(0, -1);
@@ -193,7 +223,7 @@ function locale(lang: Language): Locale {
       source: 'Markdown 源文', onThisPage: '本页目录', browse: '浏览页面', copy: '复制',
       copied: '已复制', copyPage: '复制全文', previous: '上一篇', next: '下一篇',
       all: '全部', categories: '示例分类', examples: '代码演示', demoSource: '查看代码', demoNotes: '示例说明', hideDemoSource: '收起代码',
-      preview: '图表预览', runDemo: '运行', demoWide: '宽屏', codeEditor: '代码编辑器', search: '搜索', close: '关闭',
+      preview: '图表预览', runDemo: '运行', demoWide: '宽屏', demoExitWide: '退出宽屏', codeEditor: '代码编辑器', search: '搜索', close: '关闭',
     } : undefined,
     navigation,
     home: {

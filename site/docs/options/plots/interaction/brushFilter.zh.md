@@ -17,7 +17,7 @@ order: 6.1
 
 对比分析：横向/纵向对比不同区间的数据特征
 
-```js
+```playground
 import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';

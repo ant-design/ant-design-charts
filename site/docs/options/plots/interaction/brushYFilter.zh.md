@@ -17,7 +17,7 @@ order: 8
 
 动态响应：筛选结果实时映射到关联视图
 
-```js
+```playground
 import { Scatter } from '@ant-design/charts';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
