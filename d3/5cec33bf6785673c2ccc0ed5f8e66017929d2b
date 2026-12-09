@@ -1,0 +1,21 @@
+site/static/brand/antv.svg
+  s_1864d1cb8cd672::t_b20ebf249a9002 1-30
+site/content/index.ts
+  s_1864d1cb8cd672::t_b20ebf249a9002 163,240
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d35cec33bf6785673c2ccc0ed5f8e66017929d2b",
+  "prompts": {},
+  "sessions": {
+    "s_1864d1cb8cd672": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25937-5ff7-74c2-89d5-48320a10e5bd",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  }
+}
