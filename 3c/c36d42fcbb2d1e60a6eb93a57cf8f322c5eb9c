@@ -1,0 +1,237 @@
+site/examples/statistics/tiny/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39,46-51,58-63,71-75,82-87,95,98-99,105-106,109-110
+site/examples/relations/organization-chart/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39,48-49
+  s_b28d8cc11e9d66::t_89df99f66a0e41 46-47,50-51
+site/examples/statistics/area/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39,47-51,59-63,71-75,82-87,94-99,106-111,118-123,130-135,142-147
+site/examples/statistics/venn/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39,46-51,58-63
+site/docs/components/plots/gauge.zh.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 27-28,32-33,37-38,42-43
+site/examples/statistics/column/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39,46-51,58-63,70-75,82-87,94-99,107-111,118-123,130-135,142-147,154-159,166-171,178-183,190-195,202-207,214-219,226-231,238-243,250-255
+site/examples/statistics/liquid/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39,46-51
+site/docs/components/plots/venn.zh.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 21-22,26-27,31-32,36-37
+site/docs/components/plots/pie.zh.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 20-21,25-26,32-33,37-38,42-43,47-48
+site/docs/components/plots/dual-axes.zh.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 24-25,29-30,34-35,39-40,46-47,51-52
+site/examples/statistics/bar/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39,46-51,58-63,70-75,83-87,94-99,106-111
+site/examples/relations/flow-graph/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39,46-51
+site/docs/components/plots/line.zh.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 21-22,26-27,33-34,40-41,47-48,54-55,61-62
+site/viste/render.ts
+  s_57ae76ed4dcf74::t_78e89910c94a4e 2,11,16-20,54,70,72,76-81,84-87,97-98,107,112-115,117-118,120-125,128,141,149,174
+site/examples/statistics/waterfall/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39
+site/examples/statistics/wordCloud/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27
+site/examples/statistics/scatter/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39,46-51,59-63,70-75,82-87,94-99,106-111,118-123
+site/docs/components/plots/radar.zh.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 25-26,30-31,35-36,40-41,45-46
+site/docs/components/plots/bar.zh.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 21-22,26-27,33-34,50-51,55-56,62-63
+site/docs/components/plots/histogram.zh.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 25-26,30-31,35-36
+site/docs/components/plots/funnel.zh.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 25-26,30-31,35-36,40-41
+site/docs/options/plots/interaction/overview.en.md
+  s_67de29a0f0205f::t_921c14411f03d1 80,149
+  s_b28d8cc11e9d66::t_d7c8d891bd41a7 22
+site/docs/options/plots/interaction/overview.zh.md
+  s_67de29a0f0205f::t_921c14411f03d1 79,151
+  s_b28d8cc11e9d66::t_aa8f9577bb5c0b 21
+site/docs/components/plots/bar.en.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 21-22,26-27,33-34,50-51,55-56,62-63
+site/docs/components/plots/radial-bar.zh.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 25-26,30-31,35-36,40-41,45-46
+site/docs/components/plots/rose.zh.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 27-28,32-33,37-38,42-43,47-48
+site/examples/statistics/funnel/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39,46-51
+site/examples/statistics/sunburst/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39,46-51,58-63
+site/examples/statistics/events/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39
+site/docs/components/plots/bullet.zh.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 27-28,32-33,37-38,42-43
+site/examples/statistics/interaction/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39,46-51,58-63,70-75,82-87,94-99,106-111
+site/viste/types.ts
+  s_57ae76ed4dcf74::t_78e89910c94a4e 26,74
+site/docs/components/plots/treemap.zh.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 28-29,33-34
+site/docs/components/plots/box.zh.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 57-58,62-63,67-68,81-82,86-87,91-92
+site/docs/components/plots/circle-packing.zh.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 24-25,29-30,34-35
+site/examples/statistics/gauge/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39,46-51
+site/documents.ts
+  s_67de29a0f0205f::t_921c14411f03d1 45
+  s_b28d8cc11e9d66::t_3d4dc6f5705327 1,4-5,8-9,17-28,35,39,42,46-50,57,60-61,64-69,78,90-92,97,99-104,106-107,160,162-164,168
+site/examples/statistics/bullet/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,23-27,34-39,47-51,58-63,70-75
+site/content/index.ts
+  s_57ae76ed4dcf74::t_78e89910c94a4e 52-61,78,97-99,164-167,195,200-205,207-208,240
+site/examples/statistics/radial-bar/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39,47-51,59-63,70-75,82-87,94-95,98-99
+site/docs/components/plots/funnel.en.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 25-26,30-31,35-36,40-41
+site/docs/components/plots/liquid.zh.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 24-25,29-30,34-35,39-40
+site/examples/relations/indented-tree/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39,46-51,58-63,70-75
+site/examples/statistics/dual-axes/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39,46-51,58-63,70-75,82-87,94-99,106-111,118-123,130-135,142-147,154-159,166-171,178-183,190-195,202-207,214-219,226-231,238-243,250-255,262-267
+site/docs/components/plots/scatter.zh.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 21-22,26-27,33-34,40-41,47-48
+site/examples/statistics/base/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39,46-51,58-63,70-75
+site/examples/case/interactions/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39,46-51,58-63,70-75,82-87,94-99,106-111,118-123,130-135,142-147,154-159
+site/examples/statistics/annotation-shape/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39,46-51
+site/examples/statistics/violin/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,37-39
+  s_b28d8cc11e9d66::t_e429c08ebcbd41 40
+site/docs/components/plots/column.zh.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 21-22,26-27,33-34,40-41,48-49,65-66,70-71
+site/examples/statistics/sankey/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39,46-51
+site/examples/statistics/treemap/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27
+site/viste/markdown.ts
+  s_67de29a0f0205f::t_0b12338f0f23a5 2,26-27,34,36,40-41,56-58
+  s_b28d8cc11e9d66::t_46b53af933ed52 59-64,73,75-76,86-87
+site/examples/statistics/circle-packing/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39
+site/examples/statistics/box/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39,46-51,58-63,70-75,82-87,94-99,106-111,118-123
+site/examples/relations/network-graph/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15
+site/docs/components/graphs-demos/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 1-367
+site/examples/relations/dendrogram/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39,46-51,58-63,70-75
+site/examples/statistics/histogram/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39
+site/examples/statistics/radar/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39,46-51,58-63
+site/examples/statistics/pie/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39,46-51,58-63,70-75,82-87,94-99,106-111,118-123
+site/examples/relations/flow-direction-graph/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27
+site/examples/statistics/rose/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39,46-51,58-63
+site/docs/components/plots/stock.zh.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 25-26,30-31
+site/docs/components/plots/pie.en.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 20-21,25-26,32-33,37-38,42-43,47-48
+site/docs/components/plots/tiny.zh.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 27-28,30-31,41-42,44-45,55-56,58-59
+site/docs/components/plots/word-cloud.zh.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 21-22,28-29
+site/docs/components/plots/bidirectional-bar.zh.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 28-29,33-34
+site/docs/components/plots/heatmap.zh.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 26-27,31-32,36-37,41-42
+site/examples/statistics/stock/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 11-15,22-27,34-39
+site/examples/relations/mind-map/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39,46-51,58-63,70-75,82-87
+site/docs/components/plots/sunburst.zh.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 21-22,26-27,31-32,36-37
+site/docs/components/plots/waterfall.zh.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 26-27,31-32,36-37
+site/docs/components/plots/area.zh.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 21-22,26-27,31-32,38-39,43-44,48-49,60-61,67-68
+site/docs/components/plots/sankey.zh.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 24-25,29-30,34-35,39-40
+site/examples/statistics/bidirectional-bar/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27
+site/examples/statistics/heatmap/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-15,22-27,34-39,46-51,58-63
+site/examples/statistics/line/demo/meta.json
+  s_b28d8cc11e9d66::t_989f4a275f5da4 10-11,14-15,23,26-27,35-39,46-51,58-63,70-75,84-85,94-99,106-111,118-123,130-135,142-147,151,154-159
+  s_b28d8cc11e9d66::t_89df99f66a0e41 82-83,86-87
+site/docs/components/plots/violin.zh.md
+  s_b28d8cc11e9d66::t_d6958bdfb1edad 22-23,27-28,32-33
+site/demo-layout.ts
+  s_b28d8cc11e9d66::t_742b0db405c250 4-5
+site/demos.ts
+  s_b28d8cc11e9d66::t_073f3222f9710d 40-43,45,78-82,91
+site/docs/components/demos/components-list.tsx
+  s_7da737f8992761::t_fc8d2f7b733cf6 54,64
+site/docs/components/overview.zh.md
+  s_67de29a0f0205f::t_bab27a5c88326f 2
+site/index.ts
+  s_b28d8cc11e9d66::t_74ae97ec6665b9 3,29-31
+site/static/brand/home-map.svg
+  s_57ae76ed4dcf74::t_69e5241503d81a 1-14
+site/static/brand/home-network.svg
+  s_57ae76ed4dcf74::t_7a0a64bafc75dd 1-10
+site/static/brand/home-plot.svg
+  s_57ae76ed4dcf74::t_d8468367e2eb83 1-10
+site/static/brand/home-ring.svg
+  s_57ae76ed4dcf74::t_a2abcbfdd90f01 1-14
+site/static/charts.css
+  s_67de29a0f0205f::t_86eb14bad02594 140-144
+site/static/charts.js
+  s_67de29a0f0205f::t_0747ffee679d1a 95
+site/static/site.css
+  s_57ae76ed4dcf74::t_0b31d036dae782 16,37,43,45,71-85,87-109,115-116,123-124,130-132,139-141,149,238-260,309,318-321,331-341,347,358-360,364-376
+site/static/theme.css
+  s_57ae76ed4dcf74::t_7f76d8d1bb9350 21-34
+site/viste/markdown.test.ts
+  s_b28d8cc11e9d66::t_ba445315520cb2 1-61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3cc36d42fcbb2d1e60a6eb93a57cf8f322c5eb9c",
+  "prompts": {},
+  "sessions": {
+    "s_57ae76ed4dcf74": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a258ed-8a80-7d33-bc6e-f935105fd3d3",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    },
+    "s_67de29a0f0205f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25436-d408-7323-851e-199e017e77e8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    },
+    "s_7da737f8992761": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a258d4-84b3-7da1-a2ca-e3b8f941b44e",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    },
+    "s_b28d8cc11e9d66": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a258d9-7fee-7493-a9b1-ff593689cc30",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_78e89910c94a4e": 13
+  }
+}
