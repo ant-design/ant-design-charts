@@ -35,7 +35,7 @@ const sections: Record<string, Localized> = {
   maps: { zh: '地理可视化', en: 'Maps' },
   manual: { zh: '教程', en: 'Manual' },
   components: { zh: '图表组件', en: 'Components' },
-  options: { zh: '选项', en: 'Options' },
+  options: { zh: '通用选项', en: 'Options' },
   plots: { zh: '统计图表', en: 'Statistical Charts' },
   graphs: { zh: '关系图', en: 'Relation Graphs' },
   'graphs-common': { zh: '图通用属性', en: 'Graph Configuration' },
