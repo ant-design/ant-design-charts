@@ -1,0 +1,76 @@
+site/docs/components/graphs-demos/flow-direction-graph/default.md
+  s_57ae76ed4dcf74::t_8b8871824e43a5 5,11
+site/docs/components/graphs-demos/flow-direction-graph/hover-activate-chain.md
+  s_57ae76ed4dcf74::t_c1905c87d8dfec 3,7
+site/docs/components/graphs-demos/flow-direction-graph/hover-activate-neighbor.md
+  s_57ae76ed4dcf74::t_67bb8c9b081c0b 3,7
+site/docs/components/graphs-demos/indented-tree/collapse-expand.md
+  s_57ae76ed4dcf74::t_ace801b6ace714 3,7
+site/docs/components/graphs-demos/indented-tree/color.md
+  s_57ae76ed4dcf74::t_662b8ab3a264e7 3,7
+site/docs/components/graphs-demos/mind-map/collapse-expand.md
+  s_57ae76ed4dcf74::t_e599a8fec090cb 3,7
+site/docs/components/graphs-demos/mind-map/color.md
+  s_57ae76ed4dcf74::t_5b3c26ab3a9e0a 3,7
+site/docs/components/graphs-demos/organization-chart/collapse-expand.md
+  s_57ae76ed4dcf74::t_15d116cc1dee43 3,7
+site/docs/components/plots/bar.zh.md
+  s_57ae76ed4dcf74::t_7d8fb464e0030a 82
+site/docs/components/plots/bullet.zh.md
+  s_57ae76ed4dcf74::t_c46708625b4dfc 100
+site/docs/components/plots/column.zh.md
+  s_57ae76ed4dcf74::t_cb172bd9192bf0 90
+site/docs/components/plots/overview.en.md
+  s_57ae76ed4dcf74::t_ec83c81fdb7dc4 53-70
+site/docs/components/plots/radial-bar.zh.md
+  s_57ae76ed4dcf74::t_2ed43de7ddf383 65-67
+site/docs/components/plots/sankey.zh.md
+  s_57ae76ed4dcf74::t_60c637a6bfb7e5 56
+site/docs/options/plots/axis.en.md
+  s_57ae76ed4dcf74::t_8fc0225336b19a 330
+site/docs/options/plots/axis.zh.md
+  s_57ae76ed4dcf74::t_3181dc078cba15 854
+site/docs/options/plots/data/kde.zh.md
+  s_57ae76ed4dcf74::t_8297637d3294f4 207
+site/docs/options/plots/data/overview.zh.md
+  s_57ae76ed4dcf74::t_26827f3e27674f 207
+site/docs/options/plots/interaction/elementSelectByColor.zh.md
+  s_57ae76ed4dcf74::t_60fff306702f54 159
+site/docs/options/plots/label.en.md
+  s_57ae76ed4dcf74::t_f4c5e095db142e 147-169
+site/docs/options/plots/label.zh.md
+  s_57ae76ed4dcf74::t_6ae1197160d474 682,689
+site/docs/options/plots/legend.en.md
+  s_57ae76ed4dcf74::t_ec236b716fea2f 247
+site/docs/options/plots/legend.zh.md
+  s_57ae76ed4dcf74::t_90f8ce4ac3198b 312
+site/docs/options/plots/scale/log.zh.md
+  s_57ae76ed4dcf74::t_7f426d4abd4489 111
+site/docs/options/plots/scrollbar.zh.md
+  s_57ae76ed4dcf74::t_384130f3ff5698 126
+site/docs/options/plots/style.en.md
+  s_57ae76ed4dcf74::t_279ad3ef64b3ad 64-67
+site/docs/options/plots/theme/overview.zh.md
+  s_57ae76ed4dcf74::t_4d2e165fecd0ac 318
+site/examples/statistics/column/demo/annotation-label.js
+  s_57ae76ed4dcf74::t_65da3061a2db3e 32-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "46204ea34b5e0a1fac7714c710eb637cef6df68c",
+  "prompts": {},
+  "sessions": {
+    "s_57ae76ed4dcf74": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a258ed-8a80-7d33-bc6e-f935105fd3d3",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_b20ebf249a9002": 1
+  }
+}
