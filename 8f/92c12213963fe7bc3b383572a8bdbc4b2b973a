@@ -1,0 +1,21 @@
+.github/workflows/deploy.yml
+  s_2a7881f062b45f::t_fe69b45e90ff2e 30
+.github/workflows/sync-issue-label.yml
+  s_2a7881f062b45f::t_8d087ec475f0c0 10-11,13,81-82,87-88,93-94,99,101-111,113,117,123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8f92c12213963fe7bc3b383572a8bdbc4b2b973a",
+  "prompts": {},
+  "sessions": {
+    "s_2a7881f062b45f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2595c-0779-7ff3-ae25-79dadf6fbd6b",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  }
+}
