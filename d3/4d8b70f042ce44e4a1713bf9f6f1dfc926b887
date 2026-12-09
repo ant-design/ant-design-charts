@@ -1,0 +1,59 @@
+packages/plots/tests/plots/ref-spec.tsx
+  s_2a7881f062b45f::t_3bc20e2084cdb4 3
+packages/graphs/tests/units/options.spec.ts
+  s_2a7881f062b45f::t_3bc20e2084cdb4 1
+packages/maps/tests/amap.test.ts
+  s_2a7881f062b45f::t_3bc20e2084cdb4 1-3,6,37,40,59,62-64
+  s_2a7881f062b45f::t_b46ec111f60d91 38-39,60-61
+packages/maps/tests/layers.test.ts
+  s_2a7881f062b45f::t_3bc20e2084cdb4 1,15-17,52-53
+packages/plots/tests/util/scale-spec.tsx
+  s_2a7881f062b45f::t_3bc20e2084cdb4 3
+packages/util/tests/rc/create-node-spec.tsx
+  s_2a7881f062b45f::t_3bc20e2084cdb4 2
+packages/plots/tests/plots/circle-packing-spec.tsx
+  s_2a7881f062b45f::t_3bc20e2084cdb4 3
+packages/plots/tests/util/is-valid-element-spec.ts
+  s_2a7881f062b45f::t_3bc20e2084cdb4 1
+packages/plots/tests/plots/column-spec.tsx
+  s_2a7881f062b45f::t_3bc20e2084cdb4 3
+packages/plots/tests/plots/sunburst-spec.tsx
+  s_2a7881f062b45f::t_3bc20e2084cdb4 3
+packages/util/tests/react/render-spec.tsx
+  s_2a7881f062b45f::t_3bc20e2084cdb4 2,19,24
+CONTRIBUTING.zh-CN.md
+  s_2a7881f062b45f::t_12b27bd043ad96 33
+config/vitest.setup.ts
+  s_2a7881f062b45f::t_95248ec6a1b770 1-23
+package.json
+  s_2a7881f062b45f::t_a5cad848380323 6,23,38,54-56,77
+packages/graphs/package.json
+  s_2a7881f062b45f::t_7fdd85cdfdbff4 43
+packages/plots/package.json
+  s_2a7881f062b45f::t_32965744f3d6c9 33,52-53
+site/package.json
+  s_2a7881f062b45f::t_490f89a9211505 52-53
+tsconfig.json
+  s_2a7881f062b45f::t_769c59bc8b8b82 25
+vitest.config.mts
+  s_2a7881f062b45f::t_d5a361473869b7 1-10,12-31,33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d34d8b70f042ce44e4a1713bf9f6f1dfc926b887",
+  "prompts": {},
+  "sessions": {
+    "s_2a7881f062b45f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2595c-0779-7ff3-ae25-79dadf6fbd6b",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_3bc20e2084cdb4": 7
+  }
+}
