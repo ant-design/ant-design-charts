@@ -1,6 +1,6 @@
 import { expect, test, vi } from 'vitest';
-import { syncLayers } from '../src/layers';
-import type { MapLayerConfig } from '../src/types';
+import type { MapLayerConfig } from '../src';
+import { syncLayers } from '../src/core/layers';
 
 const point: MapLayerConfig = {
   id: 'stops',

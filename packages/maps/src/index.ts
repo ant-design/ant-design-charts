@@ -1,3 +1,2 @@
-export { DotMap } from './dot-map';
-export { MapView } from './map-view';
-export type { DotMapConfig, ExternalBasemap, ManagedBasemap, MapLayerConfig, MapViewConfig, MapViewRef } from './types';
+export * from './components';
+export type { ExternalBasemap, ManagedBasemap, MapLayerConfig } from './types';

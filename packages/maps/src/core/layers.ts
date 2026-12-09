@@ -1,6 +1,6 @@
 import type { Feature, Map as L7Map, LayerConfig, LayerUpdate, PickableLayerOptions } from '@antv/l7';
 import { isEqual } from 'lodash';
-import type { MapLayerConfig } from './types';
+import type { MapLayerConfig } from '../types';
 
 type LayerEvents = Pick<PickableLayerOptions, 'onClick' | 'onHover'>;
 type AppliedLayer = { input: MapLayerConfig & LayerEvents; options: LayerConfig & LayerEvents };
