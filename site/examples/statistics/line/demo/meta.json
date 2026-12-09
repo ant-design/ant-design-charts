@@ -10,6 +10,10 @@
         "zh": "基础折线图",
         "en": "Basic line plot"
       },
+      "description": {
+        "zh": "展示数值随年份的变化，并用方形标记突出每个数据点。",
+        "en": "Track values by year and highlight each data point with a square marker."
+      },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*EH-dTLnE4bcAAAAAAAAAAAAADmJ7AQ/original"
     },
     {
@@ -17,6 +21,10 @@
       "title": {
         "zh": "平滑折线图",
         "en": "Smooth line plot"
+      },
+      "description": {
+        "zh": "用平滑曲线连接各年份的数据点，便于观察整体趋势。",
+        "en": "Connect yearly values with a smooth curve to show the overall trend."
       },
       "screenshot": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*pWz1QKXbkB8AAAAAQcAAAAgAemJ7AQ/fmt.avif"
     },

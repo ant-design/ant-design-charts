@@ -70,7 +70,7 @@ export interface Labels {
   categories: string;
   examples: string;
   demoSource: string;
-  download: string;
+  hideDemoSource: string;
   preview: string;
   editDemo: string;
   runDemo: string;

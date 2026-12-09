@@ -32,6 +32,7 @@ export function mountEditor(panel, mount, pre, original) {
     parent: panel,
     extensions: [
       basicSetup,
+      EditorView.lineWrapping,
       javascript({ jsx: true, typescript: true }),
       EditorView.contentAttributes.of({ 'aria-label': panel.dataset.editorLabel }),
       EditorView.domEventHandlers({
@@ -52,10 +53,13 @@ export function mountEditor(panel, mount, pre, original) {
   reset.addEventListener('click', () => {
     revision++;
     run.disabled = false;
-    view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: original } });
+    view.dispatch({
+      changes: { from: 0, to: view.state.doc.length, insert: original },
+      selection: { anchor: 0 },
+      scrollIntoView: true,
+    });
     runPreview(mount, null);
   });
 
-  view.focus();
-  return () => view.state.doc.toString();
+  return view;
 }

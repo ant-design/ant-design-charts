@@ -54,6 +54,7 @@ export interface Demo {
   id: string;
   source: string;
   title: Localized;
+  description?: Partial<Localized>;
 }
 
 interface Example {
@@ -68,7 +69,7 @@ const examples = globSync('examples/*/*/demo/meta.json', { cwd: root }).map((fil
   const path = dirname(dirname(file));
   const metadata = JSON.parse(readFileSync(resolve(root, file), 'utf8')) as {
     title: Localized;
-    demos: { filename: string; title: Localized }[];
+    demos: { filename: string; title: Localized; description?: Partial<Localized> }[];
   };
   const readIndex = (language: Language) => readMarkdown(`${path}/index.${language}.md`).meta;
   const zh = readIndex('zh');
@@ -78,9 +79,9 @@ const examples = globSync('examples/*/*/demo/meta.json', { cwd: root }).map((fil
     category: path.split('/')[1],
     titles: { zh: zh.title ?? metadata.title.zh, en: en.title ?? metadata.title.en },
     order: zh.order ?? 0,
-    demos: metadata.demos.map(({ filename, title }) => {
+    demos: metadata.demos.map(({ filename, title, description }) => {
       const source = `${path}/demo/${filename}`;
-      return { id: basename(filename, extname(filename)), source, title };
+      return { id: basename(filename, extname(filename)), source, title, description };
     }),
   };
 }).sort((a, b) => categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category)
@@ -179,8 +180,8 @@ function locale(lang: Language): Locale {
       home: '首页', skip: '跳到正文', navigation: '主导航', menu: '菜单', languages: '语言',
       source: 'Markdown 源文', onThisPage: '本页目录', browse: '浏览页面', copy: '复制',
       copied: '已复制', copyPage: '复制全文', previous: '上一篇', next: '下一篇',
-      all: '全部', categories: '示例分类', examples: '代码演示', demoSource: '查看代码',
-      download: '下载源码', preview: '图表预览', editDemo: '编辑', runDemo: '运行', resetDemo: '重置', codeEditor: '代码编辑器', search: '搜索', close: '关闭',
+      all: '全部', categories: '示例分类', examples: '代码演示', demoSource: '查看代码', hideDemoSource: '收起代码',
+      preview: '图表预览', editDemo: '编辑', runDemo: '运行', resetDemo: '重置', codeEditor: '代码编辑器', search: '搜索', close: '关闭',
     } : undefined,
     navigation,
     home: {

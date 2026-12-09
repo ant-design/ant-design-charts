@@ -4,6 +4,7 @@ import { basename, dirname, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { root, type Language } from './content/index.ts';
+import type { DemoCaption } from './demo-layout.ts';
 import { escapeHtml as h } from './viste/routes.ts';
 import type { Labels } from './viste/types.ts';
 import { compileDemo, demoImports } from './workbench/compile.ts';
@@ -21,8 +22,8 @@ export interface DemoPage {
   alias?: string;
   card?: boolean;
   preferred?: boolean;
-  caption?: string;
-  hasHeading?: boolean;
+  caption?: DemoCaption;
+  description?: string;
 }
 
 const previews = new Map<string, DemoInput & { code: string; destination: string; editable?: boolean; preferred?: boolean; redirectOnly: boolean }>();
@@ -50,25 +51,20 @@ function registerPreview(input: DemoInput, { href, anchor, card, preferred }: De
     if (!legacyPreviews.has(legacyId)) legacyPreviews.set(legacyId, destination);
   }
 
-  return { id, code, download: `/previews/${id}/${encodeURIComponent(basename(input.source))}` };
+  return { id, code };
 }
 
 export function renderDemo(input: DemoInput, title: string, labels: Labels, page: DemoPage) {
-  const { anchor, alias, card, caption, hasHeading } = page;
-  const { id, code, download } = registerPreview(input, page);
+  const { anchor, alias, card, caption, description } = page;
+  const { id, code } = registerPreview(input, page);
   const extension = extname(input.source).slice(1);
-  const downloadLink = `<a${card ? '' : ' class="text-link"'} href="${h(download)}" download>${h(labels.download)}</a>`;
-  const editor = card ? `<button type="button" data-demo-edit hidden>${h(labels.editDemo)}</button>
-      <button type="button" data-demo-reset hidden>${h(labels.resetDemo)}</button>
-      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter" hidden>${h(labels.runDemo)}</button>` : '';
+  const sourceActions = card ? `<button type="button" data-demo-reset hidden>${h(labels.resetDemo)}</button>
+      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter" hidden>${h(labels.runDemo)}</button>` :
+    `<button type="button" data-copy-code data-copied="${h(labels.copied)}" hidden>${h(labels.copy)}</button>`;
   const editorAttributes = card ? ` data-demo-editor data-editor-label="${h(labels.codeEditor)}"${input.component ? ' data-demo-component' : ''}` : '';
   const source = `<div class="docs-code demo-source"${editorAttributes}>
     <div class="docs-code-toolbar"><span>${h(extension)}</span>
-      <div class="demo-editor-actions">
-        ${card ? downloadLink : ''}
-        <button type="button" ${card ? 'data-demo-copy' : `data-copy-url="${h(download)}"`} data-copied="${h(labels.copied)}" hidden>${h(labels.copy)}</button>
-        ${editor}
-      </div>
+      <div class="demo-editor-actions">${sourceActions}</div>
     </div>
     <pre tabindex="0"><code class="language-${h(extension)}">${h(code)}</code></pre>
   </div>`;
@@ -76,13 +72,24 @@ export function renderDemo(input: DemoInput, title: string, labels: Labels, page
     <div class="demo-preview" data-demo-mount data-demo-module="/assets/${id}.js" aria-label="${h(title || labels.preview)}"></div>
     <pre class="demo-error" data-demo-error role="alert" hidden></pre>
   </div>`;
-  const heading = title && !hasHeading ? (card ? `<h3>${h(title)}</h3>` : `<h2>${h(title)}</h2>`) : '';
+  const heading = caption?.heading || (title ? (card ? `<h3>${h(title)}</h3>` : `<h2>${h(title)}</h2>`) : '');
+  const summary = caption?.description.trim() || (description ? `<p>${h(description)}</p>` : '');
   const details = `<details class="demo-code"><summary>${h(labels.demoSource)}</summary>${source}</details>`;
+  const cardControls = `<div class="demo-card-controls">
+    <div class="demo-card-toolbar" hidden>
+      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="${h(labels.hideDemoSource)}"><span>${h(labels.demoSource)}</span></button>
+      <div class="demo-quick-actions">
+        <button type="button" data-demo-copy data-copied="${h(labels.copied)}" hidden>${h(labels.copy)}</button>
+        <button type="button" data-demo-edit>${h(labels.editDemo)}</button>
+      </div>
+    </div>
+    ${details}
+  </div>`;
   return `<section class="live-demo${card ? ' demo-card' : ''}"${anchor ? ` id="${h(anchor)}"` : ''}>
     ${alias ? `<span class="demo-anchor" id="${h(alias)}"></span>` : ''}
     ${card
-      ? `${stage}${heading || caption ? `<div class="demo-caption">${heading}${caption ?? ''}</div>` : ''}${details}`
-      : `${heading}${stage}<div class="demo-actions">${downloadLink}</div>${details}`}
+      ? `${heading || summary ? `<div class="demo-caption">${heading}${summary}</div>` : ''}${stage}${cardControls}`
+      : `${heading}${stage}${details}`}
   </section>`;
 }
 
@@ -163,7 +170,6 @@ export async function buildPreviews(files: Map<string, string>, redirect: (href:
 
   for (const [id, demo] of previews) {
     files.set(`previews/${id}/index.html`, redirect(demo.destination));
-    files.set(`previews/${id}/${basename(demo.source)}`, demo.code);
   }
   for (const [id, destination] of legacyPreviews) files.set(`~demos/${id}/index.html`, redirect(destination));
   console.log(`Bundled ${entries.size} in-page previews and ${legacyPreviews.size} legacy redirects.`);

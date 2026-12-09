@@ -1,6 +1,6 @@
 import GithubSlugger from 'github-slugger';
 import { Marked, TextRenderer, type Token } from 'marked';
-import type { DemoCardToken } from '../demo-layout.ts';
+import type { DemoCaption, DemoCardToken } from '../demo-layout.ts';
 import { createHighlighter } from 'shiki';
 import { absoluteHref, escapeHtml, linkHref, localeRoot, siteHref } from './routes.ts';
 import type { Labels, Link, Locale, SiteContext } from './types.ts';
@@ -47,7 +47,7 @@ export function renderMarkdown(context: SiteContext, source: string, labels: Lab
   html: (text: string) => string;
   expand: (html: string) => string;
   layout?: (tokens: Token[]) => Token[];
-  renderCard?: (marker: string, caption: string, hasHeading: boolean) => string;
+  renderCard?: (marker: string, caption: DemoCaption) => string;
 }) {
   const headings: { id: string; text: string; depth: number }[] = [];
   const slugger = new GithubSlugger();
@@ -60,7 +60,11 @@ export function renderMarkdown(context: SiteContext, source: string, labels: Lab
       childTokens: ['tokens'],
       renderer(token) {
         const { marker, tokens } = token as DemoCardToken;
-        return transforms.renderCard!(marker, this.parser.parse(tokens), tokens.some(({ type }) => type === 'heading'));
+        const heading = tokens[0]?.type === 'heading' ? tokens.slice(0, 1) : [];
+        return transforms.renderCard!(marker, {
+          heading: this.parser.parse(heading),
+          description: this.parser.parse(tokens.slice(heading.length)),
+        });
       },
     }],
     walkTokens(token) {

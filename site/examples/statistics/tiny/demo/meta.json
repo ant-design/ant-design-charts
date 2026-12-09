@@ -59,6 +59,28 @@
         "en": "Tiny line plot with annotation"
       },
       "screenshot": "https://gw.alipayobjects.com/mdn/rms_d314dd/afts/img/A*KShOSrCq0X4AAAAAAAAAAAAAARQnAQ"
+    },
+    {
+      "filename": "basic-progress.js",
+      "title": {
+        "zh": "迷你进度条",
+        "en": "Tiny progress bar"
+      },
+      "description": {
+        "zh": "用横向进度条和百分比标签展示完成度。",
+        "en": "Show progress with a horizontal bar and a percentage label."
+      }
+    },
+    {
+      "filename": "ring.js",
+      "title": {
+        "zh": "迷你环图",
+        "en": "Tiny ring chart"
+      },
+      "description": {
+        "zh": "用环形进度和居中的百分比展示完成度。",
+        "en": "Show progress with a ring and a centered percentage."
+      }
     }
   ]
 }

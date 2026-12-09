@@ -1,6 +1,6 @@
 import { dirname, posix } from 'node:path';
 import type { Token } from 'marked';
-import { layoutDemoCards } from './demo-layout.ts';
+import { layoutDemoCards, type DemoCaption } from './demo-layout.ts';
 import { componentCatalog, demosByPath, docPath, readMarkdown, type Language } from './content/index.ts';
 import { graphDemoId, redirectPreview, renderDemo, type DemoInput, type DemoPage } from './demos.ts';
 import { GRAPH_USAGES } from './docs/components/demos/constants.ts';
@@ -18,7 +18,7 @@ export function prepareDocument(context: SiteContext, page: Extract<Page, { kind
   const language = locale.lang as Language;
   const index = new Map<string, string>();
   const embedded = new Map<string, string>();
-  const cards = new Map<string, (caption: string, hasHeading: boolean) => string>();
+  const cards = new Map<string, (caption: DemoCaption) => string>();
   const available = new Map(article.demos?.map((demo) => [demo.source, demo]));
   const isComponent = article.section === 'components';
 
@@ -35,9 +35,10 @@ export function prepareDocument(context: SiteContext, page: Extract<Page, { kind
       href: page.href, anchor: matched?.anchor ?? anchor,
       alias: matched && anchor !== matched.anchor ? anchor : undefined,
       preferred: Boolean(matched), card: true,
+      description: demosByPath.get(input.source)?.description?.[language]?.trim(),
     };
     const marker = `<div data-demo-card="${cards.size}"></div>`;
-    cards.set(marker, (caption, hasHeading) => renderDemo(input, title, labels, { ...location, caption, hasHeading }));
+    cards.set(marker, (caption) => renderDemo(input, title, labels, { ...location, caption }));
     return marker;
   };
 
@@ -129,7 +130,7 @@ export function prepareDocument(context: SiteContext, page: Extract<Page, { kind
   );
   const extra = [...available.values()].map((demo) => preview({ source: demo.source }, demo.title));
   const layout = cards.size ? (tokens: Token[]) => layoutDemoCards(tokens, cards, extra, labels.examples) : undefined;
-  const renderCard = (marker: string, caption: string, hasHeading: boolean) => cards.get(marker)!(caption, hasHeading);
+  const renderCard = (marker: string, caption: DemoCaption) => cards.get(marker)!(caption);
   const expand = (html: string) => html.replace(/<div data-viste-demo="\d+"><\/div>/g, (marker) => embedded.get(marker) ?? marker);
   return { source, link, html, expand, layout, renderCard };
 }

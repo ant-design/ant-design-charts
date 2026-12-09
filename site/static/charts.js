@@ -31,32 +31,38 @@ function enableCopy(button, readSource, handleError) {
 
 for (const panel of document.querySelectorAll('[data-demo-editor]')) {
   const mount = panel.closest('.live-demo').querySelector('[data-demo-mount]');
-  const edit = panel.querySelector('[data-demo-edit]');
+  const details = panel.closest('details');
+  const toolbar = details.previousElementSibling;
+  const toggle = toolbar.querySelector('[data-demo-toggle]');
+  const label = toggle.querySelector('span');
+  const expandLabel = label.textContent;
+  const edit = toolbar.querySelector('[data-demo-edit]');
   const pre = panel.querySelector(':scope > pre');
-  let readSource = () => pre.querySelector('code').textContent;
-  edit.hidden = false;
+  let editor;
+  const readSource = () => editor ? editor.state.doc.toString() : pre.querySelector('code').textContent;
+  details.querySelector('summary').hidden = true;
+  toolbar.hidden = false;
+  toggle.addEventListener('click', () => { details.open = !details.open; });
+  details.addEventListener('toggle', () => {
+    toggle.setAttribute('aria-expanded', String(details.open));
+    label.textContent = details.open ? toggle.dataset.collapseLabel : expandLabel;
+  });
   edit.addEventListener('click', async () => {
+    details.open = true;
     edit.disabled = true;
     try {
-      const { mountEditor } = await import('/assets/demo-editor.js');
-      readSource = mountEditor(panel, mount, pre, readSource());
-      edit.hidden = true;
+      if (!editor) {
+        const { mountEditor } = await import('/assets/demo-editor.js');
+        editor = mountEditor(panel, mount, pre, readSource());
+      }
+      editor.focus();
     } catch (error) {
       showDemoError(mount, error);
     } finally {
       edit.disabled = false;
     }
   });
-  enableCopy(panel.querySelector('[data-demo-copy]'), () => readSource(), (error) => showDemoError(mount, error));
-}
-
-for (const button of document.querySelectorAll('[data-copy-url]')) {
-  const url = button.dataset.copyUrl;
-  enableCopy(button, async () => {
-    const response = await fetch(url);
-    if (!response.ok) throw new Error('Source is unavailable.');
-    return response.text();
-  }, () => location.assign(url));
+  enableCopy(toolbar.querySelector('[data-demo-copy]'), readSource, (error) => showDemoError(mount, error));
 }
 
 for (const gallery of document.querySelectorAll('[data-component-gallery]')) {
