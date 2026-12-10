@@ -1,6 +1,6 @@
 import { javascript } from '@codemirror/lang-javascript';
 import { basicSetup, EditorView } from 'codemirror';
-import { runPreview, showDemoError } from '/demo-preview.js';
+import { runPreview, showDemoError } from '../demo-preview.js';
 
 export function mountEditor(panel, mount, pre, original, run) {
   let revision = 0;
@@ -13,8 +13,8 @@ export function mountEditor(panel, mount, pre, original, run) {
     showDemoError(mount);
     try {
       const [{ compileDemo }, { default: libraries }] = await Promise.all([
-        import('/assets/demo-compiler.js'),
-        import('/assets/demo-modules.js'),
+        import('./compile.ts'),
+        import('demo:modules'),
       ]);
       if (current !== revision) return;
       const evaluate = new Function('require', 'exports', 'module', 'document', compileDemo(source));

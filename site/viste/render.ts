@@ -1,3 +1,4 @@
+import { posix } from 'node:path';
 import { chartCatalogPath, exampleCategories, type Language } from '../content/index.ts';
 import { prepareDocument, type DemoLink } from '../documents.ts';
 import { renderGroupedGallery, type GalleryCard } from './gallery.ts';
@@ -26,7 +27,8 @@ export function renderPage(context: SiteContext, page: Page, galleryCards: Galle
   const { home } = locale;
   const root = base + localeRoot(locale);
   const href = (link: Link) => h(linkHref(context, locale, link));
-  const publicHref = (path: string) => h(siteHref(context, path));
+  const publicHref = (path: string) => h(path.startsWith('/') && !path.startsWith('//')
+    ? posix.relative(page.href, siteHref(context, path)) : path);
   const link = (item: Link, className = '', current = false) =>
     `<a href="${href(item)}"${className ? ` class="${className}"` : ''}${current ? ' aria-current="page"' : ''}>${h(item.label)}</a>`;
   const image = (item: Image, lazy = true) =>
@@ -204,7 +206,7 @@ ${demoLinks.length ? `<dialog class="demo-dialog" data-demo-dialog aria-label="$
   <form method="dialog"><button type="submit" autofocus title="${h(t.demoExitWide)} (Esc)" aria-label="${h(t.demoExitWide)}">&#215;</button></form>
   <div data-demo-dialog-body></div>
 </dialog>` : ''}
-<dialog class="search-dialog" data-search data-index="${h(root)}search.json">
+<dialog class="search-dialog" data-search data-index="${publicHref('/' + localeRoot(locale) + 'search.json')}">
   <form method="dialog"><button aria-label="${h(t.close)}">×</button></form>
   <label>${h(t.search)}<input type="search" data-search-input autofocus></label>
   <ul data-search-results></ul>

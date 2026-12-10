@@ -47,7 +47,7 @@ for (const panel of document.querySelectorAll('[data-demo-editor]')) {
   let editor;
   let loading;
   const readSource = () => editor?.readSource() ?? pre.querySelector('code').textContent;
-  const loadEditor = () => loading ??= import('/assets/demo-editor.js').then(({ mountEditor }) => {
+  const loadEditor = () => loading ??= import('./assets/demo-editor.js').then(({ mountEditor }) => {
     editor = mountEditor(panel, mount, pre, readSource(), run);
     return editor;
   }).catch((error) => {
