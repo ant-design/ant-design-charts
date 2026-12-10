@@ -1,0 +1,28 @@
+site/static/charts.js
+  s_cb845617856891::t_f7c44213f8b29b 50
+site/viste/render.ts
+  s_cb845617856891::t_f7c44213f8b29b 1,30-31,209
+site/demos.ts
+  s_cb845617856891::t_f7c44213f8b29b 71,137-138
+site/workbench/editor.js
+  s_cb845617856891::t_f7c44213f8b29b 3,16-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d641d6260417b5af4641338497df2c594b93d53f",
+  "prompts": {},
+  "sessions": {
+    "s_cb845617856891": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25de0-8b4e-72d1-b629-63908b01e63e",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "lxfu1 <954055752@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_f7c44213f8b29b": 2
+  }
+}
