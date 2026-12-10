@@ -11,14 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    env:
-      PAGES_ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      contents: write
     steps:
       - uses: actions/checkout@v6
         with:
@@ -31,11 +24,9 @@ jobs:
           version: 11.1.3
       - run: pnpm install --no-frozen-lockfile --ignore-scripts
       - run: pnpm build:site
-      - uses: actions/upload-pages-artifact@v4
+      - name: Push to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          name: ${{ env.PAGES_ARTIFACT_NAME }}
-          path: site/dist
-      - uses: actions/deploy-pages@v5
-        id: deployment
-        with:
-          artifact_name: ${{ env.PAGES_ARTIFACT_NAME }}
+          github_token: ${{ github.token }}
+          publish_branch: gh-pages
+          publish_dir: site/dist
