@@ -68,7 +68,7 @@ export function renderDemo(input: DemoInput, title: string, labels: Labels, page
     <pre tabindex="0"><code class="language-${h(extension)}">${h(code)}</code></pre>
   </div>`;
   const stage = `<div class="demo-stage">
-    <div class="demo-preview" data-demo-mount data-demo-module="/assets/${id}.js" aria-label="${h(title || labels.preview)}"></div>
+    <div class="demo-preview" data-demo-mount data-demo-module="./assets/${id}.js" aria-label="${h(title || labels.preview)}"></div>
     <pre class="demo-error" data-demo-error role="alert" hidden></pre>
   </div>`;
   const heading = caption?.heading?.(title || undefined) || (title ? (card ? `<h3>${h(title)}</h3>` : `<h2>${h(title)}</h2>`) : '');
@@ -134,7 +134,8 @@ export async function buildPreviews(files: Map<string, string>, redirect: (href:
       'demo-modules': 'demo:modules',
     },
     outdir: 'assets',
-    external: ['/assets/*', '/demo-preview.js'],
+    // The preview runtime is copied to the site root and shared with charts.js.
+    external: ['./demo-preview.js'],
     bundle: true,
     splitting: true,
     format: 'esm',
