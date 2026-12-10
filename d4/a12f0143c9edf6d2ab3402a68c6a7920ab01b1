@@ -1,0 +1,19 @@
+.github/workflows/deploy.yml
+  s_f4a806a67a4a9e::t_e92876c24cb165 14,27-28,30-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d4a12f0143c9edf6d2ab3402a68c6a7920ab01b1",
+  "prompts": {},
+  "sessions": {
+    "s_f4a806a67a4a9e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25e08-c5d1-7d80-b793-8aa5a1c3da8d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  }
+}
