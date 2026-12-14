@@ -353,7 +353,7 @@ createRoot(document.getElementById(&#39;container&#39;)).render(&lt;Demo /&gt;);
 <tbody><tr>
 <td><code>map</code></td>
 <td>Basemap and initial camera. See <a href="#basemap-and-instance">Basemap and instance</a>.</td>
-<td><code>StandaloneBasemap</code> | <code>ExternalBasemap</code></td>
+<td><code>AMapBasemap</code> | <code>StandaloneBasemap</code> | <code>ExternalBasemap</code></td>
 <td>AMap</td>
 </tr>
 <tr>
@@ -407,7 +407,9 @@ createRoot(document.getElementById(&#39;container&#39;)).render(&lt;Demo /&gt;);
 </tbody></table>
 </div>
 <h2 id="basemap-and-instance">Basemap and instance<a class="heading-anchor" href="#basemap-and-instance" aria-label="Basemap and instance">#</a></h2>
-<p>When <code>map</code> is omitted, the component loads the AMap basemap with the built-in browser demo key. AMap uses GCJ-02 coordinates. Pass <code>map={{ type: &#39;none&#39; }}</code> for L7&#39;s standalone view, or use a <code>{ create(container) }</code> factory for another basemap or your own AMap key.</p>
+<p>When <code>map</code> is omitted, the component loads the AMap basemap with the built-in browser demo key. Pass <code>map={{ type: &#39;amap&#39;, token: &#39;YOUR_AMAP_KEY&#39; }}</code> to use your own AMap Web JS API key. Set <code>window._AMapSecurityConfig</code> before the SDK first loads if required; use <code>serviceHost</code> with a backend proxy in production. The SDK is shared across the page, so remounting the component does not switch the key of an already loaded SDK.</p>
+<p><code>AMapBasemap</code> extends <code>AMap.MapOptions</code>. Except for <code>type</code> and <code>token</code>, options such as <code>center</code>, <code>zoom</code>, <code>pitch</code>, and <code>mapStyle</code> are passed to the AMap constructor on mount. For example, use <code>map={{ type: &#39;amap&#39;, token: &#39;YOUR_AMAP_KEY&#39;, center: [120.1551, 30.2741], zoom: 14 }}</code>.</p>
+<p>AMap uses GCJ-02 coordinates. Pass <code>map={{ type: &#39;none&#39; }}</code> for L7&#39;s standalone view, or use a <code>{ create(container) }</code> factory for another basemap.</p>
 <p>The factory can return <code>{ instance, destroy }</code> asynchronously. When the component unmounts, it releases L7 and then calls <code>destroy</code> to release the basemap. The basemap and initial camera are read on mount. Pass a new React <code>key</code> to switch basemaps.</p>
 <p><a href="/en/components/maps/map/#example-dot-map-table">Dot Map examples</a></p>
 </article>
