@@ -5,6 +5,7 @@
   "repository": "https://github.com/ant-design/ant-design-charts.git",
   "license": "MIT",
   "main": "lib/index.js",
+  "unpkg": "dist/maps.min.js",
   "module": "es/index.js",
   "types": "es/index.d.ts",
   "exports": {
@@ -15,17 +16,19 @@
     },
     "./package.json": "./package.json"
   },
-  "files": ["lib", "es"],
+  "files": ["lib", "es", "dist"],
   "sideEffects": false,
   "scripts": {
-    "build": "pnpm run build:lib",
+    "build": "run-s build:lib dist",
     "build:lib": "run-p lib:*",
+    "dist": "rimraf dist && node ../../scripts/build-umd.cjs maps Maps",
     "lib:cjs": "rimraf lib && tsc -p tsconfig.json --module commonjs --outDir lib",
     "lib:es": "rimraf es && tsc -p tsconfig.json --module ESNext --outDir es",
     "lint": "eslint --ext .ts,.tsx ./src",
     "prepublishOnly": "pnpm run build"
   },
   "dependencies": {
+    "@amap/amap-jsapi-types": "^0.0.15",
     "@ant-design/charts-util": "workspace:*",
     "@antv/l7": "3.0.0-alpha.1",
     "lodash": "^4.17.21"

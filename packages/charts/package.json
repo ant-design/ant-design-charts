@@ -22,7 +22,7 @@
   "scripts": {
     "build": "run-s clean lib dist",
     "clean": "rimraf lib es dist",
-    "dist": "webpack --config webpack.config.js --mode production",
+    "dist": "node ../../scripts/build-umd.cjs charts Charts",
     "lib": "run-p lib:*",
     "lib:cjs": "tsc -p tsconfig.json --target ES5 --module commonjs --outDir lib",
     "lib:es": "tsc -p tsconfig.json --target ES5 --module ESNext --outDir es",

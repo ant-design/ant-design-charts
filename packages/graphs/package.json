@@ -34,7 +34,7 @@
     "build": "run-p build:*",
     "build:esm": "rimraf ./es && tsc --module ESNext --outDir es -p tsconfig.prod.json",
     "build:lib": "rimraf ./lib && tsc --module commonjs --outDir lib -p tsconfig.prod.json",
-    "build:umd": "rimraf ./dist && webpack --config webpack.config.js --mode production",
+    "build:umd": "rimraf ./dist && node ../../scripts/build-umd.cjs graphs Graphs",
     "clean": "rimraf lib es dist",
     "dev": "vite",
     "lint": "eslint --cache --ext .js,.jsx,.ts,.tsx  --fix --format=pretty ./src && npm run lint:prettier",
@@ -56,9 +56,7 @@
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "antd": "^5.24.3",
-    "react-router-dom": "^6.30.0",
-    "tsconfig-paths-webpack-plugin": "^4.2.0",
-    "vite": "^5.4.14"
+    "react-router-dom": "^6.30.0"
   },
   "peerDependencies": {
     "react": ">=16.8.4",

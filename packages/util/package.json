@@ -10,20 +10,17 @@
     "url": "git+https://github.com/ant-design/ant-design-charts.git"
   },
   "main": "lib/index.js",
-  "unpkg": "dist/plots.min.js",
   "module": "es/index.js",
   "types": "es/index.d.ts",
   "files": [
     "/lib",
-    "/es",
-    "/dist"
+    "/es"
   ],
   "scripts": {
     "start": "pnpm lib:es --w",
-    "build": "run-s clean lib dist",
+    "build": "pnpm run build:lib",
     "build:lib": "run-s clean lib",
     "clean": "rimraf lib es dist",
-    "dist": "webpack --config webpack.config.js --mode production",
     "lib": "run-p lib:*",
     "lib:cjs": "tsc -p tsconfig.prod.json --target ES5 --module commonjs --outDir lib",
     "lib:es": "tsc -p tsconfig.prod.json --target ES5 --module ESNext --outDir es",

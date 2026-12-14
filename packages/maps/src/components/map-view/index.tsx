@@ -1,5 +1,5 @@
 import { ChartLoading } from '@ant-design/charts-util';
-import type { Map as L7Map, MapInput } from '@antv/l7';
+import { Map as L7Map, type MapInput } from '@antv/l7';
 import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { defaultBasemap } from '../../core/basemaps/amap';
 import { syncLayers } from '../../core/layers';
@@ -55,10 +55,11 @@ export const MapView = forwardRef<MapRef, MapViewConfig>(function MapView(
     };
 
     const initialize = async () => {
-      const { Map } = await import('@antv/l7');
-      if (disposed) return;
-
-      const basemap = initialBasemap.current;
+      const config = initialBasemap.current;
+      const basemap =
+        'type' in config && config.type === 'amap'
+          ? { create: (container: HTMLElement) => defaultBasemap.create(container, config) }
+          : config;
       let input: MapInput;
       if ('create' in basemap) {
         managedBasemap = await basemap.create(container);
@@ -72,7 +73,7 @@ export const MapView = forwardRef<MapRef, MapViewConfig>(function MapView(
         input = basemap;
       }
 
-      currentMap = new Map({ container, map: input });
+      currentMap = new L7Map({ container, map: input });
       await currentMap.ready;
       if (disposed) return;
 

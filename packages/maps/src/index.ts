@@ -1,2 +1,2 @@
 export * from './components';
-export type { ExternalBasemap, ManagedBasemap } from './types';
+export type { AMapBasemap, ExternalBasemap, ManagedBasemap } from './types';
