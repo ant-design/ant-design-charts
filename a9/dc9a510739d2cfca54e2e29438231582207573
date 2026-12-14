@@ -1,0 +1,45 @@
+vitest.config.mts
+  s_55face472b1cc4::t_b7899c673c644b 21
+tests/build.spec.ts
+  s_55face472b1cc4::t_70b56366b4331c 18-80
+  s_55face472b1cc4::t_40e9e986f69a26 1-17,81-84
+packages/graphs/package.json
+  s_55face472b1cc4::t_b7899c673c644b 37,59
+packages/util/package.json
+  s_55face472b1cc4::t_b7899c673c644b 13,26
+.github/workflows/build.yml
+  s_55face472b1cc4::t_b7899c673c644b 28-29
+packages/charts/package.json
+  s_55face472b1cc4::t_b7899c673c644b 25
+package.json
+  s_55face472b1cc4::t_b7899c673c644b 18,33
+packages/maps/tsconfig.json
+  s_55face472b1cc4::t_b7899c673c644b 4-5
+packages/plots/package.json
+  s_55face472b1cc4::t_b7899c673c644b 22,27,52
+site/package.json
+  s_55face472b1cc4::t_b7899c673c644b 52
+packages/graphs/vite.config.mts
+  s_55face472b1cc4::t_d22b7b6bfb8b9e 1,13
+scripts/build-umd.cjs
+  s_55face472b1cc4::t_f21b18a4d19e81 1-2,4-12,14-20,22-25,33-35,39-41,44-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a9dc9a510739d2cfca54e2e29438231582207573",
+  "prompts": {},
+  "sessions": {
+    "s_55face472b1cc4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a272af-e6a3-7e80-9019-5d71cbd6d4ef",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_b7899c673c644b": 11
+  }
+}
