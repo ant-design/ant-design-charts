@@ -1,3 +1,9 @@
+## 2.6.8
+
+### Features
+
+- Export the L7-based `DotMap` from `@ant-design/charts` via `@ant-design/maps@2.0.0`.
+
 ## [2.6.7](https://github.com/ant-design/ant-design-charts/compare/2.6.6...2.6.7) (2025-12-23)
 
 

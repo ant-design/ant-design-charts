@@ -1,15 +1,5 @@
-import type { ContainerConfig } from '@ant-design/charts-util';
-import type { Map, StandaloneBasemap } from '@antv/l7';
-import type { ExternalBasemap, MapLayerConfig } from '../../types';
+import type { MapContainerConfig, MapLayerConfig } from '../../types';
 
-export interface MapViewConfig extends ContainerConfig {
-  /** Initial basemap and camera. Defaults to AMap. Supply a different React key to switch basemaps. */
-  map?: StandaloneBasemap | ExternalBasemap;
+export interface MapViewConfig extends MapContainerConfig {
   layers: readonly MapLayerConfig[];
-  /** Called once when the map and its initial layers are ready. */
-  onReady?: (map: Map) => void;
-}
-
-export interface MapViewRef {
-  getMap(): Map | null;
 }
