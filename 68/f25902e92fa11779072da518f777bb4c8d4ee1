@@ -1,0 +1,59 @@
+packages/maps/src/components/dot-map/index.tsx
+  s_55face472b1cc4::t_51678f12e78905 2-3,17,33,35
+packages/maps/src/components/index.ts
+  s_55face472b1cc4::t_51678f12e78905 1
+packages/charts/package.json
+  s_55face472b1cc4::t_51678f12e78905 4
+packages/maps/src/components/map-view/types.ts
+  s_55face472b1cc4::t_51678f12e78905 1,3
+packages/maps/src/index.ts
+  s_55face472b1cc4::t_51678f12e78905 2
+packages/maps/package.json
+  s_55face472b1cc4::t_51678f12e78905 3,11-18,45
+packages/charts/CHANGELOG.md
+  s_55face472b1cc4::t_51678f12e78905 1-6
+packages/maps/CHANGELOG.md
+  s_55face472b1cc4::t_51678f12e78905 1-5
+packages/maps/src/types.ts
+  s_55face472b1cc4::t_51678f12e78905 1-2,14-23
+  s_55face472b1cc4::t_54560288391d30 24
+packages/maps/tests/layers.test.ts
+  s_55face472b1cc4::t_51678f12e78905 3
+README.zh-CN.md
+  s_55face472b1cc4::t_51678f12e78905 34,77,79
+packages/maps/src/components/dot-map/types.ts
+  s_55face472b1cc4::t_51678f12e78905 1,3,6-7
+packages/maps/tests/public-api.test.ts
+  s_55face472b1cc4::t_51678f12e78905 1-7
+site/content/index.ts
+  s_55face472b1cc4::t_51678f12e78905 86,198
+.github/workflows/publish.yml
+  s_55face472b1cc4::t_51678f12e78905 1,3-8,13,18,20,43,49-61
+packages/maps/src/components/map-view/index.tsx
+  s_55face472b1cc4::t_51678f12e78905 6-7,16
+site/docs/components/maps/map.en.md
+  s_55face472b1cc4::t_51678f12e78905 8,54,60,74
+README.md
+  s_55face472b1cc4::t_51678f12e78905 34,77,79
+site/docs/components/maps/map.zh.md
+  s_55face472b1cc4::t_51678f12e78905 8,54,60,74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "68f25902e92fa11779072da518f777bb4c8d4ee1",
+  "prompts": {},
+  "sessions": {
+    "s_55face472b1cc4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a272af-e6a3-7e80-9019-5d71cbd6d4ef",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_51678f12e78905": 26
+  }
+}
