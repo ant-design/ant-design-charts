@@ -31,7 +31,7 @@
       <a href="https://ant-design-charts.antgroup.com/en/components/graphs/mind-map/"><img src="./site/static/brand/relations.webp" width="100%" alt="Mind map with branches on both sides of a central topic" /></a>
     </td>
     <td align="center">
-      <a href="./site/examples/maps/map-view/demo/delivery-layers.js"><img src="./site/static/brand/map-layers-readme.svg" width="100%" alt="Map of West Lake with a boat route and piers" /></a>
+      <a href="https://ant-design-charts.antgroup.com/en/components/maps/map/"><img src="./site/static/brand/map-amap.webp" width="100%" alt="Dot map of West Lake landmarks" /></a>
     </td>
   </tr>
 </table>
@@ -74,9 +74,9 @@ Upgrading an existing project? See the [migration guide](https://ant-design-char
 | --- | --- | --- |
 | [`@ant-design/plots`](./packages/plots/) | [G2](https://github.com/antvis/G2) | Line, column, pie, scatter, and other statistical charts |
 | [`@ant-design/graphs`](./packages/graphs/) | [G6](https://github.com/antvis/G6) | Network graphs, flow diagrams, mind maps, and organization charts |
-| [`@ant-design/maps`](./packages/maps/) | [L7](https://github.com/antvis/L7) | `DotMap` for point data and `MapView` for multiple layers |
+| [`@ant-design/maps`](./packages/maps/) | [L7](https://github.com/antvis/L7) | `DotMap` for point data |
 
-The L7-based map components are available in this repository for preview and are not included in the stable `@ant-design/charts` release. See the [map guide](./site/docs/components/maps/map.en.md) for their API.
+`DotMap` is available in `@ant-design/charts` starting with version `2.6.8`. See the [map guide](./site/docs/components/maps/map.en.md) for its API.
 
 ## Development
 

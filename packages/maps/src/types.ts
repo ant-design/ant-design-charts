@@ -1,4 +1,5 @@
-import type { BasemapInstance, DataInput, LayerConfig, PointLayerConfig } from '@antv/l7';
+import type { ContainerConfig } from '@ant-design/charts-util';
+import type { BasemapInstance, DataInput, LayerConfig, Map, PointLayerConfig, StandaloneBasemap } from '@antv/l7';
 
 export interface ExternalBasemap {
   /** Creates an SDK instance in the supplied element. The map component calls destroy on unmount. */
@@ -8,6 +9,17 @@ export interface ExternalBasemap {
 export interface ManagedBasemap {
   instance: BasemapInstance;
   destroy(): void;
+}
+
+export interface MapContainerConfig extends ContainerConfig {
+  /** Initial basemap and camera. Defaults to AMap. Supply a different React key to switch basemaps. */
+  map?: StandaloneBasemap | ExternalBasemap;
+  /** Called once when the map and its initial layers are ready. */
+  onReady?: (map: Map) => void;
+}
+
+export interface MapRef {
+  getMap(): Map | null;
 }
 
 export type PointData<Row extends object = object, Field extends string = string> =

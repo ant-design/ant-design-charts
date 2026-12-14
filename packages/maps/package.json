@@ -1,6 +1,6 @@
 {
   "name": "@ant-design/maps",
-  "version": "2.0.0-alpha.0",
+  "version": "2.0.0",
   "description": "React geospatial components powered by AntV L7",
   "repository": "https://github.com/ant-design/ant-design-charts.git",
   "license": "MIT",
@@ -8,6 +8,14 @@
   "unpkg": "dist/maps.min.js",
   "module": "es/index.js",
   "types": "es/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./es/index.d.ts",
+      "module": "./es/index.js",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
   "files": ["lib", "es", "dist"],
   "sideEffects": false,
   "scripts": {
@@ -34,7 +42,6 @@
     "@types/react-dom": "^18.3.1"
   },
   "publishConfig": {
-    "access": "public",
-    "tag": "alpha"
+    "access": "public"
   }
 }

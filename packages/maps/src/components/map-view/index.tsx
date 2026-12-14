@@ -3,8 +3,8 @@ import { Map as L7Map, type MapInput } from '@antv/l7';
 import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { defaultBasemap } from '../../core/basemaps/amap';
 import { syncLayers } from '../../core/layers';
-import type { ManagedBasemap } from '../../types';
-import type { MapViewConfig, MapViewRef } from './types';
+import type { ManagedBasemap, MapRef } from '../../types';
+import type { MapViewConfig } from './types';
 
 interface MapRuntime {
   map: L7Map;
@@ -13,7 +13,7 @@ interface MapRuntime {
   notified: boolean;
 }
 
-export const MapView = forwardRef<MapViewRef, MapViewConfig>(function MapView(
+export const MapView = forwardRef<MapRef, MapViewConfig>(function MapView(
   { map, layers, onReady, containerStyle, containerAttributes, className, loading, loadingTemplate, errorTemplate },
   ref,
 ) {
@@ -131,5 +131,3 @@ export const MapView = forwardRef<MapViewRef, MapViewConfig>(function MapView(
     </div>
   );
 });
-
-export type { MapViewConfig, MapViewRef } from './types';
