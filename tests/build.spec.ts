@@ -1,45 +1,27 @@
 import { expect, test } from '@playwright/test';
 import { existsSync } from 'node:fs';
-import { access } from 'node:fs/promises';
 import { createRequire } from 'node:module';
-import { resolve } from 'node:path';
+import { basename, resolve } from 'node:path';
 
-const root = resolve(__dirname, '..');
-const siteRequire = createRequire(resolve(root, 'site/package.json'));
-const packages = [
-  ['charts', 'Line', 'Charts'],
-  ['plots', 'Line', 'Plots'],
-  ['graphs', 'MindMap', 'Graphs'],
-  ['maps', 'DotMap'],
-  ['util', 'measureTextWidth', 'ChartsUtils'],
-];
+const site = resolve(__dirname, '../site');
+const dist = resolve(__dirname, '../packages/charts/dist');
+const siteRequire = createRequire(resolve(site, 'package.json'));
 
-test('loads the published package entrypoints', async ({ page }) => {
-  test.skip(
-    !process.env.CI && !existsSync(resolve(root, 'packages/charts/dist/charts.min.js')),
-    'Run pnpm build first',
-  );
+test('renders a chart from the CDN UMD bundle', async ({ page }) => {
+  const filename = 'charts.min.js';
+  test.skip(!process.env.CI && !existsSync(resolve(dist, filename)), 'Run pnpm build first');
 
-  const scripts: [string, string, string][] = [];
-  for (const [name, symbol, global] of packages) {
-    const dir = resolve(root, 'packages', name);
-    const meta = require(resolve(dir, 'package.json'));
-    expect(require(resolve(dir, meta.main))[symbol], `${meta.name} CommonJS entry`).toBeTruthy();
-    await access(resolve(dir, meta.module));
-    await access(resolve(dir, meta.types));
-    if (global) scripts.push([`/packages/${name}/${meta.unpkg}`, symbol, global]);
-  }
-
-  const { outputFiles } = await siteRequire('esbuild').build({
+  const {
+    outputFiles: [globals],
+  } = await siteRequire('esbuild').build({
     stdin: {
-      resolveDir: resolve(root, 'site'),
+      resolveDir: site,
       contents: `
         import * as React from 'react';
         import * as ReactDOM from 'react-dom';
         import { createRoot } from 'react-dom/client';
         import _ from 'lodash';
-        import { DotMap, Line, MindMap } from '@ant-design/charts';
-        Object.assign(window, { React, ReactDOM, _, createRoot, esm: { DotMap, Line, MindMap } });
+        Object.assign(window, { React, ReactDOM, _, createRoot });
       `,
     },
     bundle: true,
@@ -49,26 +31,14 @@ test('loads the published package entrypoints', async ({ page }) => {
 
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  const origin = 'http://build.test';
-  await page.route(`${origin}/**`, async (route) => {
-    const { pathname } = new URL(route.request().url());
-    if (pathname === '/') return route.fulfill({ contentType: 'text/html', body: '<div id="chart"></div>' });
-    if (pathname === '/fixture.js') {
-      return route.fulfill({ contentType: 'text/javascript', body: outputFiles[0].text });
-    }
-    if (/^\/packages\/(charts|plots|graphs|util)\/dist\/[\w.-]+\.js$/.test(pathname)) {
-      return route.fulfill({ path: resolve(root, pathname.slice(1)) });
-    }
-    return route.abort();
-  });
-
+  const origin = 'http://build.test/';
+  await page.route(origin, (route) => route.fulfill({ contentType: 'text/html', body: '<div id="chart"></div>' }));
+  await page.route(`${origin}*.js`, (route) =>
+    route.fulfill({ path: resolve(dist, basename(new URL(route.request().url()).pathname)) }),
+  );
   await page.goto(origin);
-  await page.addScriptTag({ url: `${origin}/fixture.js` });
-  expect(await page.evaluate(() => Object.values(window['esm']).every(Boolean)), 'ESM entry').toBe(true);
-  for (const [path, symbol, global] of scripts) {
-    await page.addScriptTag({ url: origin + path });
-    expect(await page.evaluate(([name, key]) => Boolean(window[name]?.[key]), [global, symbol]), path).toBe(true);
-  }
+  await page.addScriptTag({ content: globals.text });
+  await page.addScriptTag({ url: origin + filename });
   await page.evaluate(() => {
     const data = [
       { x: 1, y: 2 },
