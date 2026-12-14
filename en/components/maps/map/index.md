@@ -1,6 +1,6 @@
 # DotMap
 
-The map components in `@ant-design/charts` use L7 3 and require WebGL 2. `DotMap` creates a single point layer. `MapView` renders the layers you declare. Both use the same basemap configuration.
+`DotMap` in `@ant-design/charts` uses L7 3 to render points on a map and requires WebGL 2.
 
 ```tsx
 import { DotMap } from '@ant-design/charts';
@@ -160,113 +160,6 @@ createRoot(document.getElementById('container')).render(<Demo />);
 
 
 
-
-
-**West Lake boat route**
-
-Overlay a sightseeing area, an illustrative route, and piers. Toggle the route layer to compare views.
-
-```playground
-import { MapView } from '@ant-design/charts';
-import { useState } from 'react';
-import { createRoot } from 'react-dom/client';
-
-// West Lake piers and an illustrative sightseeing route, in GCJ-02.
-const piers = [
-  { lng: 120.136071, lat: 30.25084 }, // 跨虹桥码头
-  { lng: 120.143674, lat: 30.238665 }, // 三潭印月码头
-  { lng: 120.142795, lat: 30.231918 }, // 花港码头
-];
-
-function collection(geometry) {
-  return { type: 'FeatureCollection', features: [{ type: 'Feature', geometry }] };
-}
-
-const area = {
-  id: 'area',
-  type: 'polygon',
-  data: collection({
-    type: 'Polygon',
-    coordinates: [
-      [
-        [120.136, 30.251],
-        [120.145, 30.251],
-        [120.153, 30.247],
-        [120.15, 30.238],
-        [120.144, 30.232],
-        [120.14, 30.234],
-        [120.137, 30.243],
-        [120.136, 30.251],
-      ],
-    ],
-  }),
-  getFillColor: '#43b9bb',
-  opacity: 0.22,
-  zIndex: 0,
-};
-
-const route = {
-  id: 'route',
-  type: 'line',
-  data: collection({
-    type: 'LineString',
-    coordinates: [
-      [piers[0].lng, piers[0].lat],
-      [120.139, 30.248],
-      [120.143, 30.244],
-      [piers[1].lng, piers[1].lat],
-      [120.144, 30.235],
-      [piers[2].lng, piers[2].lat],
-    ],
-  }),
-  getColor: '#087f8c',
-  getWidth: 4,
-  zIndex: 1,
-};
-
-const points = {
-  id: 'piers',
-  type: 'point',
-  data: piers,
-  longitudeField: 'lng',
-  latitudeField: 'lat',
-  getFillColor: '#ee8b34',
-  getRadius: 7,
-  zIndex: 2,
-};
-const zh = document.documentElement.lang.startsWith('zh');
-
-function Demo() {
-  const [showRoute, setShowRoute] = useState(true);
-
-  return (
-    <div style={{ height: '100%', display: 'grid', gridTemplateRows: 'minmax(0, 1fr) auto', gap: 8 }}>
-      <MapView
-        layers={showRoute ? [area, route, points] : [area, points]}
-        onReady={(map) =>
-          map.fitBounds(
-            [
-              [120.129, 30.226],
-              [120.159, 30.258],
-            ],
-            { padding: 20 },
-          )
-        }
-        containerStyle={{ height: '100%' }}
-      />
-      <label style={{ fontSize: 13, justifySelf: 'start' }}>
-        <input type="checkbox" checked={showRoute} onChange={(event) => setShowRoute(event.target.checked)} />{' '}
-        {zh ? '显示游船路线' : 'Show boat route'}
-      </label>
-    </div>
-  );
-}
-
-createRoot(document.getElementById('container')).render(<Demo />);
-```
-
-
-
 ## API
 
 ### DotMap
@@ -289,21 +182,13 @@ createRoot(document.getElementById('container')).render(<Demo />);
 
 `AccessorValue<T>` accepts a constant, `({ properties, index }) => T`, or `{ field, scale?, fallback? }`. For example, `getRadius={{ field: 'population', scale: { type: 'sqrt', range: [4, 15] } }}` maps population to radius. `ColorValue` accepts a hex string or `[r, g, b, a]` with components from 0 to 1.
 
-### MapView
-
-| Property | Description | Type | Default |
-| --- | --- | --- | --- |
-| `layers` | Layer configurations synchronized by `id`. See [Multiple layers](#multiple-layers) for point, line, and polygon options. | `readonly MapLayerConfig[]` | Required |
-
-### Shared options
-
-These properties apply to `DotMap` and `MapView`.
+### Map and container options
 
 | Property | Description | Type | Default |
 | --- | --- | --- | --- |
 | `map` | Basemap and initial camera. See [Basemap and instance](#basemap-and-instance). | `StandaloneBasemap` \| `ExternalBasemap` | AMap |
 | `onReady` | Runs once when the map and initial layers are ready. Use it to set the camera. | `(map: Map) => void` | - |
-| `ref` | Access the L7 instance through `ref.current.getMap()`. Returns `null` before initialization. | `React.Ref<MapViewRef>` | - |
+| `ref` | Access the L7 instance through `ref.current.getMap()`. Returns `null` before initialization. | `React.Ref<DotMapRef>` | - |
 | `containerStyle` | CSS styles for the outer container. | `React.CSSProperties` | Height of `400px` |
 | `containerAttributes` | HTML attributes for the outer container, such as `aria-label`. | `Record<string, any>` | - |
 | `className` | CSS class name for the outer container. | `string` | - |
@@ -311,20 +196,10 @@ These properties apply to `DotMap` and `MapView`.
 | `loadingTemplate` | Custom loading content. | `React.ReactElement` | Built-in spinner |
 | `errorTemplate` | Custom content for initialization or layer errors. | `(error: Error) => React.ReactNode` | Error message |
 
-## Multiple layers
-
-Pass L7 layer configurations to `MapView` through `layers`. Each layer needs a unique `id` and a layer `type`. Point layers also accept tabular data. `MapView` synchronizes layers by ID. Set `zIndex` to control stacking. Updating layers keeps the map instance and current camera.
-
-| Layer `type` | Common options |
-| --- | --- |
-| `point` | Use `longitudeField` and `latitudeField` for coordinate rows. Supports `DotMap` layer options such as `getRadius` and `getFillColor`. |
-| `line` | Pass line data and set its width and color with `getWidth` and `getColor`. |
-| `polygon` | Pass polygon data and set its fill and transparency with `getFillColor` and `opacity`. |
-
 ## Basemap and instance
 
 When `map` is omitted, the component loads the AMap basemap with the built-in browser demo key. AMap uses GCJ-02 coordinates. Pass `map={{ type: 'none' }}` for L7's standalone view, or use a `{ create(container) }` factory for another basemap or your own AMap key.
 
 The factory can return `{ instance, destroy }` asynchronously. When the component unmounts, it releases L7 and then calls `destroy` to release the basemap. The basemap and initial camera are read on mount. Pass a new React `key` to switch basemaps.
 
-[Dot Map examples](/en/examples/maps/dot-map) · [Layered Map examples](/en/examples/maps/map-view)
+[Dot Map examples](/en/examples/maps/dot-map)

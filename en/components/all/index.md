@@ -403,7 +403,6 @@ Explore 28 statistical chart types, 8 relation graph types, and 1 map type.
 
 - [Population bubbles from the 2020 census](</en/components/maps/map/#example-dot-map-table>)
 - [West Lake landmarks](</en/components/maps/map/#example-dot-map-amap>)
-- [West Lake boat route](</en/components/maps/map/#example-map-view-delivery-layers>)
 
 ## Advanced interactions
 

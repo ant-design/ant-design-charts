@@ -1,6 +1,6 @@
 # DotMap 点地图
 
-`@ant-design/charts` 的地图组件基于 L7 3，需要浏览器支持 WebGL 2。`DotMap` 创建单个散点图层，`MapView` 渲染由 `layers` 声明的图层。两者可以使用同一套底图配置。
+`@ant-design/charts` 的 `DotMap` 基于 L7 3 在地图上绘制散点，需要浏览器支持 WebGL 2。
 
 ```tsx
 import { DotMap } from '@ant-design/charts';
@@ -160,113 +160,6 @@ createRoot(document.getElementById('container')).render(<Demo />);
 
 
 
-
-
-**西湖游船示意图**
-
-叠加游览水域、示意航线和码头，可开关航线图层。
-
-```playground
-import { MapView } from '@ant-design/charts';
-import { useState } from 'react';
-import { createRoot } from 'react-dom/client';
-
-// West Lake piers and an illustrative sightseeing route, in GCJ-02.
-const piers = [
-  { lng: 120.136071, lat: 30.25084 }, // 跨虹桥码头
-  { lng: 120.143674, lat: 30.238665 }, // 三潭印月码头
-  { lng: 120.142795, lat: 30.231918 }, // 花港码头
-];
-
-function collection(geometry) {
-  return { type: 'FeatureCollection', features: [{ type: 'Feature', geometry }] };
-}
-
-const area = {
-  id: 'area',
-  type: 'polygon',
-  data: collection({
-    type: 'Polygon',
-    coordinates: [
-      [
-        [120.136, 30.251],
-        [120.145, 30.251],
-        [120.153, 30.247],
-        [120.15, 30.238],
-        [120.144, 30.232],
-        [120.14, 30.234],
-        [120.137, 30.243],
-        [120.136, 30.251],
-      ],
-    ],
-  }),
-  getFillColor: '#43b9bb',
-  opacity: 0.22,
-  zIndex: 0,
-};
-
-const route = {
-  id: 'route',
-  type: 'line',
-  data: collection({
-    type: 'LineString',
-    coordinates: [
-      [piers[0].lng, piers[0].lat],
-      [120.139, 30.248],
-      [120.143, 30.244],
-      [piers[1].lng, piers[1].lat],
-      [120.144, 30.235],
-      [piers[2].lng, piers[2].lat],
-    ],
-  }),
-  getColor: '#087f8c',
-  getWidth: 4,
-  zIndex: 1,
-};
-
-const points = {
-  id: 'piers',
-  type: 'point',
-  data: piers,
-  longitudeField: 'lng',
-  latitudeField: 'lat',
-  getFillColor: '#ee8b34',
-  getRadius: 7,
-  zIndex: 2,
-};
-const zh = document.documentElement.lang.startsWith('zh');
-
-function Demo() {
-  const [showRoute, setShowRoute] = useState(true);
-
-  return (
-    <div style={{ height: '100%', display: 'grid', gridTemplateRows: 'minmax(0, 1fr) auto', gap: 8 }}>
-      <MapView
-        layers={showRoute ? [area, route, points] : [area, points]}
-        onReady={(map) =>
-          map.fitBounds(
-            [
-              [120.129, 30.226],
-              [120.159, 30.258],
-            ],
-            { padding: 20 },
-          )
-        }
-        containerStyle={{ height: '100%' }}
-      />
-      <label style={{ fontSize: 13, justifySelf: 'start' }}>
-        <input type="checkbox" checked={showRoute} onChange={(event) => setShowRoute(event.target.checked)} />{' '}
-        {zh ? '显示游船路线' : 'Show boat route'}
-      </label>
-    </div>
-  );
-}
-
-createRoot(document.getElementById('container')).render(<Demo />);
-```
-
-
-
 ## 配置项
 
 ### DotMap
@@ -289,21 +182,13 @@ createRoot(document.getElementById('container')).render(<Demo />);
 
 `AccessorValue<T>` 支持常量、`({ properties, index }) => T` 和 `{ field, scale?, fallback? }`。例如 `getRadius={{ field: 'population', scale: { type: 'sqrt', range: [4, 15] } }}` 可按人口映射半径。`ColorValue` 可使用十六进制字符串或分量为 0 到 1 的 `[r, g, b, a]`。
 
-### MapView
-
-| 属性 | 说明 | 类型 | 默认值 |
-| --- | --- | --- | --- |
-| `layers` | 按 `id` 同步的图层配置列表。点、线、面配置见[多图层](#多图层)。 | `readonly MapLayerConfig[]` | 必填 |
-
-### 通用配置
-
-以下属性适用于 `DotMap` 和 `MapView`。
+### 地图与容器配置
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | `map` | 底图与初始视角配置。参见[底图和实例](#底图和实例)。 | `StandaloneBasemap` \| `ExternalBasemap` | 高德底图 |
 | `onReady` | 地图和初始图层就绪后调用一次，可用于设置视角。 | `(map: Map) => void` | - |
-| `ref` | 通过 `ref.current.getMap()` 获取 L7 实例。就绪前返回 `null`。 | `React.Ref<MapViewRef>` | - |
+| `ref` | 通过 `ref.current.getMap()` 获取 L7 实例。就绪前返回 `null`。 | `React.Ref<DotMapRef>` | - |
 | `containerStyle` | 外层容器的 CSS 样式。 | `React.CSSProperties` | 高度 `400px` |
 | `containerAttributes` | 传给外层容器的 HTML 属性，如 `aria-label`。 | `Record<string, any>` | - |
 | `className` | 外层容器的类名。 | `string` | - |
@@ -311,20 +196,10 @@ createRoot(document.getElementById('container')).render(<Demo />);
 | `loadingTemplate` | 自定义加载内容。 | `React.ReactElement` | 内置加载动画 |
 | `errorTemplate` | 自定义初始化或图层错误的展示内容。 | `(error: Error) => React.ReactNode` | 错误消息 |
 
-## 多图层
-
-`MapView` 的 `layers` 接收 L7 的图层配置。每个图层需要唯一的 `id` 和图层 `type`。`point` 图层也接受经纬度表格。组件按 ID 同步图层，使用 `zIndex` 控制叠放顺序。更新图层时保留地图实例和当前视角。
-
-| 图层 `type` | 常用配置 |
-| --- | --- |
-| `point` | 经纬度表格可传 `longitudeField` 和 `latitudeField`。支持 `getRadius`、`getFillColor` 等 `DotMap` 图层选项。 |
-| `line` | 使用线数据，通过 `getWidth` 和 `getColor` 设置线宽和颜色。 |
-| `polygon` | 使用面数据，通过 `getFillColor` 和 `opacity` 设置填充和透明度。 |
-
 ## 底图和实例
 
 省略 `map` 时，组件会用内置的浏览器示例 Key 加载高德底图。高德使用 GCJ-02 坐标。可以传 `map={{ type: 'none' }}` 启用 L7 无底图视图，也可以用 `{ create(container) }` 工厂接入其他底图或使用自己的高德 Key。
 
 工厂可以异步返回 `{ instance, destroy }`，组件卸载时先释放 L7，再调用 `destroy` 释放底图。底图和初始相机在挂载时读取。切换底图可以给组件传新的 React `key`。
 
-[散点地图示例](/examples/maps/dot-map) · [多图层地图示例](/examples/maps/map-view)
+[散点地图示例](/examples/maps/dot-map)

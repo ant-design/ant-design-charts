@@ -403,7 +403,6 @@
 
 - [七普人口气泡图](</components/maps/map/#example-dot-map-table>)
 - [西湖经典景点](</components/maps/map/#example-dot-map-amap>)
-- [西湖游船示意图](</components/maps/map/#example-map-view-delivery-layers>)
 
 ## 高级交互
 

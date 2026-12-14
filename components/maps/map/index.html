@@ -78,8 +78,8 @@
     </div>
     <h1>DotMap 点地图</h1>
     
-    <details class="inline-toc"><summary>本页目录</summary><nav aria-label="本页目录"><a href="#代码演示">代码演示</a><a href="#配置项">配置项</a><a href="#dotmap" class="nested">DotMap</a><a href="#mapview" class="nested">MapView</a><a href="#通用配置" class="nested">通用配置</a><a href="#多图层">多图层</a><a href="#底图和实例">底图和实例</a></nav></details>
-    <article class="prose"><p><code>@ant-design/charts</code> 的地图组件基于 L7 3，需要浏览器支持 WebGL 2。<code>DotMap</code> 创建单个散点图层，<code>MapView</code> 渲染由 <code>layers</code> 声明的图层。两者可以使用同一套底图配置。</p>
+    <details class="inline-toc"><summary>本页目录</summary><nav aria-label="本页目录"><a href="#代码演示">代码演示</a><a href="#配置项">配置项</a><a href="#dotmap" class="nested">DotMap</a><a href="#地图与容器配置" class="nested">地图与容器配置</a><a href="#底图和实例">底图和实例</a></nav></details>
+    <article class="prose"><p><code>@ant-design/charts</code> 的 <code>DotMap</code> 基于 L7 3 在地图上绘制散点，需要浏览器支持 WebGL 2。</p>
 <div class="docs-code">
   <div class="docs-code-toolbar"><span>tsx</span><button type="button" data-copy-code data-copied="已复制" hidden>复制</button></div>
   <pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { DotMap } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ant-design/charts'</span><span style="color:#24292E">;</span></span>
@@ -248,119 +248,6 @@ createRoot(document.getElementById(&#39;container&#39;)).render(&lt;Demo /&gt;);
 </code></pre>
   </div></details></div>
   </div>
-  </section><section class="live-demo demo-card" id="example-map-view-delivery-layers">
-    
-    <div class="demo-caption"><h3>西湖游船示意图</h3><p>叠加游览水域、示意航线和码头，可开关航线图层。</p></div>
-    <div class="demo-workbench">
-    <div class="demo-card-toolbar" hidden>
-      <button type="button" data-demo-copy data-copied="已复制" hidden>复制</button>
-      <button type="button" data-demo-run title="Ctrl / ⌘ + Enter">运行</button>
-      <button type="button" data-demo-wide aria-haspopup="dialog">宽屏</button>
-      <button type="button" data-demo-toggle aria-expanded="false" data-collapse-label="收起代码">查看代码</button>
-    </div>
-    <div class="demo-panes"><div class="demo-stage">
-    <div class="demo-preview" data-demo-mount data-demo-module="./assets/e316afb1e5f2f409.js" aria-label="西湖游船示意图"></div>
-    <pre class="demo-error" data-demo-error role="alert" hidden></pre>
-  </div><details class="demo-code"><summary>查看代码</summary><div class="docs-code demo-source" data-demo-editor data-editor-label="代码编辑器">
-    <pre tabindex="0"><code class="language-js">import { MapView } from &#39;@ant-design/charts&#39;;
-import { useState } from &#39;react&#39;;
-import { createRoot } from &#39;react-dom/client&#39;;
-
-// West Lake piers and an illustrative sightseeing route, in GCJ-02.
-const piers = [
-  { lng: 120.136071, lat: 30.25084 }, // 跨虹桥码头
-  { lng: 120.143674, lat: 30.238665 }, // 三潭印月码头
-  { lng: 120.142795, lat: 30.231918 }, // 花港码头
-];
-
-function collection(geometry) {
-  return { type: &#39;FeatureCollection&#39;, features: [{ type: &#39;Feature&#39;, geometry }] };
-}
-
-const area = {
-  id: &#39;area&#39;,
-  type: &#39;polygon&#39;,
-  data: collection({
-    type: &#39;Polygon&#39;,
-    coordinates: [
-      [
-        [120.136, 30.251],
-        [120.145, 30.251],
-        [120.153, 30.247],
-        [120.15, 30.238],
-        [120.144, 30.232],
-        [120.14, 30.234],
-        [120.137, 30.243],
-        [120.136, 30.251],
-      ],
-    ],
-  }),
-  getFillColor: &#39;#43b9bb&#39;,
-  opacity: 0.22,
-  zIndex: 0,
-};
-
-const route = {
-  id: &#39;route&#39;,
-  type: &#39;line&#39;,
-  data: collection({
-    type: &#39;LineString&#39;,
-    coordinates: [
-      [piers[0].lng, piers[0].lat],
-      [120.139, 30.248],
-      [120.143, 30.244],
-      [piers[1].lng, piers[1].lat],
-      [120.144, 30.235],
-      [piers[2].lng, piers[2].lat],
-    ],
-  }),
-  getColor: &#39;#087f8c&#39;,
-  getWidth: 4,
-  zIndex: 1,
-};
-
-const points = {
-  id: &#39;piers&#39;,
-  type: &#39;point&#39;,
-  data: piers,
-  longitudeField: &#39;lng&#39;,
-  latitudeField: &#39;lat&#39;,
-  getFillColor: &#39;#ee8b34&#39;,
-  getRadius: 7,
-  zIndex: 2,
-};
-const zh = document.documentElement.lang.startsWith(&#39;zh&#39;);
-
-function Demo() {
-  const [showRoute, setShowRoute] = useState(true);
-
-  return (
-    &lt;div style={{ height: &#39;100%&#39;, display: &#39;grid&#39;, gridTemplateRows: &#39;minmax(0, 1fr) auto&#39;, gap: 8 }}&gt;
-      &lt;MapView
-        layers={showRoute ? [area, route, points] : [area, points]}
-        onReady={(map) =&gt;
-          map.fitBounds(
-            [
-              [120.129, 30.226],
-              [120.159, 30.258],
-            ],
-            { padding: 20 },
-          )
-        }
-        containerStyle={{ height: &#39;100%&#39; }}
-      /&gt;
-      &lt;label style={{ fontSize: 13, justifySelf: &#39;start&#39; }}&gt;
-        &lt;input type=&quot;checkbox&quot; checked={showRoute} onChange={(event) =&gt; setShowRoute(event.target.checked)} /&gt;{&#39; &#39;}
-        {zh ? &#39;显示游船路线&#39; : &#39;Show boat route&#39;}
-      &lt;/label&gt;
-    &lt;/div&gt;
-  );
-}
-
-createRoot(document.getElementById(&#39;container&#39;)).render(&lt;Demo /&gt;);
-</code></pre>
-  </div></details></div>
-  </div>
   </section></div><h2 id="配置项">配置项<a class="heading-anchor" href="#配置项" aria-label="配置项">#</a></h2>
 <h3 id="dotmap">DotMap<a class="heading-anchor" href="#dotmap" aria-label="DotMap">#</a></h3>
 <div class="docs-table"><table>
@@ -453,26 +340,7 @@ createRoot(document.getElementById(&#39;container&#39;)).render(&lt;Demo /&gt;);
 </tbody></table>
 </div>
 <p><code>AccessorValue&lt;T&gt;</code> 支持常量、<code>({ properties, index }) =&gt; T</code> 和 <code>{ field, scale?, fallback? }</code>。例如 <code>getRadius={{ field: &#39;population&#39;, scale: { type: &#39;sqrt&#39;, range: [4, 15] } }}</code> 可按人口映射半径。<code>ColorValue</code> 可使用十六进制字符串或分量为 0 到 1 的 <code>[r, g, b, a]</code>。</p>
-<h3 id="mapview">MapView<a class="heading-anchor" href="#mapview" aria-label="MapView">#</a></h3>
-<div class="docs-table"><table>
-<thead>
-<tr>
-<th>属性</th>
-<th>说明</th>
-<th>类型</th>
-<th>默认值</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>layers</code></td>
-<td>按 <code>id</code> 同步的图层配置列表。点、线、面配置见<a href="#%E5%A4%9A%E5%9B%BE%E5%B1%82">多图层</a>。</td>
-<td><code>readonly MapLayerConfig[]</code></td>
-<td>必填</td>
-</tr>
-</tbody></table>
-</div>
-<h3 id="通用配置">通用配置<a class="heading-anchor" href="#通用配置" aria-label="通用配置">#</a></h3>
-<p>以下属性适用于 <code>DotMap</code> 和 <code>MapView</code>。</p>
+<h3 id="地图与容器配置">地图与容器配置<a class="heading-anchor" href="#地图与容器配置" aria-label="地图与容器配置">#</a></h3>
 <div class="docs-table"><table>
 <thead>
 <tr>
@@ -497,7 +365,7 @@ createRoot(document.getElementById(&#39;container&#39;)).render(&lt;Demo /&gt;);
 <tr>
 <td><code>ref</code></td>
 <td>通过 <code>ref.current.getMap()</code> 获取 L7 实例。就绪前返回 <code>null</code>。</td>
-<td><code>React.Ref&lt;MapViewRef&gt;</code></td>
+<td><code>React.Ref&lt;DotMapRef&gt;</code></td>
 <td>-</td>
 </tr>
 <tr>
@@ -538,37 +406,14 @@ createRoot(document.getElementById(&#39;container&#39;)).render(&lt;Demo /&gt;);
 </tr>
 </tbody></table>
 </div>
-<h2 id="多图层">多图层<a class="heading-anchor" href="#多图层" aria-label="多图层">#</a></h2>
-<p><code>MapView</code> 的 <code>layers</code> 接收 L7 的图层配置。每个图层需要唯一的 <code>id</code> 和图层 <code>type</code>。<code>point</code> 图层也接受经纬度表格。组件按 ID 同步图层，使用 <code>zIndex</code> 控制叠放顺序。更新图层时保留地图实例和当前视角。</p>
-<div class="docs-table"><table>
-<thead>
-<tr>
-<th>图层 <code>type</code></th>
-<th>常用配置</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>point</code></td>
-<td>经纬度表格可传 <code>longitudeField</code> 和 <code>latitudeField</code>。支持 <code>getRadius</code>、<code>getFillColor</code> 等 <code>DotMap</code> 图层选项。</td>
-</tr>
-<tr>
-<td><code>line</code></td>
-<td>使用线数据，通过 <code>getWidth</code> 和 <code>getColor</code> 设置线宽和颜色。</td>
-</tr>
-<tr>
-<td><code>polygon</code></td>
-<td>使用面数据，通过 <code>getFillColor</code> 和 <code>opacity</code> 设置填充和透明度。</td>
-</tr>
-</tbody></table>
-</div>
 <h2 id="底图和实例">底图和实例<a class="heading-anchor" href="#底图和实例" aria-label="底图和实例">#</a></h2>
 <p>省略 <code>map</code> 时，组件会用内置的浏览器示例 Key 加载高德底图。高德使用 GCJ-02 坐标。可以传 <code>map={{ type: &#39;none&#39; }}</code> 启用 L7 无底图视图，也可以用 <code>{ create(container) }</code> 工厂接入其他底图或使用自己的高德 Key。</p>
 <p>工厂可以异步返回 <code>{ instance, destroy }</code>，组件卸载时先释放 L7，再调用 <code>destroy</code> 释放底图。底图和初始相机在挂载时读取。切换底图可以给组件传新的 React <code>key</code>。</p>
-<p><a href="/components/maps/map/#example-dot-map-table">散点地图示例</a> · <a href="/components/maps/map/#example-map-view-delivery-layers">多图层地图示例</a></p>
+<p><a href="/components/maps/map/#example-dot-map-table">散点地图示例</a></p>
 </article>
     <nav class="doc-pagination" aria-label="浏览页面"><a href="/components/graphs/faq/"><span>上一篇</span><strong>FAQ</strong></a><a href="/components/examples/interactions/"><span>下一篇</span><strong>高级交互</strong></a></nav>
   </main>
-  <aside class="page-toc"><nav aria-label="本页目录"><p>本页目录</p><a href="#代码演示">代码演示</a><a href="#配置项">配置项</a><a href="#dotmap" class="nested">DotMap</a><a href="#mapview" class="nested">MapView</a><a href="#通用配置" class="nested">通用配置</a><a href="#多图层">多图层</a><a href="#底图和实例">底图和实例</a></nav></aside>
+  <aside class="page-toc"><nav aria-label="本页目录"><p>本页目录</p><a href="#代码演示">代码演示</a><a href="#配置项">配置项</a><a href="#dotmap" class="nested">DotMap</a><a href="#地图与容器配置" class="nested">地图与容器配置</a><a href="#底图和实例">底图和实例</a></nav></aside>
 </div>
 <footer class="site-footer"><div class="container">
   <div class="footer-grid">
