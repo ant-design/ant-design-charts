@@ -1,0 +1,21 @@
+packages/util/package.json
+  s_55face472b1cc4::t_b9d60f3c363a44 17,21
+tests/build.spec.ts
+  s_55face472b1cc4::t_8f873c544ce586 4,6-8,10-12,14-16,18,24,34-38,40-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "02ea1f2d24894e667e65ab4b2f944fbd6305c959",
+  "prompts": {},
+  "sessions": {
+    "s_55face472b1cc4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a272af-e6a3-7e80-9019-5d71cbd6d4ef",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  }
+}
