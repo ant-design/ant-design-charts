@@ -25,12 +25,12 @@ jobs:
         run: pnpm lint
       - name: Test
         run: pnpm test
+      - name: Build
+        run: pnpm build
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --with-deps chromium
       - name: Run Playwright tests
         run: pnpm test:e2e --workers=10
-      - name: Build
-        run: pnpm build
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:

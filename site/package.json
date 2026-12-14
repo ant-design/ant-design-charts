@@ -49,8 +49,7 @@
     "js-yaml": "^4.3.3",
     "marked": "18.0.11",
     "shiki": "4.6.0",
-    "typescript": "5.9.3",
-    "vite": "^5.4.14"
+    "typescript": "5.9.3"
   },
   "dependencies": {
     "@ant-design/charts": "workspace:*",

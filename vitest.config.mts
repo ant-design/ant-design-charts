@@ -18,7 +18,7 @@ export default defineConfig({
           name: 'dom',
           include: [`packages/{plots,util}/tests/${testFiles}`],
           environment: 'jsdom',
-          setupFiles: ['./config/vitest.setup.ts'],
+          setupFiles: ['./tests/vitest.setup.ts'],
         },
       },
       {
