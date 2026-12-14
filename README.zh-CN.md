@@ -31,7 +31,7 @@
       <a href="https://ant-design-charts.antgroup.com/components/graphs/mind-map/"><img src="./site/static/brand/relations.webp" width="100%" alt="从中心主题向两侧展开的思维导图" /></a>
     </td>
     <td align="center">
-      <a href="./site/examples/maps/map-view/demo/delivery-layers.js"><img src="./site/static/brand/map-layers-readme.svg" width="100%" alt="标出游船路线和码头的西湖地图" /></a>
+      <a href="https://ant-design-charts.antgroup.com/components/maps/map/"><img src="./site/static/brand/map-amap.webp" width="100%" alt="标有西湖景点的散点地图" /></a>
     </td>
   </tr>
 </table>
@@ -74,9 +74,9 @@ export default function SalesTrend() {
 | --- | --- | --- |
 | [`@ant-design/plots`](./packages/plots/) | [G2](https://github.com/antvis/G2) | 折线图、柱状图、饼图、散点图等统计图表 |
 | [`@ant-design/graphs`](./packages/graphs/) | [G6](https://github.com/antvis/G6) | 网络图、流程图、思维导图、组织架构图 |
-| [`@ant-design/maps`](./packages/maps/) | [L7](https://github.com/antvis/L7) | 点地图 `DotMap`、多图层地图 `MapView` |
+| [`@ant-design/maps`](./packages/maps/) | [L7](https://github.com/antvis/L7) | 散点地图 `DotMap` |
 
-基于 L7 的地图组件可在本仓库预览，尚未纳入 `@ant-design/charts` 的稳定版。可在[地图文档](./site/docs/components/maps/map.zh.md)中查看 API。
+从 `@ant-design/charts` 的 `2.6.8` 版本起可以使用 `DotMap`。可在[地图文档](./site/docs/components/maps/map.zh.md)中查看 API。
 
 ## 本地开发
 

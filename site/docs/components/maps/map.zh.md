@@ -5,7 +5,7 @@ title: DotMap 点地图
 order: 1
 ---
 
-`@ant-design/charts` 的地图组件基于 L7 3，需要浏览器支持 WebGL 2。`DotMap` 创建单个散点图层，`MapView` 渲染由 `layers` 声明的图层。两者可以使用同一套底图配置。
+`@ant-design/charts` 的 `DotMap` 基于 L7 3 在地图上绘制散点，需要浏览器支持 WebGL 2。
 
 ```tsx
 import { DotMap } from '@ant-design/charts';
@@ -27,9 +27,6 @@ import { DotMap } from '@ant-design/charts';
 ```
 
 ```playground path="/maps/dot-map/demo/amap.js"
-```
-
-```playground path="/maps/map-view/demo/delivery-layers.js"
 ```
 
 ## 配置项
@@ -54,21 +51,13 @@ import { DotMap } from '@ant-design/charts';
 
 `AccessorValue<T>` 支持常量、`({ properties, index }) => T` 和 `{ field, scale?, fallback? }`。例如 `getRadius={{ field: 'population', scale: { type: 'sqrt', range: [4, 15] } }}` 可按人口映射半径。`ColorValue` 可使用十六进制字符串或分量为 0 到 1 的 `[r, g, b, a]`。
 
-### MapView
-
-| 属性 | 说明 | 类型 | 默认值 |
-| --- | --- | --- | --- |
-| `layers` | 按 `id` 同步的图层配置列表。点、线、面配置见[多图层](#多图层)。 | `readonly MapLayerConfig[]` | 必填 |
-
-### 通用配置
-
-以下属性适用于 `DotMap` 和 `MapView`。
+### 地图与容器配置
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | `map` | 底图与初始视角配置。参见[底图和实例](#底图和实例)。 | `StandaloneBasemap` \| `ExternalBasemap` | 高德底图 |
 | `onReady` | 地图和初始图层就绪后调用一次，可用于设置视角。 | `(map: Map) => void` | - |
-| `ref` | 通过 `ref.current.getMap()` 获取 L7 实例。就绪前返回 `null`。 | `React.Ref<MapViewRef>` | - |
+| `ref` | 通过 `ref.current.getMap()` 获取 L7 实例。就绪前返回 `null`。 | `React.Ref<DotMapRef>` | - |
 | `containerStyle` | 外层容器的 CSS 样式。 | `React.CSSProperties` | 高度 `400px` |
 | `containerAttributes` | 传给外层容器的 HTML 属性，如 `aria-label`。 | `Record<string, any>` | - |
 | `className` | 外层容器的类名。 | `string` | - |
@@ -76,20 +65,10 @@ import { DotMap } from '@ant-design/charts';
 | `loadingTemplate` | 自定义加载内容。 | `React.ReactElement` | 内置加载动画 |
 | `errorTemplate` | 自定义初始化或图层错误的展示内容。 | `(error: Error) => React.ReactNode` | 错误消息 |
 
-## 多图层
-
-`MapView` 的 `layers` 接收 L7 的图层配置。每个图层需要唯一的 `id` 和图层 `type`。`point` 图层也接受经纬度表格。组件按 ID 同步图层，使用 `zIndex` 控制叠放顺序。更新图层时保留地图实例和当前视角。
-
-| 图层 `type` | 常用配置 |
-| --- | --- |
-| `point` | 经纬度表格可传 `longitudeField` 和 `latitudeField`。支持 `getRadius`、`getFillColor` 等 `DotMap` 图层选项。 |
-| `line` | 使用线数据，通过 `getWidth` 和 `getColor` 设置线宽和颜色。 |
-| `polygon` | 使用面数据，通过 `getFillColor` 和 `opacity` 设置填充和透明度。 |
-
 ## 底图和实例
 
 省略 `map` 时，组件会用内置的浏览器示例 Key 加载高德底图。高德使用 GCJ-02 坐标。可以传 `map={{ type: 'none' }}` 启用 L7 无底图视图，也可以用 `{ create(container) }` 工厂接入其他底图或使用自己的高德 Key。
 
 工厂可以异步返回 `{ instance, destroy }`，组件卸载时先释放 L7，再调用 `destroy` 释放底图。底图和初始相机在挂载时读取。切换底图可以给组件传新的 React `key`。
 
-[散点地图示例](/examples/maps/dot-map) · [多图层地图示例](/examples/maps/map-view)
+[散点地图示例](/examples/maps/dot-map)

@@ -1,6 +1,6 @@
 import React, { forwardRef } from 'react';
-import { MapView, type MapViewRef } from '../map-view';
-import type { DotMapConfig } from './types';
+import { MapView } from '../map-view';
+import type { DotMapConfig, DotMapRef } from './types';
 
 export const DotMap = forwardRef(function DotMap<Row extends object>(
   {
@@ -14,7 +14,7 @@ export const DotMap = forwardRef(function DotMap<Row extends object>(
     errorTemplate,
     ...point
   }: DotMapConfig<Row>,
-  ref: React.ForwardedRef<MapViewRef>,
+  ref: React.ForwardedRef<DotMapRef>,
 ) {
   return (
     <MapView
@@ -30,6 +30,6 @@ export const DotMap = forwardRef(function DotMap<Row extends object>(
       errorTemplate={errorTemplate}
     />
   );
-}) as <Row extends object>(props: DotMapConfig<Row> & React.RefAttributes<MapViewRef>) => React.ReactElement;
+}) as <Row extends object>(props: DotMapConfig<Row> & React.RefAttributes<DotMapRef>) => React.ReactElement;
 
-export type { DotMapConfig } from './types';
+export type { DotMapConfig, DotMapRef } from './types';

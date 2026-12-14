@@ -83,7 +83,7 @@ const examples = globSync('examples/*/*/demo/meta.json', { cwd: root }).map((fil
   };
   const readIndex = (language: Language) => readMarkdown(`${path}/index.${language}.md`).meta;
   const category = path.split('/')[1];
-  const chartType = path === 'examples/maps/map-view' ? 'dot-map' : docPath(basename(path)).slice(0, -1);
+  const chartType = docPath(basename(path)).slice(0, -1);
   const zh = readIndex('zh');
   const en = readIndex('en');
   return {
@@ -195,7 +195,7 @@ const heroArtwork = {
   src: 'https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*wi05Q7Za5ZIAAAAAAAAAAAAADmJ7AQ/original',
   alt: '', width: 1756, height: 1734,
 };
-const featureImages = ['/brand/statistics.webp', '/brand/relations.webp', '/brand/map-layers.webp'];
+const featureImages = ['/brand/statistics.webp', '/brand/relations.webp', '/brand/map-amap.webp'];
 const repository = 'https://github.com/ant-design/ant-design-charts';
 
 function locale(lang: Language): Locale {
