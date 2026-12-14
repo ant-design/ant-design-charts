@@ -28,6 +28,7 @@
     "prepublishOnly": "pnpm run build"
   },
   "dependencies": {
+    "@amap/amap-jsapi-types": "^0.0.15",
     "@ant-design/charts-util": "workspace:*",
     "@antv/l7": "3.0.0-alpha.1",
     "lodash": "^4.17.21"

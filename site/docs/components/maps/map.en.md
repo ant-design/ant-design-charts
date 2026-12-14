@@ -55,7 +55,7 @@ For tabular data, set `longitudeField` and `latitudeField` to the column names. 
 
 | Property | Description | Type | Default |
 | --- | --- | --- | --- |
-| `map` | Basemap and initial camera. See [Basemap and instance](#basemap-and-instance). | `StandaloneBasemap` \| `ExternalBasemap` | AMap |
+| `map` | Basemap and initial camera. See [Basemap and instance](#basemap-and-instance). | `AMapBasemap` \| `StandaloneBasemap` \| `ExternalBasemap` | AMap |
 | `onReady` | Runs once when the map and initial layers are ready. Use it to set the camera. | `(map: Map) => void` | - |
 | `ref` | Access the L7 instance through `ref.current.getMap()`. Returns `null` before initialization. | `React.Ref<DotMapRef>` | - |
 | `containerStyle` | CSS styles for the outer container. | `React.CSSProperties` | Height of `400px` |
@@ -67,7 +67,11 @@ For tabular data, set `longitudeField` and `latitudeField` to the column names. 
 
 ## Basemap and instance
 
-When `map` is omitted, the component loads the AMap basemap with the built-in browser demo key. AMap uses GCJ-02 coordinates. Pass `map={{ type: 'none' }}` for L7's standalone view, or use a `{ create(container) }` factory for another basemap or your own AMap key.
+When `map` is omitted, the component loads the AMap basemap with the built-in browser demo key. Pass `map={{ type: 'amap', token: 'YOUR_AMAP_KEY' }}` to use your own AMap Web JS API key. Set `window._AMapSecurityConfig` before the SDK first loads if required; use `serviceHost` with a backend proxy in production. The SDK is shared across the page, so remounting the component does not switch the key of an already loaded SDK.
+
+`AMapBasemap` extends `AMap.MapOptions`. Except for `type` and `token`, options such as `center`, `zoom`, `pitch`, and `mapStyle` are passed to the AMap constructor on mount. For example, use `map={{ type: 'amap', token: 'YOUR_AMAP_KEY', center: [120.1551, 30.2741], zoom: 14 }}`.
+
+AMap uses GCJ-02 coordinates. Pass `map={{ type: 'none' }}` for L7's standalone view, or use a `{ create(container) }` factory for another basemap.
 
 The factory can return `{ instance, destroy }` asynchronously. When the component unmounts, it releases L7 and then calls `destroy` to release the basemap. The basemap and initial camera are read on mount. Pass a new React `key` to switch basemaps.
 

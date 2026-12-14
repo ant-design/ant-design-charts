@@ -55,7 +55,7 @@ import { DotMap } from '@ant-design/charts';
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `map` | 底图与初始视角配置。参见[底图和实例](#底图和实例)。 | `StandaloneBasemap` \| `ExternalBasemap` | 高德底图 |
+| `map` | 底图与初始视角配置。参见[底图和实例](#底图和实例)。 | `AMapBasemap` \| `StandaloneBasemap` \| `ExternalBasemap` | 高德底图 |
 | `onReady` | 地图和初始图层就绪后调用一次，可用于设置视角。 | `(map: Map) => void` | - |
 | `ref` | 通过 `ref.current.getMap()` 获取 L7 实例。就绪前返回 `null`。 | `React.Ref<DotMapRef>` | - |
 | `containerStyle` | 外层容器的 CSS 样式。 | `React.CSSProperties` | 高度 `400px` |
@@ -67,7 +67,11 @@ import { DotMap } from '@ant-design/charts';
 
 ## 底图和实例
 
-省略 `map` 时，组件会用内置的浏览器示例 Key 加载高德底图。高德使用 GCJ-02 坐标。可以传 `map={{ type: 'none' }}` 启用 L7 无底图视图，也可以用 `{ create(container) }` 工厂接入其他底图或使用自己的高德 Key。
+省略 `map` 时，组件会用内置的浏览器示例 Key 加载高德底图。要使用自己的高德 Web 端（JS API）Key，传 `map={{ type: 'amap', token: 'YOUR_AMAP_KEY' }}`。如需配套的安全配置，请在 SDK 首次加载前设置 `window._AMapSecurityConfig`；生产环境建议使用 `serviceHost` 走后端代理。高德 SDK 在同一页面内共享，已加载的 SDK 不会因重新挂载组件而切换 Key。
+
+`AMapBasemap` 继承高德的 `AMap.MapOptions`。除 `type` 和 `token` 外，`center`、`zoom`、`pitch`、`mapStyle` 等字段会在挂载时直接传给高德地图构造函数。例如 `map={{ type: 'amap', token: 'YOUR_AMAP_KEY', center: [120.1551, 30.2741], zoom: 14 }}`。
+
+高德使用 GCJ-02 坐标。可以传 `map={{ type: 'none' }}` 启用 L7 无底图视图，或用 `{ create(container) }` 工厂接入其他底图。
 
 工厂可以异步返回 `{ instance, destroy }`，组件卸载时先释放 L7，再调用 `destroy` 释放底图。底图和初始相机在挂载时读取。切换底图可以给组件传新的 React `key`。
 

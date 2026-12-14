@@ -8,6 +8,7 @@ beforeEach(() => {
 
 afterEach(() => {
   delete window['AMap'];
+  delete window['_AMapSecurityConfig'];
   delete window['define'];
   delete window['require'];
 });
@@ -48,7 +49,7 @@ test('waits for the AMap ready callback and retries failed initialization', asyn
   const basemaps = await Promise.all([first, second]);
   expect(window[ready]).toBeUndefined();
   expect(Map).toHaveBeenCalledTimes(2);
-  expect(Map.mock.calls[0][0]).toBe(container);
+  expect(Map).toHaveBeenNthCalledWith(1, container, { center: [120.1551, 30.2741], zoom: 12, viewMode: '3D' });
   for (const basemap of basemaps) basemap.destroy();
   expect(destroy).toHaveBeenCalledTimes(2);
 });
@@ -76,4 +77,46 @@ test('uses the AMD export when Monaco defines an AMD loader', async () => {
 
   basemap.destroy();
   expect(destroy).toHaveBeenCalledTimes(1);
+});
+
+test('loads the supplied key and forwards native AMap options without injecting demo security configuration', async () => {
+  const { defaultBasemap } = await import('../src/core/basemaps/amap');
+  const container = document.createElement('div');
+  const demo = defaultBasemap.create(container);
+  document.head.querySelector('script[src^="https://webapi.amap.com/maps"]').dispatchEvent(new Event('error'));
+  await expect(demo).rejects.toThrow('Could not download');
+
+  const custom = defaultBasemap.create(container, {
+    type: 'amap',
+    token: 'custom-key',
+    center: [116.4, 39.9],
+    zoom: 10,
+    pitch: 30,
+    mapStyle: 'amap://styles/dark',
+    dragEnable: false,
+  });
+  const script = document.head.querySelector<HTMLScriptElement>('script[src^="https://webapi.amap.com/maps"]');
+  const params = new URL(script.src).searchParams;
+  expect(params.get('key')).toBe('custom-key');
+  expect(window['_AMapSecurityConfig']).toBeUndefined();
+  await expect(defaultBasemap.create(container, { type: 'amap', token: 'another-key' })).rejects.toThrow(
+    'already uses a different key',
+  );
+
+  const destroy = vi.fn();
+  const Map = vi.fn(function () {
+    return { destroy };
+  });
+  Object.assign(window, { AMap: { Map } });
+  window[params.get('callback')]();
+  (await custom).destroy();
+  expect(Map).toHaveBeenCalledWith(container, {
+    center: [116.4, 39.9],
+    zoom: 10,
+    viewMode: '3D',
+    pitch: 30,
+    mapStyle: 'amap://styles/dark',
+    dragEnable: false,
+  });
+  expect(destroy).toHaveBeenCalledOnce();
 });

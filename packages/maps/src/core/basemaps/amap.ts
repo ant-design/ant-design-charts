@@ -1,12 +1,9 @@
 import type { GaodeInstance } from '@antv/l7';
-import type { ExternalBasemap } from '../../types';
+import type { AMapBasemap, ManagedBasemap } from '../../types';
 import { getAMapConfig } from './amap-config';
 
 interface AMapSdk {
-  Map: new (
-    container: HTMLElement,
-    options: { center: [number, number]; zoom: number; viewMode: '3D' },
-  ) => GaodeInstance & { destroy(): void };
+  Map: new (container: HTMLElement, options: AMap.MapOptions) => GaodeInstance & { destroy(): void };
 }
 
 type AMapWindow = Window & {
@@ -19,18 +16,25 @@ type AMapWindow = Window & {
 const DOWNLOAD_ERROR = 'Could not download the AMap JavaScript API from webapi.amap.com.';
 const INITIALIZATION_ERROR =
   'The AMap JavaScript API failed to initialize. Check the browser key and authorized domains.';
-let request: Promise<AMapSdk> | undefined;
+let request: { key: string; sdk: Promise<AMapSdk> } | undefined;
 let nextCallbackId = 0;
 
-function loadAMap(): Promise<AMapSdk> {
+function loadAMap(token?: string): Promise<AMapSdk> {
   const browser = window as AMapWindow;
-  if (request) return request;
+  if (request) {
+    if (token !== undefined && token !== request.key) {
+      return Promise.reject(new Error('The AMap JavaScript API already uses a different key on this page.'));
+    }
+    return request.sdk;
+  }
   if (browser.AMap?.Map) return Promise.resolve(browser.AMap);
 
-  const { key, securityJsCode } = getAMapConfig();
-  const sdkUrl = `https://webapi.amap.com/maps?v=2.0&key=${key}`;
-  browser._AMapSecurityConfig ??= { securityJsCode };
-  request = new Promise<AMapSdk>((resolve, reject) => {
+  const { key, securityJsCode } = token === undefined ? getAMapConfig() : { key: token, securityJsCode: undefined };
+  const sdkUrl = `https://webapi.amap.com/maps?v=2.0&key=${encodeURIComponent(key)}`;
+  const demoSecurityConfig = securityJsCode && !browser._AMapSecurityConfig ? { securityJsCode } : undefined;
+  if (demoSecurityConfig) browser._AMapSecurityConfig = demoSecurityConfig;
+
+  const sdk = new Promise<AMapSdk>((resolve, reject) => {
     let script: HTMLScriptElement | undefined;
     let callback: string | undefined;
     const fail = (message: string) => {
@@ -71,15 +75,18 @@ function loadAMap(): Promise<AMapSdk> {
     document.head.appendChild(script);
   }).catch((error: Error) => {
     request = undefined;
+    if (demoSecurityConfig && browser._AMapSecurityConfig === demoSecurityConfig) delete browser._AMapSecurityConfig;
     throw error;
   });
-  return request;
+  request = { key, sdk };
+  return sdk;
 }
 
-export const defaultBasemap: ExternalBasemap = {
-  async create(container) {
-    const { Map } = await loadAMap();
-    const instance = new Map(container, { center: [120.1551, 30.2741], zoom: 12, viewMode: '3D' });
+export const defaultBasemap = {
+  async create(container: HTMLElement, config: AMapBasemap = { type: 'amap' }): Promise<ManagedBasemap> {
+    const { type: _type, token, center = [120.1551, 30.2741], zoom = 12, viewMode = '3D', ...options } = config;
+    const { Map } = await loadAMap(token);
+    const instance = new Map(container, { ...options, center, zoom, viewMode });
     return { instance, destroy: () => instance.destroy() };
   },
 };

@@ -55,7 +55,11 @@ export const MapView = forwardRef<MapRef, MapViewConfig>(function MapView(
     };
 
     const initialize = async () => {
-      const basemap = initialBasemap.current;
+      const config = initialBasemap.current;
+      const basemap =
+        'type' in config && config.type === 'amap'
+          ? { create: (container: HTMLElement) => defaultBasemap.create(container, config) }
+          : config;
       let input: MapInput;
       if ('create' in basemap) {
         managedBasemap = await basemap.create(container);
