@@ -15,12 +15,13 @@ let createRoot: ((container: Element | DocumentFragment) => RootType) | undefine
 let legacyRender: ((node: React.ReactElement, container: Element | DocumentFragment) => void) | undefined;
 let legacyUnmount: ((container: Element | DocumentFragment) => boolean) | undefined;
 
-let initialized = false;
+let initialization: Promise<void> | undefined;
 
-async function ensureReactDOM() {
-  if (initialized) return;
-  initialized = true;
+function ensureReactDOM() {
+  return (initialization ??= loadReactDOM());
+}
 
+async function loadReactDOM() {
   try {
     const version = React.version || '';
     const mainVersion = parseInt(version.split('.')[0], 10);

@@ -1,27 +1,27 @@
 import React, { act } from 'react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { render } from '../../src';
-import { sleep } from '../util';
+import { describe, expect, it, vi } from 'vitest';
+import { render, unmount } from '../../src';
 
-describe('React 18', () => {
-  let container;
-
-  beforeEach(() => {
-    container = document.createElement('div');
-    document.body.appendChild(container);
-  });
-  afterEach(() => {
-    document.body.removeChild(container);
-    container = null;
-  });
-
-  it('render', async () => {
+describe('React rendering', () => {
+  it('waits for ReactDOM when two containers render for the first time', async () => {
+    const first = document.createElement('div');
+    const second = document.createElement('div');
     const spyWarn = vi.spyOn(console, 'warn');
-    act(() => {
-      render(<div className="test-render">hello</div>, container);
+
+    await act(async () => {
+      await Promise.all([
+        render(React.createElement('span', null, 'first'), first),
+        render(React.createElement('span', null, 'second'), second),
+      ]);
     });
-    await sleep(500);
     expect(spyWarn).not.toHaveBeenCalled();
-    expect(document.querySelector('.test-render').innerHTML).toBe('hello');
+    expect(first.textContent).toBe('first');
+    expect(second.textContent).toBe('second');
+
+    await act(async () => {
+      await Promise.all([unmount(first), unmount(second)]);
+    });
+    expect(first.textContent).toBe('');
+    expect(second.textContent).toBe('');
   });
 });
