@@ -1,11 +1,13 @@
+import { render, unmount } from '@ant-design/charts-util';
 import { useEffect, useRef } from 'react';
 import { Chart, CommonConfig } from '../interface';
-import { cloneDeep, createNode, isArray, isEqual, isFunction, isObject, isValidElement } from '../util';
+import { cloneDeep, createNode, isEqual, isFunction, isObject, isValidElement } from '../util';
 
 export default function useChart<T extends Chart, U extends CommonConfig>(ChartClass: T, config: U) {
   const chart = useRef<T>(null);
   const chartOptions = useRef<U>(null);
   const container = useRef<HTMLDivElement>(null);
+  const tooltip = useRef<HTMLDivElement | null>(null);
   const { onReady, onEvent } = config;
 
   /**
@@ -40,41 +42,38 @@ export default function useChart<T extends Chart, U extends CommonConfig>(ChartC
     return imageName;
   };
 
-  /**
-   * JSX TO HTMLElement
-   * @param {object} cfg
-   * @param {boolean} flag isTooltip
-   */
-  const processConfig = (cfg: object, flag = false) => {
-    if (!isObject(cfg)) return;
-    const keys = Object.keys(cfg);
-    let isTooltip = flag;
-    keys.forEach((key) => {
+  // 同一图表复用浮窗节点，避免多个图表互相移走对方的浮窗。
+  const renderTooltip = (node: React.ReactElement) => {
+    const mount = (tooltip.current ??= document.createElement('div'));
+    render(node, mount);
+    return mount;
+  };
+
+  const processConfig = (cfg: object, inTooltip = false) => {
+    let result = cfg;
+    Object.keys(cfg).forEach((key) => {
       const current = cfg[key];
-      if (key === 'tooltip') {
-        isTooltip = true;
-      }
+      const isTooltip = inTooltip || key === 'tooltip';
+      let next = current;
       if (isFunction(current) && isValidElement(`${current}`)) {
-        cfg[key] = (...arg) => createNode(current(...arg), isTooltip);
-      } else {
-        if (isArray(current)) {
-          current.forEach((item) => {
-            processConfig(item, isTooltip);
-          });
-        } else if (isObject(current)) {
-          processConfig(current, isTooltip);
-        } else {
-          isTooltip = flag;
-        }
+        const renderNode = isTooltip ? renderTooltip : createNode;
+        next = (...args) => renderNode(current(...args));
+      } else if (isObject(current)) {
+        next = processConfig(current, isTooltip);
+      }
+      // 只复制需要包装 JSX 回调的配置路径，避免改写其他图表共享的配置。
+      if (!Object.is(next, current)) {
+        if (result === cfg) result = Array.isArray(cfg) ? cfg.slice() : { ...cfg };
+        result[key] = next;
       }
     });
+    return result;
   };
 
   useEffect(() => {
     if (chart.current && !isEqual(chartOptions.current, config)) {
       chartOptions.current = cloneDeep(config);
-      processConfig(config);
-      chart.current.update(config);
+      chart.current.update(processConfig(config));
       chart.current.render();
     }
   }, [config]);
@@ -86,10 +85,7 @@ export default function useChart<T extends Chart, U extends CommonConfig>(ChartC
     if (!chartOptions.current) {
       chartOptions.current = cloneDeep(config);
     }
-    processConfig(config);
-    const chartInstance: T = new (ChartClass as any)(container.current, {
-      ...config,
-    });
+    const chartInstance: T = new (ChartClass as any)(container.current, { ...processConfig(config) });
 
     chartInstance.toDataURL = toDataURL;
     chartInstance.downloadImage = downloadImage;
@@ -111,6 +107,10 @@ export default function useChart<T extends Chart, U extends CommonConfig>(ChartC
         chart.current.destroy();
         chart.current.off('*', handler);
         chart.current = undefined;
+      }
+      if (tooltip.current) {
+        unmount(tooltip.current);
+        tooltip.current = null;
       }
     };
   }, []);
